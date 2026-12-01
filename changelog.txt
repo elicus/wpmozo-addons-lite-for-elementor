@@ -1,5 +1,8 @@
 Changelog for WPMozo Addons Lite for Elementor
 
+2026-12-01 - Version 1.9.1
+- NEW: Added a dismissible notice asking administrators for a WordPress.org review, with an optional email sign-up for setup tips and release news.
+
 2026-05-05 - Version 1.9.0
 - NEW: New widget Blog Categories.
 - NEW: New widget Alert Box.

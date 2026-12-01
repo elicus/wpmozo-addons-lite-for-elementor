@@ -3,7 +3,7 @@ Contributors: elicus
 Tags: elementor, page builder, addons, elementor extension, elementor addon
 Requires at least: 5.3
 Tested up to: 7.0
-Stable tag: 1.9.0
+Stable tag: 1.9.1
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -272,17 +272,29 @@ For a detailed list of server requirements, please refer to the official WordPre
 3. Upload the extracted folder to the `/wp-content/plugins/` directory.
 4. Activate the plugin through the Plugins menu in WordPress.
 
+== External services ==
+
+= WPMozo email subscription (wpmozo.com) =
+The plugin can show administrators an optional form to receive setup tips and release news for WPMozo Addons Lite for Elementor by email. It connects to this service only when an administrator clicks "Send me tips". Nothing is sent otherwise, and no request is made when the form is displayed.
+
+When "Send me tips" is clicked, the plugin sends one request from your server to https://wpmozo.com/wp-json/wpmozo/v1/subscribe containing:
+
+* the email address entered in the form,
+* the plugin slug (wpmozo-addons-lite-for-elementor),
+* the installed plugin version,
+* your site's home URL.
+
+Like every request WordPress makes, it also carries the standard WordPress User-Agent header (WordPress version and site URL) and comes from your server's IP address. The plugin does not store the email address.
+
+* Purpose of the plugin slug, plugin version and site URL fields: [PENDING CONFIRMATION FROM THE WPMOZO BACKEND TEAM]
+* Service provider: [PENDING CONFIRMATION]
+* Terms of use: [PENDING CONFIRMATION]
+* Privacy policy: [PENDING CONFIRMATION]
+
 == Upgrade Notice ==
 
 == Changelog ==
-2026-05-05 - Version 1.9.0
-- NEW: New widget Blog Categories.
-- NEW: New widget Alert Box.
-- NEW: New widget Text Hover Effect.
-- NEW: New widget Coupon.
-- NEW: New widget Pie Chart.
-- NEW: New widget Bar Chart.
-- NEW: New widget SVG Animator.
-- NEW: New widget Scrolling SVG.
+2026-12-01 - Version 1.9.1
+- NEW: Added a dismissible notice asking administrators for a WordPress.org review, with an optional email sign-up for setup tips and release news.
 
 [See changelog for all versions](https://plugins.svn.wordpress.org/wpmozo-addons-lite-for-elementor/trunk/changelog.txt).
