@@ -24,6 +24,11 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Activator' ) ) {
 		 */
 		public static function activate() {
 			add_option( 'wpmozo_addons_lite_for_elementor_activated', 'yes' );
+
+			// Store the first activation time once (review notice timer).
+			// See docs/features/review-notice.md.
+			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wpmozo-addons-lite-for-elementor-review-notice.php';
+			WPMOZO_Addons_Lite_For_Elementor_Review_Notice::maybe_store_activation_time();
 		}
 	}
 }

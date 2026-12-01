@@ -123,6 +123,12 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor' ) ) {
 			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wpmozo-addons-lite-for-elementor-admin.php';
 
 			/**
+			 * The class responsible for the review request and email opt-in notice.
+			 * See docs/features/review-notice.md.
+			 */
+			require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wpmozo-addons-lite-for-elementor-review-notice.php';
+
+			/**
 			 * The class responsible for defining all settings that occur on the settings page in the admin area.
 			 */
 			require_once plugin_dir_path( __DIR__ ) . 'admin/partials/settings/class-wpmozo-addons-lite-for-elementor-settings.php';
@@ -228,6 +234,15 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor' ) ) {
 				$this->loader->add_action( 'save_post', $plugin_admin, 'wpmozo_save_testimonial_meta_fields' );
 			}
 			$this->loader->add_action( 'admin_footer_text', $plugin_admin, 'admin_footer_text' );
+
+			// Review request and email opt-in notice. See docs/features/review-notice.md.
+			if ( is_admin() ) {
+				$review_notice = new WPMOZO_Addons_Lite_For_Elementor_Review_Notice();
+				$this->loader->add_action( 'admin_enqueue_scripts', $review_notice, 'enqueue_assets' );
+				$this->loader->add_action( 'admin_notices', $review_notice, 'render_notice' );
+				$this->loader->add_action( 'wp_ajax_' . WPMOZO_Addons_Lite_For_Elementor_Review_Notice::DISMISS_ACTION, $review_notice, 'ajax_dismiss' );
+				$this->loader->add_action( 'wp_ajax_' . WPMOZO_Addons_Lite_For_Elementor_Review_Notice::SUBSCRIBE_ACTION, $review_notice, 'ajax_subscribe' );
+			}
 		}
 
 		/**
