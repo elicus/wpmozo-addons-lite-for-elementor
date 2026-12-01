@@ -6,7 +6,7 @@ Technical memory for this feature. Read it before changing the notice, its optio
 |---|---|
 | Introduced in | 1.9.1 (not yet released) |
 | Implementation | **Implemented** on `dev-admin-review` (commits `dcd5570`, `d83e727`) |
-| Logged-in browser and runtime tests | **Pending** (section G) |
+| Logged-in browser and runtime tests | **Partly done**: test groups A and B passed on 2026-12-01 on the local site (WordPress 7.1.5). Other WordPress versions, Lite only, the live API and the remaining checks are **Pending** (section G) |
 | Release | **Blocked** (release checklist in section G) |
 | Last updated | 2026-12-01 |
 
@@ -281,7 +281,7 @@ Limit outside the plugin's control: debugging plugins that hook `http_api_debug`
 |---|---|---|---|---|---|---|
 | 5.3-5.6 | yes | yes | no | trusted-click listener | yes (2026-11-30) | Pending |
 | 5.7-5.8 | yes | yes | no (stored but never called) | trusted-click listener | yes | Pending |
-| 5.9-7.1.5 | yes | yes | yes | `onDismiss` | yes | Pending |
+| 5.9-7.1.5 | yes | yes | yes | `onDismiss` | yes | 7.1.5: Passed (2026-12-01). 5.9: Pending |
 
 The listener (WordPress < 5.9 only, decided in PHP from `get_bloginfo( 'version' )`) runs in the capture phase on `document`, reacts only to a click whose `isTrusted` is not `false`, on `.components-notice__dismiss`, inside a `.components-notice` that contains this notice's body; it removes itself after one use. Those class names and that structure were verified in Gutenberg v6.5.0-v10.7.0 (WordPress 5.3-5.8). Removing the notice through the store never calls `onDismiss`, and only one mechanism is active per site, so a close is never counted twice. Programmatic clicks are ignored (the notice returns on the next load).
 
@@ -291,7 +291,9 @@ Other compatibility points:
 - `wp_determine_option_autoload_value()` (WordPress 6.6+) is used only when it exists.
 
 ### Lite only and Lite + Pro
-Implemented entirely in Lite; Pro needs no change and was not inspected. On the Lite settings page Pro adds a License tab through `wpmozo_ae_settings_tabs` and `wpmozo_ae_settings_tab_content`. If Pro's tab content contained `.wrap h1/h2` or `.wp-header-end`, core would move every notice into that tab; Pro could also hide notices. Verify in the browser with Pro active (Pending); only inspect Pro's admin code if a conflict is found. Possible Lite-only fix if notices get moved: add core's `inline` class to the notice on the settings page.
+Implemented entirely in Lite; Pro needs no change and was not inspected. On the Lite settings page Pro adds a License tab through `wpmozo_ae_settings_tabs` and `wpmozo_ae_settings_tab_content`. If Pro's tab content contained `.wrap h1/h2` or `.wp-header-end`, core would move every notice into that tab; Pro could also hide notices.
+
+Browser check with Pro 1.9.0 active (2026-12-01, test B6): Passed. The page has no `.wrap` heading or `.wp-header-end`, so core does not move the notice; it stays above the settings panel, outside both tab sections, and stays visible after switching to the License tab. Pro's tab switching works and the script logs no console errors. Lite only (Pro inactive) is still Pending; it is planned on a separate test site because Pro's deactivation routine was not inspected. Possible Lite-only fix if notices ever get moved: add core's `inline` class to the notice on the settings page.
 
 ### Script loading
 `review-notice.js` loads only when `get_display_context()` is not empty: in the footer, versioned with the plugin version, depending on `jquery`, plus `wp-data`, `wp-notices` and `wp-dom-ready` on block editor screens.
@@ -310,6 +312,7 @@ Implemented entirely in Lite; Pro needs no change and was not inspected. On the 
 - A damaged activation time hides the notice permanently on that site (it is never overwritten).
 - The review link cannot announce "opens in a new tab" to screen readers (no extra text is allowed).
 - The block editor notice is not announced automatically (`speak: false`), like classic notices.
+- After the notice is dismissed (any button, the close button, or the keyboard), focus returns to the page body. WordPress core's own dismissible notices behave the same way (observed 2026-12-01).
 
 ### Before changing this feature
 - Renaming a screen, post type or the settings menu slug: update `screen_ids()` and the screen table in section A.
@@ -336,38 +339,47 @@ The WordPress.org release (SVN `trunk/` and tags) contains only: `admin/`, `asse
 | 2026-12-01 | Unit-level PHP harness: WordPress functions stubbed in memory, no database or network. Covers: write-once timestamp (missing, existing, stale cache, simulated race, invalid value, autoload fallback), state normalisation, S2-S10 rules, the 6 allowed screens and 10 excluded ones, capability, 7-day and snooze timing, fallback, exact texts, escaping (hostile `admin_email`), unique IDs, editor template, script loading and the legacy flag for WordPress 5.3/5.8.3/5.9/6.6/7.1.5, both AJAX handlers (nonce, capability, invalid input), the exact request (URL, headers, timeout, redirects, four fields), 9 failure responses, retry, already subscribed, parallel dismissal kept, email not stored | PHP 8.0.30 and 8.4.5 | Passed: 105 of 105 on both. The harness is not in the repository |
 | 2026-12-01 | Atomic insert on a session-only temporary copy of `wp_options` (no rows, invisible to WordPress) | MySQL 8.0.35 (local site) | Passed: unique index on `option_name` present; first insert 1 row, duplicate 0 rows, value and autoload unchanged; an `add_option()`-style upsert overwrote the value (confirms the risk). Nothing persisted |
 | 2026-12-01 | Logged-out smoke test of the live local site: after adding the feature code (homepage, both AJAX actions, `wp-admin`) and after the version bump (homepage) | elicus-elementor: WordPress 7.1.5, PHP 8.0.30, Elementor 3.33.4, Pro 1.9.0 active | Passed: homepage 200; both AJAX actions answer `0` / HTTP 400 when logged out; `wp-admin` redirects (302); no new PHP errors in `debug.log` |
+| 2026-12-01 | Group A safe checks: version consistency (header, constant, Stable tag, both changelogs); the 11 texts and the text domain in the code; release dry run (export of the committed files, minus hidden files, `docs/` and `CLAUDE.md`); harness, PHPCS and JS re-run; logged-out checks; branch diff against `main` | Repository, scratch folder, local site | Passed: the build's root matches WordPress.org `trunk/`; no hidden files, empty folders, `docs/` or `CLAUDE.md` in it; 152 PHP files lint clean on PHP 8.0; harness 105/105 on 8.0 and 8.4; the diff is the 9 feature files |
+| 2026-12-01 | B0 first eligible visit (real use, before testing started) | elicus-elementor | Passed: the first-visit fallback had stored `1796117538` (2026-12-01 09:32:18 UTC) with autoload `off`; a later Plugins visit did not change it; no notice and no script before day 7 (also checked with the time set 6 days back) |
+| 2026-12-01 | B1 screens (activation time set 8 days back with SQL) | elicus-elementor: WordPress 7.1.5, PHP 8.0.30, Elementor 4.4.2 (updated on the site at 09:33 UTC, before testing), Pro 1.9.0 active; built-in browser pane, signed in as administrator | Passed: shown on Plugins, Lite settings and both list screens with standard markup, one close button, the exact texts, the email prefilled with the Settings → General admin email, unique IDs and a safe review link; placed after `.wp-header-end` on Plugins and the list screens and above the panel on the settings page. Not shown, and the script not loaded, on Dashboard, Posts, Pages, Media, Users, Settings → General, WooCommerce settings, Elementor settings, My Templates, both category lists and a category edit screen |
+| 2026-12-01 | B2 dismissal | same | Passed: Leave a review tried to open the review form in a new tab and changed nothing; Maybe later saved a 30-day snooze with one request; the close button in an older tab during the snooze changed nothing; after the snooze ended the notice returned, and Maybe later or the close button then saved `later`; I already did saved `done`; Don't ask again saved `never`; an action from an older tab after a permanent dismissal changed nothing; a double-click sent one request |
+| 2026-12-01 | B3 subscription, with a temporary must-use plugin simulating the endpoint (all other addresses blocked) | same | Passed: invalid email rejected in the browser and by the server (400, no outbound request); bad nonce 403; unknown choice 400. Eight failure responses (`{"ok":false}`, `{"ok":"true"}`, invalid JSON, empty body, 201, 301, 500, network error) each showed the error text, with spinner and `aria-busy` while waiting, controls re-enabled afterwards and nothing saved. Every request: POST, timeout 15, no redirects, only `Content-Type: application/json`, exactly the four fields (`plugin` = `wpmozo-addons-lite-for-elementor`, `plugin_version` = `1.9.1`, `site` = `http://elicus-elementor`). Success after those failures (retry) showed "Done. Check your inbox.", moved focus to the message, kept the review part and saved `subscribed_at`; the email was not stored; later loads showed the review part only. Already subscribed (older tab): success without a request. Double-click: one request. A dismissal saved in another tab during a slow (6 s) request was kept. 24 admin page loads: 0 requests. No browser request to wpmozo.com |
+| 2026-12-01 | B4 block editor: Team Member add and edit, Testimonial add and edit | same | Passed: one editor notice (`components-notice is-info`), one Close button, no nested notice, rendered once, unique IDs, `__unstableHTML` and `onDismiss` set. Close sent one `later` request (30-day snooze); our buttons sent one request each and no second one. Enter submits; error, loading (spinner, `aria-busy`) and success work inside the editor. Typing `/heading …` in the field did not open the inserter or slash menu, change blocks or mark the post as changed |
+| 2026-12-01 | B5 Classic Editor on the add and edit screens (temporary must-use filter) | same | Passed: classic notice after `.wp-header-end` on all four screens, one close button, no editor template; the close button sent one `later` request |
+| 2026-12-01 | B6 Lite + Pro settings page | same | Passed (details in section F) |
+| 2026-12-01 | B7 keyboard and accessibility (keys sent through the browser pane) | same | Passed: Tab order review link → three buttons → email → Send me tips → close button, on Plugins and in the block editor; Shift+Tab reverses; the WordPress focus ring is visible; Space and Enter activate the buttons and the close button; Enter submits; `aria-invalid` is set for an invalid email; focus returns to the field after an error and moves to the message after success; the ARIA references (name = question, description = small print and status; status `role="status"`, polite) point to the right elements. Observed: focus returns to the page body after a dismissal, as with core notices |
+| 2026-12-01 | Restore after group B | same | Done and verified against the pre-test snapshot: activation time back to `1796117538`, no state option, 4 auto-drafts and their metadata deleted, edit lock and editor preferences restored, temporary must-use files and folder removed; active plugins, users, the shared Lite/Pro option and the admin email unchanged; no new PHP errors from Lite |
 
 ### Pending tests and what they need
-Logged-in browser tests on elicus-elementor need the product owner to sign in. As of 2026-12-01 neither option exists on this site, so the timer starts on the first eligible visit; showing the notice before 7 days needs approval to set the activation option back temporarily (then restore it). API cases need approval for a temporary must-use plugin that simulates responses through `pre_http_request` (deleted afterwards).
 
 | Test | Status |
 |---|---|
-| Notice shown on the 6 screen IDs, hidden on excluded screens and for an Editor (needs a test user) | Pending |
-| Each button, close button on first and second display, older-tab case, one request per page view (Network tab) | Pending |
-| Subscribe: success, each failure case, retry, already subscribed, no request on page load | Pending (simulated responses); real endpoint blocked until live |
-| Block editor notice on Team Member and Testimonial add/edit (WordPress 7.1.5) | Pending |
-| Classic Editor add/edit (needs the Classic Editor plugin on a test site) | Pending |
+| Screens, dismissal, subscription (simulated), block editor, Classic Editor, Lite + Pro, keyboard on WordPress 7.1.5 | Passed 2026-12-01 (test log above) |
+| Editor-role check in the browser (needs a temporary Editor account created by the product owner). Covered meanwhile by the unit tests and the bad-nonce checks | Pending (optional) |
+| Screen-reader announcements (for example VoiceOver): the browser automation cannot measure computed names or live announcements | Pending |
 | WordPress 5.3, 5.8, 5.9 runtime (needs another environment and a compatible Elementor version) | Pending |
-| Lite + Pro: settings page General and License tabs, console clean | Pending |
-| Lite only (Pro temporarily deactivated) | Pending |
-| Real concurrent first writes (two database sessions on a real table) | Pending |
+| Lite only, fresh activation, deactivate and reactivate, delete and reinstall, Elementor inactive (temporary test site) | Pending |
+| Real concurrent first writes (scratch database, two sessions) | Pending |
+| Live endpoint | Blocked until the endpoint is live |
 | Multisite (no multisite environment available) | Pending |
 | Plugin Check plugin run (needs approval to install on a test site) | Pending |
 | Internet Explorer 11 (optional) | Pending |
 
-Accessibility checks (all Pending):
-- Tab order: review link, three buttons, email field, Send me tips, then the core close button.
-- Enter and Space activate every control; Enter in the email field submits; focus outlines visible.
-- The email field is announced with the question as its name and the small print as its description.
-- Errors and success are announced (`role="status"`, polite); `aria-invalid` is set for an invalid email; focus returns to the field after an error and moves to the message after success.
-- Typing in the email field inside the block editor does not trigger editor shortcuts.
-- Focus is not lost in a confusing way when the notice is removed.
+Accessibility checks:
+- Tab order: review link, three buttons, email field, Send me tips, then the close button. **Passed** (classic and block editor).
+- Enter and Space activate controls; Enter in the email field submits; focus outlines visible. **Passed**.
+- `aria-invalid` for an invalid email; focus returns to the field after an error and moves to the message after success. **Passed**.
+- Typing in the email field inside the block editor does not trigger editor shortcuts. **Passed**.
+- ARIA wiring: name from the question, description from the small print and status, polite status region. **Passed** (references checked).
+- What a screen reader actually announces. **Pending** (manual check).
+- Focus after the notice is removed goes to the page body, as with core notices. **Observed**; changing it is not part of the requirements.
 
 ### Release checklist (1.9.1)
 - [ ] Backend details in section D confirmed, and the `[PENDING CONFIRMATION]` lines in `readme.txt` replaced.
 - [ ] Real endpoint live and tested.
 - [ ] Pending tests above run and recorded in the test log.
-- [ ] WordPress 5.3, 5.8, 5.9 and current "Tested up to" checked for the block editor notice.
+- [ ] WordPress 5.3, 5.8, 5.9 and current "Tested up to" checked for the block editor notice (7.1.5 passed on 2026-12-01).
+- [x] Lite + Pro browser check on the local site (2026-12-01).
 - [ ] Changelog date in `readme.txt` and `changelog.txt` matches the actual release date.
 - [ ] Version header, constant and Stable tag all 1.9.1.
 - [ ] Release copy excludes `docs/`, `CLAUDE.md`, hidden files and the empty `widgets/progress-bar/` and `widgets/sticky-video/` folders; SVN `trunk/` root matches the list in section F.
