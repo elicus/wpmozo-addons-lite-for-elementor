@@ -110,9 +110,14 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Review_Notice' ) ) {
 		/**
 		 * Screen IDs where the notice may appear.
 		 *
-		 * Plugins screen, the Lite settings page, and the list, add and edit
-		 * screens of the Team Member and Testimonial post types. The post types'
-		 * category screens use other IDs and are excluded on purpose.
+		 * Plugins screen, the Lite settings page, and the list screens
+		 * (edit.php) of the Team Member and Testimonial post types.
+		 *
+		 * Excluded on purpose: the post types' Add New (post-new.php) and Edit
+		 * (post.php) screens, which share the IDs 'wpmozoae-team-member' and
+		 * 'wpmozoae-testimonial', and their category screens. None of the
+		 * listed screens uses the block editor; the block editor path below
+		 * is kept for compatibility (see the feature documentation).
 		 *
 		 * @since 1.9.1
 		 * @return string[]
@@ -122,9 +127,7 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Review_Notice' ) ) {
 				'plugins',
 				'toplevel_page_wpmozo-addons-for-elementor',
 				'edit-wpmozoae-team-member',
-				'wpmozoae-team-member',
 				'edit-wpmozoae-testimonial',
-				'wpmozoae-testimonial',
 			);
 		}
 
@@ -356,7 +359,7 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Review_Notice' ) ) {
 		}
 
 		/**
-		 * Loads the script on screens where the notice is shown.
+		 * Loads the stylesheet and script on screens where the notice is shown.
 		 *
 		 * @since 1.9.1
 		 * @return void
@@ -366,6 +369,14 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Review_Notice' ) ) {
 			if ( '' === $mode ) {
 				return;
 			}
+
+			// Layout only; colours, buttons, links and the spinner come from core.
+			wp_enqueue_style(
+				self::HANDLE,
+				WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_DIR_URL . 'admin/assets/css/review-notice.css',
+				array(),
+				WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION
+			);
 
 			$dependencies = array( 'jquery' );
 			if ( 'block-editor' === $mode ) {
@@ -446,6 +457,15 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Review_Notice' ) ) {
 		/**
 		 * Builds the notice body shared by classic and block editor screens.
 		 *
+		 * Layout (styled by admin/assets/css/review-notice.css):
+		 * - review sentence;
+		 * - one row: Leave a review (primary button), then Maybe later,
+		 *   I already did and Don't ask again (buttons styled as text links);
+		 * - email question;
+		 * - one row: email field, Send me tips, spinner, small print;
+		 * - status message.
+		 * Rows wrap on narrow screens.
+		 *
 		 * It must not contain the classes "notice" or "is-dismissible", or a
 		 * close button: the containers add those.
 		 *
@@ -479,20 +499,22 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Review_Notice' ) ) {
 					esc_html__( 'Want setup tips and release news for WPMozo Addons Lite for Elementor by email?', 'wpmozo-addons-lite-for-elementor' )
 				);
 				$html .= '<form class="wpmozo-ae-lite-review-notice__form" novalidate>';
+				$html .= '<p class="wpmozo-ae-lite-review-notice__fields">';
 				$html .= sprintf(
-					'<p><input type="email" name="email" class="regular-text" value="%1$s" required autocomplete="email" aria-labelledby="%2$s" aria-describedby="%3$s %4$s" /> ',
+					'<input type="email" name="email" class="regular-text" value="%1$s" required autocomplete="email" aria-labelledby="%2$s" aria-describedby="%3$s %4$s" /> ',
 					esc_attr( get_option( 'admin_email', '' ) ),
 					esc_attr( $label_id ),
 					esc_attr( $desc_id ),
 					esc_attr( $status_id )
 				);
-				$html .= '<button type="submit" class="button">' . esc_html__( 'Send me tips', 'wpmozo-addons-lite-for-elementor' ) . '</button>';
-				$html .= '<span class="spinner" aria-hidden="true"></span></p>';
+				$html .= '<button type="submit" class="button">' . esc_html__( 'Send me tips', 'wpmozo-addons-lite-for-elementor' ) . '</button> ';
+				$html .= '<span class="spinner" aria-hidden="true"></span> ';
 				$html .= sprintf(
-					'<p class="description" id="%1$s">%2$s</p>',
+					'<span class="description" id="%1$s">%2$s</span>',
 					esc_attr( $desc_id ),
 					esc_html__( 'One or two emails a month. Unsubscribe any time.', 'wpmozo-addons-lite-for-elementor' )
 				);
+				$html .= '</p>';
 				$html .= '</form>';
 				$html .= sprintf(
 					'<div class="wpmozo-ae-lite-review-notice__status" id="%1$s" role="status" aria-live="polite" tabindex="-1"></div>',
@@ -507,7 +529,8 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Review_Notice' ) ) {
 		}
 
 		/**
-		 * Builds one dismissal button.
+		 * Builds one dismissal control: a real button styled as a text link
+		 * (core "button-link"), because it performs an action, not navigation.
 		 *
 		 * @since 1.9.1
 		 * @param string $choice Dismissal choice sent to the server.
@@ -516,7 +539,7 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Review_Notice' ) ) {
 		 */
 		private function get_choice_button( $choice, $label ) {
 			return sprintf(
-				'<button type="button" class="button" data-wpmozo-review-choice="%1$s">%2$s</button> ',
+				'<button type="button" class="button-link" data-wpmozo-review-choice="%1$s">%2$s</button> ',
 				esc_attr( $choice ),
 				$label
 			);

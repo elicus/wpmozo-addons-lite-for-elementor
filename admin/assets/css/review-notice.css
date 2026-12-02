@@ -1,0 +1,87 @@
+/**
+ * WPMozo Addons Lite for Elementor: review request and email opt-in notice.
+ *
+ * Feature documentation: docs/features/review-notice.md
+ * Markup: admin/class-wpmozo-addons-lite-for-elementor-review-notice.php
+ *
+ * Layout only. Colours, the primary button, the text links (core
+ * "button-link"), the email field and the spinner keep WordPress core admin
+ * styles.
+ *
+ * Works in every browser WordPress 5.3+ supports: no flex "gap" and no
+ * logical properties. Spacing uses the same margin on both sides of each
+ * item, so it is identical on left-to-right and right-to-left screens; the
+ * one one-sided margin has a ".rtl" rule (WordPress adds that body class).
+ *
+ * @since 1.9.1
+ */
+
+/* Rows: review actions, and the email field with its button and small print. */
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__actions,
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__fields {
+	display: -ms-flexbox;
+	display: flex;
+	-ms-flex-wrap: wrap;
+	flex-wrap: wrap;
+	-ms-flex-align: center;
+	align-items: center;
+	padding: 0;
+}
+
+/* Review row: Leave a review, then Maybe later, I already did, Don't ask again. */
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__actions {
+	margin: 4px -8px 8px;
+}
+
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__actions > .button,
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__actions > .button-link {
+	margin: 4px 8px;
+}
+
+/* Underlined on every WordPress version, whatever core's .button-link style is. */
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__actions > .button-link {
+	text-decoration: underline;
+}
+
+/* Email row: field, Send me tips, spinner, small print. */
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__fields {
+	margin: 0 -4px 4px;
+}
+
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__fields > input,
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__fields > .button,
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__fields > .description {
+	margin: 4px;
+}
+
+/* Narrower than core's 25em "regular-text" so the row fits on one line from about 1024px wide. */
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__fields > input {
+	width: 20em;
+	max-width: calc(100% - 8px);
+}
+
+/* A little more room before the small print; it stays aligned with the field when it wraps. */
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__fields > .button {
+	margin-right: 8px;
+}
+
+.rtl .wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__fields > .button {
+	margin-right: 4px;
+	margin-left: 8px;
+}
+
+/* Core's grey for help text (WordPress 7.1.5 gives a span.description no colour of its own). */
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__fields > .description {
+	color: #646970;
+}
+
+/* The spinner takes no space until a request is running. */
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__fields > .spinner {
+	display: none;
+	float: none;
+	margin: 4px;
+}
+
+.wpmozo-ae-lite-review-notice__body .wpmozo-ae-lite-review-notice__fields > .spinner.is-active {
+	display: inline-block;
+}
