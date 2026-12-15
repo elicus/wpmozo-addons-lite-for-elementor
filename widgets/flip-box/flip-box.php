@@ -237,7 +237,7 @@ if ( ! class_exists( 'WPMOZO_AE_Flip_Box' ) ) {
 								if ( 'image' === $settings[ 'front_use_icon_image' ] && '' !== $settings[ 'front_image' ] && '' !== $settings[ 'front_image' ][ 'url' ] ) {
 									?>
 											<div class="wpmozo_ae_flipbox_image">
-												<img src="<?php echo esc_url( $settings[ 'front_image' ][ 'url' ] ); ?>" alt="<?php echo '' !== $settings[ 'front_image_alt' ] ? esc_attr( $settings[ 'front_image_alt' ] ) : esc_attr( $settings[ 'front_image' ]['alt'] ) ; ?>"/>
+												<img src="<?php echo esc_url( $settings[ 'front_image' ][ 'url' ] ); ?>" alt="<?php echo '' !== ( $settings[ 'front_image_alt' ] ?? '' ) ? esc_attr( $settings[ 'front_image_alt' ] ) : esc_attr( \Elementor\Control_Media::get_image_alt( $settings[ 'front_image' ] ) ); ?>"/>
 											</div>
 										<?php
 								}
@@ -343,7 +343,7 @@ if ( ! class_exists( 'WPMOZO_AE_Flip_Box' ) ) {
 								if ( 'image' === $settings[ 'back_use_icon_image' ] && '' !== $settings[ 'back_image' ] && '' !== $settings[ 'back_image' ][ 'url' ] ) {
 									?>
 										<div class="wpmozo_ae_flipbox_image">
-											<img src="<?php echo esc_url( $settings[ 'back_image' ][ 'url' ] ); ?>" alt="<?php echo '' !== $settings[ 'back_image_alt' ] ? esc_attr( $settings[ 'back_image_alt' ] ) : esc_attr( $settings[ 'back_image' ]['alt'] ) ; ; ?>"/>
+											<img src="<?php echo esc_url( $settings[ 'back_image' ][ 'url' ] ); ?>" alt="<?php echo '' !== ( $settings[ 'back_image_alt' ] ?? '' ) ? esc_attr( $settings[ 'back_image_alt' ] ) : esc_attr( \Elementor\Control_Media::get_image_alt( $settings[ 'back_image' ] ) ); ?>"/>
 										</div>
 									<?php
 								}

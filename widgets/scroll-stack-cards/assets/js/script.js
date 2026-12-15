@@ -6,7 +6,7 @@
             },
             change: function () {
 				jQuery( document ).ready( function($) {
-					if ( $( '.wpmozo_scroll_stack_cards' ).length > 0 ) {
+					if ( $( '.wpmozo_scroll_stack_cards' ).length > 0 && window.anime && window.wpmozoScroll ) {
 						$( document ).find('.wpmozo_scroll_stack_cards').each( function() {
 							let thisObj = $( this );
 							let wrapObj = thisObj.find( '.wpmozo_scroll_stack_cards_wrapper' );
@@ -47,22 +47,18 @@
 										wpmozoInitVerticalScrollStackCards( thisObj );
 									} else {
 										// Kill if already init.
-										ScrollTrigger.getAll().forEach( trigger => {
-											if ( trigger.trigger === wrapObj[0] ) {
-												trigger.kill();
-											}
-										} );
+										window.wpmozoScroll.killWithin( wrapObj[0] );
 										wrapObj.css( {
 											height: 'auto'
 										} );
 									}
-									ScrollTrigger.refresh();
+									window.wpmozoScroll.refresh();
 								}
 							} );
 						} );
 				
 						// Refresh after a while.
-						setTimeout( () => ScrollTrigger.refresh(), 300 );
+						setTimeout( () => window.wpmozoScroll.refresh(), 300 );
 					}
 				} ); // Document ready over.
 				
@@ -74,13 +70,7 @@
 					let items       = $wrapper.find( '.wpmozo_scroll_stack_cards_item' );
 				
 					// Kill if already init.
-					ScrollTrigger.getAll().forEach( trigger => {
-						if ( trigger.trigger === $wrapper[0] ) {
-							trigger.kill();
-						}
-					} );
-				
-					gsap.registerPlugin( ScrollTrigger );
+					window.wpmozoScroll.killWithin( $wrapper[0] );
 				
 					let fullHeights = items.map( (index, element ) => element.scrollHeight ).get();
 				
@@ -118,16 +108,8 @@
 					const startPosition    = $wrapper.data( 'animation_start_element_pos' ) || 'top';
 					const viewportPosition = $wrapper.data( 'animation_start_viewport_pos' ) || 'top';
 				
-					let tl = gsap.timeline( {
-						scrollTrigger: {
-							trigger: $wrapper[0], // 🔧 Pass DOM element to GSAP
-							start: `${startPosition} ${viewportPosition}`,
-							end: `+=${totalScroll}`,
-							scrub: 1.1,
-							pin: $wrapper.find( '.wpmozo_scroll_stack_cards_items' ),
-							pinSpacing: true,
-						}
-					} );
+					// Scroll-driven timeline; each card collapses for 1.1 s after the last.
+					let tl = anime.createTimeline( { autoplay: false } );
 				
 					items.each( ( i, item ) => {
 						if ( i !== items.length - 1 ) {
@@ -151,10 +133,13 @@
 								targetHeight = iconHeight + titleHeight + itemPaddingTop + contentPaddingTop + contentMarginTop;
 							}
 				
-							tl.fromTo( item,
-								{ height: fullHeights[i] },
-								{ height: targetHeight, duration: 1.1 }
-							);
+							// GSAP's default ease, power1.out, is Anime.js outQuad. fromTo showed the start height at once.
+							anime.utils.set( item, { height: fullHeights[i] + 'px' } );
+							tl.add( item, {
+								height: [ fullHeights[i] + 'px', targetHeight + 'px' ],
+								duration: 1100,
+								ease: 'outQuad'
+							} );
 							// For smoothness in firefox.
 							// tl.set( item, { height: fullHeights[i] } );
 							// tl.to( item, {
@@ -163,6 +148,16 @@
 							// 	ease: 'none'
 							// } );
 						}
+					} );
+
+					window.wpmozoScroll.create( {
+						trigger: $wrapper[0],
+						start: `${startPosition} ${viewportPosition}`,
+						end: `+=${totalScroll}`,
+						scrub: 1.1,
+						pin: $wrapper.find( '.wpmozo_scroll_stack_cards_items' )[0],
+						pinSpacing: true,
+						animation: tl
 					} );
 				}
 				
@@ -177,13 +172,7 @@
 						fullPanelWidth  = wrapperWidth / initialVisible;
 				
 					// Kill if already init.
-					ScrollTrigger.getAll().forEach( trigger => {
-						if ( trigger.trigger === $wrapper[0] ) {
-							trigger.kill();
-						}
-					} );
-				
-					gsap.registerPlugin( ScrollTrigger );
+					window.wpmozoScroll.killWithin( $wrapper[0] );
 				
 					$cardsContainer.css( {
 						display  : "flex",
@@ -192,10 +181,8 @@
 					} );
 				
 					$panels.each( ( i, el ) => {
-						gsap.set( el, {
-							maxWidth: fullPanelWidth,
-							flexShrink: 0
-						} );
+						// GSAP 3.12 ignored the maxWidth this line also set, so only flexShrink applies.
+						el.style.flexShrink = '0';
 					} );	
 					
 					const scrollLength     = ( totalPanels - initialVisible + 1 ) * fullPanelWidth;
@@ -203,21 +190,12 @@
 					const viewportPosition = $wrapper.data( 'animation_start_viewport_pos' ) || 'top';
 					const collapsedWidth   = parseInt( $wrapper.data( 'collapsed_width' ), 10 ) || 200;
 				
-					const tl = gsap.timeline( {
-						ease: "none",
-						scrollTrigger: {
-							trigger: $wrapper[0],
-							start: `${startPosition} ${viewportPosition}`,
-							end: `+=${scrollLength}`,
-							scrub: 1.5,
-							pin: true,
-							anticipatePin: 1,
-							markers: false
-						}
-					} );
+					// Scroll-driven timeline. GSAP's labels become offsets: every step
+					// lasts 0.5 s (GSAP's default duration), then the final expand.
+					const tl = anime.createTimeline( { autoplay: false } );
+					const stepMs = 500;
 				
 					for ( let step = 1; step <= totalPanels - initialVisible; step++ ) {
-						tl.addLabel( `step${step}` );
 						$panels.each((index, el) => {
 							let newWidth;
 							if ( index < step ) {
@@ -228,11 +206,11 @@
 								newWidth = collapsedWidth;
 							}
 				
-							tl.to( el, { width: newWidth, ease: "none" }, `step${step}` );
+							tl.add( el, { width: newWidth + 'px', duration: stepMs, ease: 'linear' }, ( step - 1 ) * stepMs );
 						} );
 					}
 				
-					tl.addLabel("finalExpand");
+					const finalExpand = Math.max( 0, totalPanels - initialVisible ) * stepMs;
 					$panels.each( (index, el) => {
 						let newWidth;
 						if ( index === totalPanels - 1 ) {
@@ -243,11 +221,21 @@
 							newWidth = collapsedWidth;
 						}
 				
-						tl.to( el, {
-							width: newWidth,
-							duration: 0.8,
-							ease: "power2.out"
-						}, "finalExpand" );
+						// GSAP power2.out is Anime.js outCubic.
+						tl.add( el, {
+							width: newWidth + 'px',
+							duration: 800,
+							ease: 'outCubic'
+						}, finalExpand );
+					} );
+
+					window.wpmozoScroll.create( {
+						trigger: $wrapper[0],
+						start: `${startPosition} ${viewportPosition}`,
+						end: `+=${scrollLength}`,
+						scrub: 1.5,
+						pin: true,
+						animation: tl
 					} );
 				}
 				

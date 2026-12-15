@@ -103,7 +103,6 @@ $this->add_control(
 	array( 
 		'label'        => esc_html__( 'Pause on Hover', 'wpmozo-addons-lite-for-elementor' ),
 		'type'         => Controls_Manager::CHOOSE,
-		'label_block'  => true,
 		'options'      => array( 
 			'no'  => array( 
 				'title' => esc_html__( 'No', 'wpmozo-addons-lite-for-elementor' ),

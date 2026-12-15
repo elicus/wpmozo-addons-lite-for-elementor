@@ -85,7 +85,6 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor' ) ) {
 			$this->set_locale();
 			$this->define_admin_hooks();
 			$this->define_public_hooks();
-			add_filter( 'upload_mimes', array( $this, 'wpmozo_mime_types' ) );
 		}
 
 		/**
@@ -145,18 +144,6 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor' ) ) {
 		}
 
 		/**
-		 * add JSON to allowed file uploads.
-		 *
-		 * @since 1.5.2
-		 */
-		public function wpmozo_mime_types( $mimes ) {
-			if ( is_user_logged_in() ) {
-				$mimes['svg'] = 'image/svg+xml';
-			}
-			return $mimes;
-		}
-
-		/**
 		 * Define the locale for this plugin for internationalization.
 		 *
 		 * Uses the WPMOZO_Addons_Lite_For_Elementor_i18n class in order to set the domain and to register the hook
@@ -169,7 +156,6 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor' ) ) {
 
 			$plugin_i18n = new WPMOZO_Addons_Lite_For_Elementor_I18n();
 
-			$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
 		}
 
 		/**
@@ -193,6 +179,7 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor' ) ) {
 			$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 			$this->loader->add_action( 'wp_ajax_wpmozo_ae_lite_panel_save_settings', $plugin_admin, 'save_options' );
 			$this->loader->add_filter( 'plugin_action_links_' . WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_BASENAME,  $plugin_admin, 'plugin_action_links' );
+			$this->loader->add_filter( 'plugin_row_meta', $plugin_admin, 'plugin_row_meta', 10, 2 );
 			if(defined('WPMOZO_ADDONS_FOR_ELEMENTOR_BASENAME')){
 				$this->loader->add_filter( 'plugin_action_links_' . WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_BASENAME, $plugin_admin, 'wpmozo_remove_upgrade_action_links', 50 );
 			}
@@ -247,13 +234,12 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor' ) ) {
 			$this->loader->add_action( 'elementor/frontend/after_register_styles', $plugin_public, 'register_frontend_styles' );
 			$this->loader->add_action( 'elementor/frontend/after_register_scripts', $plugin_public, 'register_frontend_scripts' );
 			$this->loader->add_action( 'elementor/editor/before_enqueue_scripts', $plugin_public, 'wpmozo_ale_editor_enqueue_scripts' );
-			$this->loader->add_action( 'elementor/controls/controls_registered', $plugin_public, 'register_custom_controls' );
+			$this->loader->add_action( 'elementor/controls/register', $plugin_public, 'register_custom_controls' );
 			$this->loader->add_action( 'wp_ajax_wpmozo_get_testimonials', $plugin_public, 'wpmozo_get_testimonials' );
 			$this->loader->add_action( 'wp_ajax_nopriv_wpmozo_get_testimonials', $plugin_public, 'wpmozo_get_testimonials' );
+			// Select2 searches run only in the Elementor editor, so logged-out visitors never need them.
 			$this->loader->add_action( 'wp_ajax_wpmozo_ae_select2_ajax_posts', $plugin_public, 'wpmozo_ae_select2_ajax_posts' );
-			$this->loader->add_action( 'wp_ajax_nopriv_wpmozo_ae_select2_ajax_posts', $plugin_public, 'wpmozo_ae_select2_ajax_posts' );
 			$this->loader->add_action( 'wp_ajax_wpmozo_ae_select2_get_title', $plugin_public, 'wpmozo_ae_select2_get_title' );
-			$this->loader->add_action( 'wp_ajax_nopriv_wpmozo_ae_select2_get_title', $plugin_public, 'wpmozo_ae_select2_get_title' );
 			/*$plugin_public->help_me();*/
 		}
 

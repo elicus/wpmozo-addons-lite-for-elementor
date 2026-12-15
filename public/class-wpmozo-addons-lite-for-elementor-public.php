@@ -74,14 +74,17 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Public' ) ) {
 		public function register_frontend_scripts() {
 
 			wp_register_script( 'wpmozo-ae-isotope', plugins_url( 'assets/js/isotope/isotope.pkgd.min.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
-			wp_register_script( 'wpmozo-ae-masonry', plugins_url( 'assets/js/masonry/masonry.min.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
+			// Masonry and imagesLoaded come from WordPress itself. These handles are kept as aliases
+			// (no file of their own) for the widgets and the Pro plugin that depend on them;
+			// 'jquery' first so the libraries add their jQuery methods.
+			wp_register_script( 'wpmozo-ae-masonry', false, array( 'jquery', 'masonry' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
 			wp_register_script( 'wpmozo-ae-magnify', plugins_url( 'assets/js/magnify/magnify.min.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
 
 			wp_register_script( 'wpmozo-ae-popper', plugins_url( 'assets/js/popper/popper.min.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
 
 			wp_register_script( 'wpmozo-ae-tippy', plugins_url( 'assets/js/tippyBundle/tippy-bundle.min.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
 
-			wp_register_script( 'wpmozo-ae-imagesloaded', plugins_url( 'assets/js/imagesLoaded/imagesloaded.pkgd.min.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
+			wp_register_script( 'wpmozo-ae-imagesloaded', false, array( 'jquery', 'imagesloaded' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
 
 			wp_register_script( 'wpmozo-ae-move-event', plugins_url( 'assets/js/jqueryEventMove/jquery_event_move.min.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
 
@@ -99,15 +102,14 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Public' ) ) {
 
 			wp_register_script( 'wpmozo-ae-justifiedGallery', plugins_url( 'assets/js/justifiedGallery/justifiedGallery.min.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
 
-			wp_register_script( 'wpmozo-ae-gsap', plugins_url( 'assets/js/gsap/gsap.min.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
-
-			wp_register_script( 'wpmozo-ae-scrollTrigger', plugins_url( 'assets/js/scrollTrigger/scrollTrigger.min.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
-
 			wp_register_script( 'wpmozo-ae-locomotiveScroll', plugins_url( 'assets/js/locomotiveScroll/locomotiveScroll.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
 
-			wp_register_script( 'wpmozo-ae-scrollToPlugin', plugins_url( 'assets/js/scrollToPlugin/scrollToPlugin.min.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
-
 			wp_register_script( 'wpmozo-ae-chart', plugins_url( 'assets/js/chart/chart.min.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
+
+			// Anime.js (MIT) subset and the plugin's own scroll helper. They replace GSAP and ScrollTrigger.
+			wp_register_script( 'wpmozo-ae-anime', plugins_url( 'assets/js/anime/anime.min.js', plugin_dir_path( __FILE__ ) ), array(), '5.0.1', true );
+
+			wp_register_script( 'wpmozo-ae-scroll', plugins_url( 'assets/js/wpmozo-scroll/wpmozo-scroll.min.js', plugin_dir_path( __FILE__ ) ), array(), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
 		}
 
 		/**
@@ -200,6 +202,8 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Public' ) ) {
 	                'publish',
 	                'private',
 	            );
+	            // Private testimonials only for users who may read them (authors see their own).
+	            $args['perm'] = 'readable';
 	        }
 
 	        if ( '' !== $include_categories ) {
@@ -335,6 +339,39 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Public' ) ) {
 			}
 		}
 		/**
+		 * Check a Select2 AJAX request: valid nonce and a user who can edit content.
+		 *
+		 * Sends a JSON error and stops when the check fails.
+		 *
+		 * @access private
+		 * @return void
+		 * @since  1.9.1
+		 */
+		private function wpmozo_ae_select2_check_request() {
+			if ( ! isset( $_POST['wpmozo_ae_select_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['wpmozo_ae_select_nonce'] ) ), 'wpmozo-select-nonce' ) ) {
+				wp_send_json_error( array(), 403 );
+			}
+
+			if ( ! current_user_can( 'edit_posts' ) ) {
+				wp_send_json_error( array(), 403 );
+			}
+		}
+
+		/**
+		 * Return the taxonomy name when it exists and has an admin UI, otherwise an empty string.
+		 *
+		 * @access private
+		 * @param  string $taxonomy Taxonomy name from the request.
+		 * @return string
+		 * @since  1.9.1
+		 */
+		private function wpmozo_ae_select2_allowed_taxonomy( $taxonomy ) {
+			$taxonomy_object = '' !== $taxonomy ? get_taxonomy( $taxonomy ) : false;
+
+			return ( $taxonomy_object && $taxonomy_object->show_ui ) ? $taxonomy : '';
+		}
+
+		/**
 		 * Select2 Ajax Posts
 		 * Fetch post/taxonomy data and render in select2 ajax search box
 		 *
@@ -343,31 +380,33 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Public' ) ) {
 		 * @since  1.3.0
 		 */
 		public function wpmozo_ae_select2_ajax_posts() {
-			if ( ! isset( $_POST['wpmozo_ae_select_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['wpmozo_ae_select_nonce'] ) ), 'wpmozo-select-nonce' ) ) {
-				return;
-			}
+			$this->wpmozo_ae_select2_check_request();
 
-			$post_type   = 'post';
+			// The nonce is checked in wpmozo_ae_select2_check_request().
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended
 			$post_type   = ! empty( $_GET['post_type'] ) ? sanitize_text_field( wp_unslash( $_GET['post_type'] ) ) : '';
 			$source_name = ! empty( $_GET['source_name'] ) ? sanitize_text_field( wp_unslash( $_GET['source_name'] ) ) : '';
 			$search      = ! empty( $_GET['term'] ) ? sanitize_text_field( wp_unslash( $_GET['term'] ) ) : '';
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
 			$results     = array();
 			$post_list   = array();
 
 			if ( 'taxonomy' === $source_name ) {
-				$post_list = wp_list_pluck(
-					get_terms(
-						$post_type,
+				$taxonomy = $this->wpmozo_ae_select2_allowed_taxonomy( $post_type );
+				if ( '' !== $taxonomy ) {
+					$terms = get_terms(
 						array(
+							'taxonomy'   => $taxonomy,
 							'hide_empty' => false,
 							'orderby'    => 'name',
 							'order'      => 'ASC',
 							'search'     => $search,
 						)
-					),
-					'name',
-					'term_id'
-				);
+					);
+					if ( ! is_wp_error( $terms ) ) {
+						$post_list = wp_list_pluck( $terms, 'name', 'term_id' );
+					}
+				}
 			}
 
 			if ( ! empty( $post_list ) ) {
@@ -389,47 +428,37 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Public' ) ) {
 		 * @since  1.3.0
 		 */
 		public function wpmozo_ae_select2_get_title() {
+			$this->wpmozo_ae_select2_check_request();
 
-			if ( ! isset( $_POST['wpmozo_ae_select_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['wpmozo_ae_select_nonce'] ) ), 'wpmozo-select-nonce' ) ) {
-				return;
-			}
-
-			if ( empty( $_POST['id'] ) ) {
-				wp_send_json_error( array() );
-			}
-			$ids = array_map(
-			    'sanitize_key',
-			    wp_unslash( $_POST['id'] ?? array() )
-			);
-
-			$ids = array_filter( $ids );
+			// The nonce is checked in wpmozo_ae_select2_check_request().
+			// phpcs:disable WordPress.Security.NonceVerification.Missing
+			$ids = isset( $_POST['id'] ) ? array_filter( array_map( 'absint', (array) wp_unslash( $_POST['id'] ) ) ) : array();
 
 			if ( empty( $ids ) ) {
-			    wp_send_json_error();
+				wp_send_json_error( array() );
 			}
 
-			/*if ( empty( array_filter( sanitize_key( wp_unslash( $_POST['id'] ) ) ) ) ) {
-				wp_send_json_error( array() );
-			}*/
-
-			$ids         = array_map( 'intval', $_POST['id'] );
 			$post_type   = ! empty( $_POST['post_type'] ) ? sanitize_text_field( wp_unslash( $_POST['post_type'] ) ) : '';
 			$source_name = ! empty( $_POST['source_name'] ) ? sanitize_text_field( wp_unslash( $_POST['source_name'] ) ) : '';
+			// phpcs:enable WordPress.Security.NonceVerification.Missing
+			$result      = array();
 
 			if ( 'taxonomy' === $source_name ) {
-				$result = wp_list_pluck(
-					get_terms(
-						$post_type,
+				$taxonomy = $this->wpmozo_ae_select2_allowed_taxonomy( $post_type );
+				if ( '' !== $taxonomy ) {
+					$terms = get_terms(
 						array(
+							'taxonomy'   => $taxonomy,
 							'hide_empty' => false,
 							'orderby'    => 'name',
 							'order'      => 'ASC',
-							'include'    => implode( ',', $ids ),
+							'include'    => $ids,
 						)
-					),
-					'name',
-					'term_id'
-				);
+					);
+					if ( ! is_wp_error( $terms ) ) {
+						$result = wp_list_pluck( $terms, 'name', 'term_id' );
+					}
+				}
 			}
 
 			if ( ! empty( $result ) ) {
@@ -437,7 +466,6 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Public' ) ) {
 			} else {
 				wp_send_json_error( array() );
 			}
-
 		}
 	}
 }

@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( $query->have_posts() ) 
 {
-    foreach ( $query->posts as $index => $post ) {        
+    foreach ( $query->posts as $index => $team_member ) {        
         $query->the_post();
         $this->add_render_attribute( 'swiper_layout_item' . $index, array( 'class' => array( 'wpmozo_wrapper', 'wpmozo_swiper_layout_item_' . $index , 'swiper-slide' ) ) );
         ?>
@@ -35,10 +35,10 @@ if ( $query->have_posts() )
                     <?php if( 'yes' === $show_skills ): ?>
                     <div class="wpmozo_skill_bar_wrapper">
                         <?php
-                            $skills = get_post_meta( get_the_ID(), 'wpmozo_ae_team_member_skills' );
-                            $skills_value = get_post_meta( get_the_ID(), 'wpmozo_ae_team_member_skills_value' );
-                            $skills_arr  = explode( ',', $skills[ 0 ] );
-                            $skills_value_arr = explode( ',', $skills_value[ 0 ] );                           
+                            $skills = get_post_meta( get_the_ID(), 'wpmozo_ae_team_member_skills', true );
+                            $skills_value = get_post_meta( get_the_ID(), 'wpmozo_ae_team_member_skills_value', true );
+                            $skills_arr  = explode( ',', (string) $skills );
+                            $skills_value_arr = explode( ',', (string) $skills_value );                           
                             foreach( $skills_arr as $key => $value ) {
                                 if( !empty( $skills_arr[ $key ] ) ) {
                                     ?>

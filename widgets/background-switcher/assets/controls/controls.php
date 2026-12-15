@@ -7,6 +7,9 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Repeater;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 // content section starts here.
 $this->start_controls_section(
@@ -653,7 +656,7 @@ $this->add_responsive_control(
 				'icon'  => 'eicon-angle-left',
 			),
 			'row'         => array(
-				'title' => esc_html__( 'After', 'elementor' ),
+				'title' => esc_html__( 'After', 'wpmozo-addons-lite-for-elementor' ),
 				'icon'  => 'eicon-angle-right',
 			),
 		),

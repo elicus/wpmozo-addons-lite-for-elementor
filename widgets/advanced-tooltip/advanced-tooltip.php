@@ -291,9 +291,8 @@ if ( ! class_exists( 'WPMOZO_AE_Advanced_Tooltip' ) ) {
 							<?php elseif ( 'el_library_layout' === $tooltip_content_type && ! empty( $content_type_elementor_layout ) ) : ?>
 								<div class="wpmozo_tooltip_content_layout wpmozo_el_layout">
 									<?php
-									$plugin_elementor         = \Elementor\Plugin::instance();
-									$elementor_layout_content = $plugin_elementor->frontend->get_builder_content_for_display( $content_type_elementor_layout, true );
-									echo $elementor_layout_content;
+									// Escaped in wpmozo_ae_get_elementor_template_html(): published templates only, filtered with wp_kses().
+									echo wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_get_elementor_template_html( $content_type_elementor_layout ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 									?>
 								</div>
 							<?php endif; ?>

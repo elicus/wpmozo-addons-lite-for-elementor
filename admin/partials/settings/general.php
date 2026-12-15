@@ -16,47 +16,21 @@ if ( is_array( $widgets ) && ! empty( $widgets ) ) {
 		$widgets_list[ $key ] = esc_html( str_replace( '-', ' ', $mod ) );
 	}
 
-	$pro_widgets = array(
-		'content-toggle'             => 'Content Toggle',
-		'instagram'                  => 'Instagram',
-		'advanced-blog'              => 'Advanced Blogs',
-		'ajax-search'                => 'AJAX Search',
-		'image-hotspot'              => 'Image Hotspot',
-		'product-carousel'           => 'Product Carousel',
-		'product-grid'               => 'Product Grid',
-		'timeline'                   => 'Timeline',
-		'modal-popup'                => 'Modal Popup',
-		'advanced-tabs'              => 'Advanced Tabs',
-		'dynamic-gallery'            => 'Dynamic Gallery',
-		'instagram-feed-carousel'    => 'Instagram Feed Carousel',
-		'gravity-form-styler'        => 'Gravity Form Styler',
-		'product-categories'         => 'Product Categories',
-		'advanced-blog-slider'       => 'Advanced Blog Slider',
-		'team-grid'                  => 'Team Grid',
-		'testimonial-grid'           => 'Testimonial Grid',
-		'twitter-timeline'           => 'Twitter Timeline',
-		'product-accordion'          => 'Product Accordion',
-		'product-gallery'            => 'Product Gallery',
-		'image-carousel'             => 'Image Carousel',
-		'facebook-embedded-post'     => 'Facebook Embedded Post',
-		'facebook-page'              => 'Facebook Page',
-		'hero-slider'                => 'Hero Slider',
-		'horizontal-scrolling-card'  => 'Horizontal Scrolling Card',
-		'marquee-text'               => 'Marquee Text'
-	);
-	$pro_widgets = apply_filters( 'wpmozo_add_pro_widgets_to_panel', $pro_widgets );
+	// Pro widgets, listed only when the Pro plugin adds them through this filter.
+	$pro_widgets = apply_filters( 'wpmozo_add_pro_widgets_to_panel', array() );
+	$pro_widgets = is_array( $pro_widgets ) ? $pro_widgets : array();
 	$widgets_list = array_merge( $widgets_list, array_unique( $pro_widgets )  ) ;
 	ksort($widgets_list);
 
 	$atts         = array(
-		'label'            => esc_html__( 'Widgets', 'wpmozo-addons-for-elementor' ),
+		'label'            => esc_html__( 'Widgets', 'wpmozo-addons-lite-for-elementor' ),
 		'name'             => 'wpmozo_active_widgets',
 		'widgets'          => $widgets,
 		'inactive_name'    => 'wpmozo_inactive_widgets',
 		'inactive_default' => $inactives,
 		'options'          => $widgets_list,
 		'pros'             => $pro_widgets,
-		'info'             => esc_html__( 'Mark the widgets you want to display in the editor.', 'wpmozo-addons-for-elementor' ),
+		'info'             => esc_html__( 'Mark the widgets you want to display in the editor.', 'wpmozo-addons-lite-for-elementor' ),
 	);
 	$allowed_tags = array(
 		'div'   => array( 'class' => array() ),
@@ -76,6 +50,6 @@ if ( is_array( $widgets ) && ! empty( $widgets ) ) {
 ?>
 <div class="wpmozo_ae_panel_save_button">
 	<a class="wpmozo_ae_lite_panel_save_options" href="javascript:void(0)">
-		<span class="wpmozo_ae_panel_save_text" data-text="<?php echo esc_html__( 'Save', 'wpmozo-addons-for-elementor' ); ?>"><?php echo esc_html__( 'Save', 'wpmozo-addons-for-elementor' ); ?></span>
+		<span class="wpmozo_ae_panel_save_text" data-text="<?php echo esc_html__( 'Save', 'wpmozo-addons-lite-for-elementor' ); ?>"><?php echo esc_html__( 'Save', 'wpmozo-addons-lite-for-elementor' ); ?></span>
 	</a>
 </div>

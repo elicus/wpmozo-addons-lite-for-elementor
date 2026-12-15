@@ -6,8 +6,7 @@
             },
             change: function () {
             	const $this  = this.$element.find('.wpmozo_scroll_text');
-				if ( $this.length > 0 ) {
-					gsap.registerPlugin( ScrollTrigger );
+				if ( $this.length > 0 && window.wpmozoScroll ) {
 					$this.each( function () {
 
 						let $thisObj = $this,
@@ -49,7 +48,7 @@
 									} );
 
 									wordSpan.append( letterSpan );
-									spans.push( letterSpan[0] ); // This spans to init gsap.
+									spans.push( letterSpan[0] ); // Revealed in order while scrolling.
 								}
 
 								// Add space inside the same wordSpan (not as a separate span).
@@ -60,7 +59,7 @@
 									} );
 
 									wordSpan.append( spaceSpan );
-									spans.push( spaceSpan[0] ); // This spans to init gsap.
+									spans.push( spaceSpan[0] ); // Revealed in order while scrolling.
 								}
 							
 								$innerWrap.append( wordSpan );
@@ -74,24 +73,23 @@
 								} );
 								
 								$innerWrap.append( span );
-								spans.push( span[0] ); // This spans to init gsap.
+								spans.push( span[0] ); // Revealed in order while scrolling.
 							} );
 						}
-						// GSAP timeline
-						let tl = gsap.timeline( {
-							scrollTrigger: {
-								trigger: $thisObj[0],
-								start: start,
-								end: end,
-								scrub: true
-							}
-						} );
 
-						spans.forEach( ( span, i ) => {
-							tl.to( span, {
-								onStart: () => span.classList.add( 'visible' ),
-								onReverseComplete: () => span.classList.remove( 'visible' )
-							} );
+						// Span i is visible once the scroll progress passes i / total.
+						let total = spans.length;
+						window.wpmozoScroll.create( {
+							trigger: $thisObj[0],
+							start: start,
+							end: end,
+							scrub: true,
+							onUpdate: ( self ) => {
+								let reached = self.progress * total;
+								spans.forEach( ( span, i ) => {
+									span.classList.toggle( 'visible', i < reached );
+								} );
+							}
 						} );
 					} );
 				}	

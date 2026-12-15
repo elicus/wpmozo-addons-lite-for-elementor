@@ -121,8 +121,8 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Admin' ) ) {
 		 * @since    1.0.0
 		 */
 		public function __construct( $settings ) {
-			$this->page_title      = esc_html__( 'WPMozo Addons Lite for Elementor', 'wpmozo-addons-for-elementor' );
-			$this->menu_title      = esc_html__( 'Addons for Elementor', 'wpmozo-addons-for-elementor' );
+			$this->page_title      = esc_html__( 'WPMozo Addons Lite for Elementor', 'wpmozo-addons-lite-for-elementor' );
+			$this->menu_title      = esc_html__( 'Addons for Elementor', 'wpmozo-addons-lite-for-elementor' );
 			$this->menu_slug       = WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_SLUG;
 			$this->plugin_name     = WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_SLUG;
 			$this->plugin_version  = WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION;
@@ -153,7 +153,7 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Admin' ) ) {
 					/* translators: 1: WPMozo Addons Lite for Elementor, 2: Link to plugin review */
 					__( 'Help us grow! If you like our work Rate %1$s %2$s and support us.', 'wpmozo-addons-lite-for-elementor' ),
 					'<strong>' . esc_html__( 'WPMozo Addons Lite for Elementor', 'wpmozo-addons-lite-for-elementor' ) . '</strong>',
-					'<a href="https://wordpress.org/support/plugin/wpmozo-addons-lite-for-elementor/reviews/#new-post" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a>'
+					'<a href="https://wordpress.org/support/plugin/wpmozo-addons-lite-for-elementor/reviews/" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a>'
 				);
 			}
 
@@ -179,7 +179,8 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Admin' ) ) {
 		 * @since    1.0.0
 		 */
 		public function enqueue_scripts( $hook_suffix ) {
-			$nonce = wp_create_nonce( $this->plugin_name . '-admin-nonce' );
+			// Only users who can save the settings get the nonce.
+			$nonce = current_user_can( 'manage_options' ) ? wp_create_nonce( $this->plugin_name . '-admin-nonce' ) : '';
 			wp_register_script( 'wpmozo-ae-popper', plugins_url( 'assets/js/popper/popper.min.js', plugin_dir_path( __FILE__ ) ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
 
 			wp_enqueue_script( 'wpmozo-ae-popper');
@@ -220,11 +221,11 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Admin' ) ) {
 				<div class="wpmozo_ae_panel_wrapper <?php echo esc_attr($this->proactive)?>">
 					<div class="wpmozo_ae_panel_header">
 						<div class="wpmozo_ae_panel_logo">
-							<img src="<?php echo esc_url( 'https://wpmozoaddons.com/wp-content/uploads/2023/12/wpmozo-addons-for-elementor-logo.webp' ); ?>" />
+							<img src="<?php echo esc_url( WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_DIR_URL . 'admin/assets/images/wpmozo-addons-for-elementor-logo.webp' ); ?>" alt="<?php echo esc_attr__( 'WPMozo Addons for Elementor', 'wpmozo-addons-lite-for-elementor' ); ?>" />
 						</div>
 						<ul class="wpmozo_ae_panel_menu">
 							<?php if (!defined('WPMOZO_ADDONS_FOR_ELEMENTOR_VERSION')){ ?>
-							<span class="wpmozo_ae_upgrade_to_pro"><a href="https://wpmozoaddons.com/pricing/" target="_blank">Upgrade to Pro</a></span>
+							<span class="wpmozo_ae_upgrade_to_pro"><a href="https://wpmozoaddons.com/pricing/" target="_blank"><?php echo esc_html__( 'Upgrade to Pro', 'wpmozo-addons-lite-for-elementor' ); ?></a></span>
 
 							<?php }
 							?>
@@ -238,17 +239,16 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Admin' ) ) {
 						     *
 						     * @since 1.6.1
 						     */
-						    echo apply_filters( 'wpmozo_ae_settings_tabs', '' );
+						    echo wp_kses(
+						    	apply_filters( 'wpmozo_ae_settings_tabs', '' ),
+						    	array(
+						    		'li'   => array( 'class' => true, 'data-href' => true ),
+						    		'span' => array( 'class' => true ),
+						    	)
+						    );
 						    ?>
 						</ul>
 					</div>
-					<?php if (!defined('WPMOZO_ADDONS_FOR_ELEMENTOR_VERSION')){ ?>
-					<div class="wpmozo_ae_banner">
-						<a href="https://wpmozo.com/black-friday#wpmz-ae-bf-sale" target="_blank">
-							<img src="https://cdn.wpmozoaddons.com/wpmozo-addons-for-elementor/thumbnails/sale-banner/wpmozo-sale-banner.webp">
-						</a>
-					</div>
-					<?php } ?>
 					<div class="wpmozo_ae_panel_section_wrapper" >
 						<?php include_once plugin_dir_path( __FILE__ ) . 'partials/admin-display.php'; ?>
 						<?php
@@ -275,14 +275,27 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Admin' ) ) {
 		public function save_options() {
 			$nonce = $this->plugin_name . '-admin-nonce';
 			check_ajax_referer( $nonce, 'security', true );
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$options       = isset( $_POST['options'] ) ? $_POST['options'] : array();
+
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( array( 'message' => esc_html__( 'You are not allowed to change these settings.', 'wpmozo-addons-lite-for-elementor' ) ), 403 );
+			}
+
+			// Each option is sanitized below, field by field.
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$options       = isset( $_POST['options'] ) ? wp_unslash( $_POST['options'] ) : array();
 			$plugin_option = get_option( $this->plugin_option, array() );
+			$plugin_option = is_array( $plugin_option ) ? $plugin_option : array();
+			$allowed_names = array( 'wpmozo_inactive_widgets' );
 			if ( is_array( $options ) && ! empty( $options ) ) {
 				foreach ( $options as $option ) {
-					$name                   = sanitize_text_field( $option['name'] );
-					$value                  = sanitize_text_field( $option['value'] );
-					$plugin_option[ $name ] = $value;
+					if ( ! is_array( $option ) || ! isset( $option['name'], $option['value'] ) || ! is_string( $option['name'] ) || ! is_string( $option['value'] ) ) {
+						continue;
+					}
+					$name = sanitize_text_field( $option['name'] );
+					if ( ! in_array( $name, $allowed_names, true ) ) {
+						continue;
+					}
+					$plugin_option[ $name ] = sanitize_text_field( $option['value'] );
 				}
 			}
 
@@ -327,10 +340,10 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Admin' ) ) {
 		 *
 		 * @since    1.6.1
 		 */
-		public function plugin_row_meta( $links, $plugin_file, $plugin_data, $status ) {
-			if ( strpos( $plugin_file, $this->plugin_name . '.php' ) !== false ) {
-				$links[] = '<a href="' . esc_url( admin_url( '?page=' . $this->plugin_name ) ) . '">' . esc_html__( 'Settings', 'wpmozo-addons-lite-for-elementor' ) . '</a>';
-				$links[] = '<a href="' . esc_url( 'https://documentation.wpmozo.com/' . $this->plugin_name ) . '">' . esc_html__( 'Documentation', 'wpmozo-addons-lite-for-elementor' ) . '</a>';
+		public function plugin_row_meta( $links, $plugin_file ) {
+			if ( WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_BASENAME === $plugin_file ) {
+				$links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=wpmozo-addons-for-elementor' ) ) . '">' . esc_html__( 'Settings', 'wpmozo-addons-lite-for-elementor' ) . '</a>';
+				$links[] = '<a href="' . esc_url( 'https://wpmozo.com/documentation/wpmozo-addons-for-elementor/' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Documentation', 'wpmozo-addons-lite-for-elementor' ) . '</a>';
 			}
 			return $links;
 		}
@@ -458,7 +471,7 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Admin' ) ) {
         		unset( $columns['cb'] );
         	}
 
-        	$new_columns['wpmozo_image'] = __( 'Image', 'woocommerce' );
+        	$new_columns['wpmozo_image'] = __( 'Image', 'wpmozo-addons-lite-for-elementor' );
 
         	$columns           = array_merge( $new_columns, $columns );
         	$columns['handle'] = '';
@@ -1109,7 +1122,7 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Admin' ) ) {
 		public function wpmozo_add_team_member_metabox() {
 			add_meta_box(
 				'wpmozo_ae_team_member_metabox',
-				'<img class="wpmozo_ae_meta_image" src="https://wpmozoaddons.com/wp-content/uploads/2023/11/favicon-for-wpmozo-addons-for-elementor.png" />Team Member Information',
+				'<img class="wpmozo_ae_meta_image" src="' . esc_url( WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_DIR_URL . 'admin/assets/images/brandicon.svg' ) . '" alt="" />' . esc_html__( 'Team Member Information', 'wpmozo-addons-lite-for-elementor' ),
 				array( $this, 'wpmozo_ae_team_member_metabox_callback' ),
 				'wpmozoae-team-member', // Replace 'your_custom_post_type' with the actual name of your custom post type.
 				'normal',
@@ -1125,7 +1138,7 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Admin' ) ) {
 		public function wpmozo_add_testimonial_metabox() {
 			add_meta_box(
 				'wpmozo_ae_testimonial_metabox',
-				'<img class="wpmozo_ae_meta_image" src="https://wpmozoaddons.com/wp-content/uploads/2023/11/favicon-for-wpmozo-addons-for-elementor.png"/>Testimonial Meta Fields',
+				'<img class="wpmozo_ae_meta_image" src="' . esc_url( WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_DIR_URL . 'admin/assets/images/brandicon.svg' ) . '" alt="" />' . esc_html__( 'Testimonial Meta Fields', 'wpmozo-addons-lite-for-elementor' ),
 				array( $this, 'wpmozo_ae_testimonial_metabox_callback' ),
 				'wpmozoae-testimonial', // Replace 'your_custom_post_type' with the actual name of your custom post type.
 				'normal',

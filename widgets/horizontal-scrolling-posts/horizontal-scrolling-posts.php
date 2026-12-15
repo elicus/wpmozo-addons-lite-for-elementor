@@ -111,9 +111,9 @@ if ( ! class_exists( 'WPMOZO_AE_Horizontal_Scrolling_Posts' ) ) {
 		 * @return array Element scripts dependencies.
 		 */
 		public function get_script_depends() {
-			wp_register_script( 'wpmozo-ae-horizontal-scrolling-posts-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
+			wp_register_script( 'wpmozo-ae-horizontal-scrolling-posts-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery', 'wpmozo-ae-scroll' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
 
-			return array( 'wpmozo-ae-horizontal-scrolling-posts-script', 'wpmozo-ae-gsap', 'wpmozo-ae-scrollTrigger' );
+			return array( 'wpmozo-ae-scroll', 'wpmozo-ae-horizontal-scrolling-posts-script' );
 		}
 
 		/**

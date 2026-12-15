@@ -76,7 +76,7 @@ $this->start_controls_section( 'content_section',
             'type'          => Controls_Manager::SELECT2,
             'label_block'   => true,
             'multiple'      => true,
-            'options'       => wpmozo_team_slider_for_elementor_get_team_member_categories(),            
+            'options'       => wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_get_team_member_categories(),            
         )
     );
     $this->add_control( 
@@ -1435,19 +1435,3 @@ $this->start_controls_section( 'slider_styling',
         )
     );
 $this->end_controls_section();
-
-/* Custom functions */
-
-function wpmozo_team_slider_for_elementor_get_team_member_categories() {
-    $terms = get_terms( array( 
-        'taxonomy' =>'wpmozo-ae-team-member-category',
-        'hide_empty' => false,
-    ) );
-    $dynamic_options = array();
-    if ( !empty( $terms ) && !is_wp_error( $terms ) ) {
-        foreach ( $terms as $term ) {
-            $dynamic_options[ $term->term_id ] = $term->name;
-        }
-    }
-    return $dynamic_options;
-}

@@ -3,6 +3,9 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Text_Shadow;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 $post_types = wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_get_post_types();
 $taxonomies = get_taxonomies( array(), 'objects' );
@@ -11,7 +14,7 @@ $taxonomies = get_taxonomies( array(), 'objects' );
 $this->start_controls_section(
 	'content_section',
 	array(
-		'label' => esc_html__( 'Content', 'wpmozo-addons-for-elementor' ),
+		'label' => esc_html__( 'Content', 'wpmozo-addons-lite-for-elementor' ),
 		'tab'   => Controls_Manager::TAB_CONTENT,
 	)
 );
@@ -19,7 +22,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'posts_number',
 		array(
-			'label'   => __( 'Number of Posts', 'wpmozo-addons-for-elementor' ),
+			'label'   => __( 'Number of Posts', 'wpmozo-addons-lite-for-elementor' ),
 			'type'    => Controls_Manager::NUMBER,
 			'default' => 3,
 		)
@@ -27,7 +30,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'post_type',
 		array(
-			'label'   => __( 'Post Type', 'wpmozo-addons-for-elementor' ),
+			'label'   => __( 'Post Type', 'wpmozo-addons-lite-for-elementor' ),
 			'type'    => Controls_Manager::SELECT,
 			'options' => $post_types,
 			'default' => 'post',
@@ -37,18 +40,18 @@ $this->start_controls_section(
 	$this->add_control(
 		'post_order_by',
 		array(
-			'label'   => esc_html__( 'Order By', 'wpmozo-addons-for-elementor' ),
+			'label'   => esc_html__( 'Order By', 'wpmozo-addons-lite-for-elementor' ),
 			'type'    => Controls_Manager::SELECT,
 			'options' => array(
-				'ID'            => esc_html__( 'Post ID', 'wpmozo-addons-for-elementor' ),
-				'author'        => esc_html__( 'Post Author', 'wpmozo-addons-for-elementor' ),
-				'title'         => esc_html__( 'Title', 'wpmozo-addons-for-elementor' ),
-				'date'          => esc_html__( 'Date', 'wpmozo-addons-for-elementor' ),
-				'modified'      => esc_html__( 'Last Modified Date', 'wpmozo-addons-for-elementor' ),
-				'parent'        => esc_html__( 'Parent Id', 'wpmozo-addons-for-elementor' ),
-				'rand'          => esc_html__( 'Random', 'wpmozo-addons-for-elementor' ),
-				'comment_count' => esc_html__( 'Comment Count', 'wpmozo-addons-for-elementor' ),
-				'menu_order'    => esc_html__( 'Menu Order', 'wpmozo-addons-for-elementor' ),
+				'ID'            => esc_html__( 'Post ID', 'wpmozo-addons-lite-for-elementor' ),
+				'author'        => esc_html__( 'Post Author', 'wpmozo-addons-lite-for-elementor' ),
+				'title'         => esc_html__( 'Title', 'wpmozo-addons-lite-for-elementor' ),
+				'date'          => esc_html__( 'Date', 'wpmozo-addons-lite-for-elementor' ),
+				'modified'      => esc_html__( 'Last Modified Date', 'wpmozo-addons-lite-for-elementor' ),
+				'parent'        => esc_html__( 'Parent Id', 'wpmozo-addons-lite-for-elementor' ),
+				'rand'          => esc_html__( 'Random', 'wpmozo-addons-lite-for-elementor' ),
+				'comment_count' => esc_html__( 'Comment Count', 'wpmozo-addons-lite-for-elementor' ),
+				'menu_order'    => esc_html__( 'Menu Order', 'wpmozo-addons-lite-for-elementor' ),
 			),
 			'default' => 'date',
 		)
@@ -57,7 +60,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'post_order',
 		array(
-			'label'   => __( 'Order', 'wpmozo-addons-for-elementor' ),
+			'label'   => __( 'Order', 'wpmozo-addons-lite-for-elementor' ),
 			'type'    => Controls_Manager::SELECT2,
 			'options' => array(
 				'asc'  => 'Ascending',
@@ -71,7 +74,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'ignore_sticky_posts',
 		array(
-			'label'        => __( 'Ignore Sticky Posts', 'wpmozo-addons-for-elementor' ),
+			'label'        => __( 'Ignore Sticky Posts', 'wpmozo-addons-lite-for-elementor' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'default'      => 'yes',
 			'return_value' => 'yes',
@@ -81,7 +84,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'exclude_password_protected',
 		array(
-			'label'        => __( 'Exclude Password Protected', 'wpmozo-addons-for-elementor' ),
+			'label'        => __( 'Exclude Password Protected', 'wpmozo-addons-lite-for-elementor' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'default'      => 'yes',
 			'return_value' => 'yes',
@@ -91,11 +94,11 @@ $this->start_controls_section(
 	$this->add_control(
 		'exclude_posts',
 		array(
-			'label'       => __( 'Exclude Posts by ID', 'wpmozo-addons-for-elementor' ),
+			'label'       => __( 'Exclude Posts by ID', 'wpmozo-addons-lite-for-elementor' ),
 			'type'        => Controls_Manager::TEXT,
 			'label_block' => true,
 			'multiple'    => true,
-			'description' => esc_html__( 'If you would like to exclude specific posts from the loop then enter their post ids here comma separated.', 'wpmozo-addons-for-elementor' ),
+			'description' => esc_html__( 'If you would like to exclude specific posts from the loop then enter their post ids here comma separated.', 'wpmozo-addons-lite-for-elementor' ),
 		)
 	);
 
@@ -105,13 +108,13 @@ $this->start_controls_section(
 	$this->start_controls_section(
 		'display_section',
 		array(
-			'label' => __( 'Display', 'wpmozo-addons-for-elementor' ),
+			'label' => __( 'Display', 'wpmozo-addons-lite-for-elementor' ),
 		)
 	);
 	$this->add_control(
 		'ticker_label',
 		array(
-			'label'       => __( 'Ticker Label', 'wpmozo-addons-for-elementor' ),
+			'label'       => __( 'Ticker Label', 'wpmozo-addons-lite-for-elementor' ),
 			'type'        => Controls_Manager::TEXT,
 			'label_block' => true,
 			'default'     => 'Breaking News',
@@ -120,12 +123,12 @@ $this->start_controls_section(
 	$this->add_control(
 		'ticker_effect',
 		array(
-			'label'   => esc_html__( 'Ticker Effect', 'wpmozo-addons-for-elementor' ),
+			'label'   => esc_html__( 'Ticker Effect', 'wpmozo-addons-lite-for-elementor' ),
 			'type'    => Controls_Manager::SELECT,
 			'options' => array(
-				'scroll' => esc_html__( 'Scroll', 'wpmozo-addons-for-elementor' ),
-				'fade'   => esc_html__( 'Fade', 'wpmozo-addons-for-elementor' ),
-				'slide'  => esc_html__( 'Slide', 'wpmozo-addons-for-elementor' ),
+				'scroll' => esc_html__( 'Scroll', 'wpmozo-addons-lite-for-elementor' ),
+				'fade'   => esc_html__( 'Fade', 'wpmozo-addons-lite-for-elementor' ),
+				'slide'  => esc_html__( 'Slide', 'wpmozo-addons-lite-for-elementor' ),
 			),
 			'default' => 'scroll',
 		)
@@ -133,11 +136,11 @@ $this->start_controls_section(
 	$this->add_control(
 		'post_item_separator_type',
 		array(
-			'label'     => esc_html__( 'Separator Type', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Separator Type', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::SELECT,
 			'options'   => array(
-				'custom' => esc_html__( 'Custom', 'wpmozo-addons-for-elementor' ),
-				'icon'   => esc_html__( 'Icon', 'wpmozo-addons-for-elementor' ),
+				'custom' => esc_html__( 'Custom', 'wpmozo-addons-lite-for-elementor' ),
+				'icon'   => esc_html__( 'Icon', 'wpmozo-addons-lite-for-elementor' ),
 			),
 			'default'   => 'custom',
 			'condition' => array(
@@ -148,7 +151,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'custom_separator',
 		array(
-			'label'       => __( 'Custom Separator', 'wpmozo-addons-for-elementor' ),
+			'label'       => __( 'Custom Separator', 'wpmozo-addons-lite-for-elementor' ),
 			'type'        => Controls_Manager::TEXT,
 			'label_block' => true,
 			'default'     => '|',
@@ -161,7 +164,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'icon_separator',
 		array(
-			'label'     => esc_html__( 'Separator Icon', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Separator Icon', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::ICONS,
 			'default'   => array(
 				'value'   => 'fa fa-angle-right',
@@ -176,7 +179,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'scroll_effect_speed',
 		array(
-			'label'       => __( 'Scroll Effect Speed', 'wpmozo-addons-for-elementor' ),
+			'label'       => __( 'Scroll Effect Speed', 'wpmozo-addons-lite-for-elementor' ),
 			'type'        => Controls_Manager::TEXT,
 			'label_block' => true,
 			'default'     => '70',
@@ -188,11 +191,11 @@ $this->start_controls_section(
 	$this->add_control(
 		'slide_alignment',
 		array(
-			'label'     => esc_html__( 'Slide Alignment', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Slide Alignment', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::SELECT,
 			'options'   => array(
-				'horizontal' => esc_html__( 'Horizontal', 'wpmozo-addons-for-elementor' ),
-				'vertical'   => esc_html__( 'Vertical', 'wpmozo-addons-for-elementor' ),
+				'horizontal' => esc_html__( 'Horizontal', 'wpmozo-addons-lite-for-elementor' ),
+				'vertical'   => esc_html__( 'Vertical', 'wpmozo-addons-lite-for-elementor' ),
 			),
 			'default'   => 'horizontal',
 			'condition' => array(
@@ -203,7 +206,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'effect_delay',
 		array(
-			'label'       => __( 'Effect Delay', 'wpmozo-addons-for-elementor' ),
+			'label'       => __( 'Effect Delay', 'wpmozo-addons-lite-for-elementor' ),
 			'type'        => Controls_Manager::TEXT,
 			'label_block' => true,
 			'default'     => '2500',
@@ -215,7 +218,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'transition_duration',
 		array(
-			'label'       => __( 'Transition Duration', 'wpmozo-addons-for-elementor' ),
+			'label'       => __( 'Transition Duration', 'wpmozo-addons-lite-for-elementor' ),
 			'type'        => Controls_Manager::TEXT,
 			'label_block' => true,
 			'default'     => '700',
@@ -227,7 +230,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'show_arrows',
 		array(
-			'label'        => __( 'Show Arrows', 'wpmozo-addons-for-elementor' ),
+			'label'        => __( 'Show Arrows', 'wpmozo-addons-lite-for-elementor' ),
 			'type'         => Controls_Manager::SWITCHER,
 			'default'      => 'no',
 			'return_value' => 'yes',
@@ -239,7 +242,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'previous_arrow_icon',
 		array(
-			'label'     => esc_html__( 'Previous Arrow', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Previous Arrow', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::ICONS,
 			'default'   => array(
 				'value'   => 'fas fa-chevron-left',
@@ -254,7 +257,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'next_arrow_icon',
 		array(
-			'label'     => esc_html__( 'Next Arrow', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Next Arrow', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::ICONS,
 			'default'   => array(
 				'value'   => 'fas fa-chevron-right',
@@ -272,7 +275,7 @@ $this->start_controls_section(
 	$this->start_controls_section(
 		'ticker_label_section',
 		array(
-			'label' => esc_html__( 'Ticker Label', 'wpmozo-addons-for-elementor' ),
+			'label' => esc_html__( 'Ticker Label', 'wpmozo-addons-lite-for-elementor' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		)
 	);
@@ -280,13 +283,13 @@ $this->start_controls_section(
 	$this->start_controls_tab(
 		'ticker_label_normal_tab',
 		array(
-			'label' => esc_html__( 'Normal', 'wpmozo-addons-for-elementor' ),
+			'label' => esc_html__( 'Normal', 'wpmozo-addons-lite-for-elementor' ),
 		)
 	);
 	$this->add_control(
 		'label_background_color',
 		array(
-			'label'     => esc_html__( 'Background Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Background Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_post_ticker_label' => 'background-color: {{VALUE}}; transition:all 300ms;',
@@ -296,7 +299,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'ticker_label_text_color',
 		array(
-			'label'     => esc_html__( 'Text Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Text Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_post_ticker_label' => 'color: {{VALUE}}; transition:all 300ms;',
@@ -307,7 +310,7 @@ $this->start_controls_section(
 		Group_Control_Typography::get_type(),
 		array(
 			'name'     => 'ticker_label_typography',
-			'label'    => esc_html__( 'Typography', 'wpmozo-addons-for-elementor' ),
+			'label'    => esc_html__( 'Typography', 'wpmozo-addons-lite-for-elementor' ),
 			'exclude'  => array( 'font_size' ),
 			'selector' => '{{WRAPPER}} .wpmozo_post_ticker_label',
 		)
@@ -315,7 +318,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'ticker_label_text_size',
 		array(
-			'label'     => esc_html__( 'Font Size', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Font Size', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::SLIDER,
 			'default'   => array(
 				'size' => 20,
@@ -342,7 +345,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'ticker_label_border_radius',
 		array(
-			'label'      => esc_html__( 'Border Radius', 'wpmozo-addons-for-elementor' ),
+			'label'      => esc_html__( 'Border Radius', 'wpmozo-addons-lite-for-elementor' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => array( 'px', '%', 'em', 'rem', 'custom' ),
 			'selectors'  => array(
@@ -354,13 +357,13 @@ $this->start_controls_section(
 	$this->start_controls_tab(
 		'ticker_label_hover_tab',
 		array(
-			'label' => esc_html__( 'Hover', 'wpmozo-addons-for-elementor' ),
+			'label' => esc_html__( 'Hover', 'wpmozo-addons-lite-for-elementor' ),
 		)
 	);
 	$this->add_control(
 		'label_background_color_hover',
 		array(
-			'label'     => esc_html__( 'Background Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Background Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_post_ticker_label:hover' => 'background-color: {{VALUE}};',
@@ -370,7 +373,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'ticker_label_text_color_hover',
 		array(
-			'label'     => esc_html__( 'Text Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Text Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_post_ticker_label:hover' => 'color: {{VALUE}};',
@@ -381,7 +384,7 @@ $this->start_controls_section(
 		Group_Control_Typography::get_type(),
 		array(
 			'name'     => 'ticker_label_typography_hover',
-			'label'    => esc_html__( 'Typography', 'wpmozo-addons-for-elementor' ),
+			'label'    => esc_html__( 'Typography', 'wpmozo-addons-lite-for-elementor' ),
 			'exclude'  => array( 'font_size' ),
 			'selector' => '{{WRAPPER}} .wpmozo_post_ticker_label:hover',
 		)
@@ -389,7 +392,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'ticker_label_text_size_hover',
 		array(
-			'label'     => esc_html__( 'Font Size', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Font Size', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::SLIDER,
 			'range'     => array(
 				'px' => array(
@@ -412,7 +415,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'ticker_label_border_radius_hover',
 		array(
-			'label'      => esc_html__( 'Border Radius', 'wpmozo-addons-for-elementor' ),
+			'label'      => esc_html__( 'Border Radius', 'wpmozo-addons-lite-for-elementor' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => array( 'px', '%', 'em', 'rem', 'custom' ),
 			'selectors'  => array(
@@ -425,7 +428,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'ticker_label_padding',
 		array(
-			'label'      => esc_html__( 'Padding', 'wpmozo-addons-for-elementor' ),
+			'label'      => esc_html__( 'Padding', 'wpmozo-addons-lite-for-elementor' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => array( 'px', 'em', '%' ),
 			'default'    => array(
@@ -444,7 +447,7 @@ $this->start_controls_section(
 		Group_Control_Text_Shadow::get_type(),
 		array(
 			'name'     => 'ticker_label_text_shadow',
-			'label'    => esc_html__( 'Text Shadow', 'wpmozo-addons-for-elementor' ),
+			'label'    => esc_html__( 'Text Shadow', 'wpmozo-addons-lite-for-elementor' ),
 			'selector' => '{{WRAPPER}} .wpmozo_post_ticker_label',
 		)
 	);
@@ -452,7 +455,7 @@ $this->start_controls_section(
 	$this->start_controls_section(
 		'post_item_styling',
 		array(
-			'label' => esc_html__( 'Post Item', 'wpmozo-addons-for-elementor' ),
+			'label' => esc_html__( 'Post Item', 'wpmozo-addons-lite-for-elementor' ),
 			'tab'   => Controls_Manager::TAB_STYLE,
 		)
 	);
@@ -461,13 +464,13 @@ $this->start_controls_section(
 	$this->start_controls_tab(
 		'post_item_normal_tab',
 		array(
-			'label' => esc_html__( 'Normal', 'wpmozo-addons-for-elementor' ),
+			'label' => esc_html__( 'Normal', 'wpmozo-addons-lite-for-elementor' ),
 		)
 	);
 	$this->add_responsive_control(
 		'post_item_text_color',
 		array(
-			'label'     => esc_html__( 'Text Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Text Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_post_ticker_post_title' => 'color: {{VALUE}}; transition:all 300ms;',
@@ -478,7 +481,7 @@ $this->start_controls_section(
 		Group_Control_Typography::get_type(),
 		array(
 			'name'     => 'post_item_typography',
-			'label'    => esc_html__( 'Typography', 'wpmozo-addons-for-elementor' ),
+			'label'    => esc_html__( 'Typography', 'wpmozo-addons-lite-for-elementor' ),
 			'exclude'  => array( 'font_size' ),
 			'selector' => '{{WRAPPER}} .wpmozo_post_ticker_post_title',
 		)
@@ -486,7 +489,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'post_item_text_size',
 		array(
-			'label'     => esc_html__( 'Font Size', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Font Size', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::SLIDER,
 			'default'   => array(
 				'size' => 20,
@@ -506,7 +509,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'items_bar_background_color',
 		array(
-			'label'     => esc_html__( 'Bar Background Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Bar Background Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'default'   => '#f5f5f5',
 			'selectors' => array(
@@ -535,7 +538,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'post_items_bar_border_radius',
 		array(
-			'label'      => esc_html__( 'Bar Border Radius', 'wpmozo-addons-for-elementor' ),
+			'label'      => esc_html__( 'Bar Border Radius', 'wpmozo-addons-lite-for-elementor' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => array( 'px', '%', 'em', 'rem', 'custom' ),
 			'selectors'  => array(
@@ -547,13 +550,13 @@ $this->start_controls_section(
 	$this->start_controls_tab(
 		'post_item_hover_tab',
 		array(
-			'label' => esc_html__( 'Hover', 'wpmozo-addons-for-elementor' ),
+			'label' => esc_html__( 'Hover', 'wpmozo-addons-lite-for-elementor' ),
 		)
 	);
 	$this->add_responsive_control(
 		'post_item_text_color_hover',
 		array(
-			'label'     => esc_html__( 'Text Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Text Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_post_ticker_post_title:hover' => 'color: {{VALUE}};',
@@ -564,7 +567,7 @@ $this->start_controls_section(
 		Group_Control_Typography::get_type(),
 		array(
 			'name'     => 'post_item_typography_hover',
-			'label'    => esc_html__( 'Typography', 'wpmozo-addons-for-elementor' ),
+			'label'    => esc_html__( 'Typography', 'wpmozo-addons-lite-for-elementor' ),
 			'exclude'  => array( 'font_size' ),
 			'selector' => '{{WRAPPER}} .wpmozo_post_ticker_post_title:hover',
 		)
@@ -572,7 +575,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'post_item_text_size_hover',
 		array(
-			'label'     => esc_html__( 'Font Size', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Font Size', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::SLIDER,
 			'range'     => array(
 				'px' => array(
@@ -588,7 +591,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'items_bar_background_color_hover',
 		array(
-			'label'     => esc_html__( 'Bar Background Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Bar Background Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_post_ticker_items:hover' => 'background-color: {{VALUE}};',
@@ -616,7 +619,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'post_items_bar_border_radius_hover',
 		array(
-			'label'      => esc_html__( 'Bar Border Radius', 'wpmozo-addons-for-elementor' ),
+			'label'      => esc_html__( 'Bar Border Radius', 'wpmozo-addons-lite-for-elementor' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => array( 'px', '%', 'em', 'rem', 'custom' ),
 			'selectors'  => array(
@@ -640,7 +643,7 @@ $this->start_controls_section(
 		$this->add_responsive_control(
 			'post_items_bar_margin',
 			array(
-				'label'      => esc_html__( 'Bar Margin', 'wpmozo-addons-for-elementor' ),
+				'label'      => esc_html__( 'Bar Margin', 'wpmozo-addons-lite-for-elementor' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
@@ -662,7 +665,7 @@ $this->start_controls_section(
 		$this->add_responsive_control(
 			'post_item_padding',
 			array(
-				'label'      => esc_html__( 'Item Padding', 'wpmozo-addons-for-elementor' ),
+				'label'      => esc_html__( 'Item Padding', 'wpmozo-addons-lite-for-elementor' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
@@ -677,7 +680,7 @@ $this->start_controls_section(
 		Group_Control_Text_Shadow::get_type(),
 		array(
 			'name'     => 'post_item_text_shadow',
-			'label'    => esc_html__( 'Text Shadow', 'wpmozo-addons-for-elementor' ),
+			'label'    => esc_html__( 'Text Shadow', 'wpmozo-addons-lite-for-elementor' ),
 			'selector' => '{{WRAPPER}} .wpmozo_post_ticker_post_title',
 			'separator' => 'before'
 		)
@@ -686,7 +689,7 @@ $this->start_controls_section(
 	$this->start_controls_section(
 		'separator_section',
 		array(
-			'label'     => esc_html__( 'Separator', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Separator', 'wpmozo-addons-lite-for-elementor' ),
 			'tab'       => Controls_Manager::TAB_STYLE,
 			'condition' => array(
 				'ticker_effect' => 'scroll',
@@ -696,7 +699,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'separator_font_size',
 		array(
-			'label'     => esc_html__( 'Font Size', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Font Size', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::SLIDER,
 			'default'   => array(
 				'size' => 20,
@@ -718,7 +721,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'separator_icon_color',
 		array(
-			'label'     => esc_html__( 'Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_ticker_icon_separator i, .wpmozo_ticker_effect_scroll .wpmozo_post_ticker_item::after' => 'color: {{VALUE}};',
@@ -729,7 +732,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'separator_padding',
 		array(
-			'label'      => esc_html__( 'Padding', 'wpmozo-addons-for-elementor' ),
+			'label'      => esc_html__( 'Padding', 'wpmozo-addons-lite-for-elementor' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => array( 'px', 'em', '%' ),
 			'selectors'  => array(
@@ -741,7 +744,7 @@ $this->start_controls_section(
 	$this->start_controls_section(
 		'arrows_section',
 		array(
-			'label'     => esc_html__( 'Arrows', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Arrows', 'wpmozo-addons-lite-for-elementor' ),
 			'tab'       => Controls_Manager::TAB_STYLE,
 			'condition' => array(
 				'ticker_effect' => array( 'fade', 'slide' ),
@@ -751,7 +754,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'arrows_container_padding',
 		array(
-			'label'      => esc_html__( 'Container Padding', 'wpmozo-addons-for-elementor' ),
+			'label'      => esc_html__( 'Container Padding', 'wpmozo-addons-lite-for-elementor' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => array( 'px', 'em', '%' ),
 			'default'    => array(
@@ -768,7 +771,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'arrows_padding',
 		array(
-			'label'      => esc_html__( 'Padding', 'wpmozo-addons-for-elementor' ),
+			'label'      => esc_html__( 'Padding', 'wpmozo-addons-lite-for-elementor' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => array( 'px', 'em', '%' ),
 			'selectors'  => array(
@@ -779,7 +782,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'arrow_font_size',
 		array(
-			'label'     => esc_html__( 'Font Size', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Font Size', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::SLIDER,
 			'default'   => array(
 				'size' => 18,
@@ -801,13 +804,13 @@ $this->start_controls_section(
 	$this->start_controls_tab(
 		'arrows_normal_tab',
 		array(
-			'label' => esc_html__( 'Normal', 'wpmozo-addons-for-elementor' ),
+			'label' => esc_html__( 'Normal', 'wpmozo-addons-lite-for-elementor' ),
 		)
 	);
 	$this->add_control(
 		'arrows_container_background_color',
 		array(
-			'label'     => esc_html__( 'Container Background Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Container Background Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_swiper_navigation' => 'background-color: {{VALUE}}; transition:all 300ms;',
@@ -817,7 +820,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'arrows_text_color',
 		array(
-			'label'     => esc_html__( 'Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_post_ticker_bar .wpmozo_swiper_navigation .swiper-button-next,{{WRAPPER}} .wpmozo_post_ticker_bar .wpmozo_swiper_navigation .swiper-button-prev' => 'color: {{VALUE}}; transition:all 300ms;',
@@ -828,7 +831,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'arrows_background_color',
 		array(
-			'label'     => esc_html__( 'Background Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Background Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_swiper_navigation .swiper-button-next, .wpmozo_swiper_navigation .swiper-button-prev' => 'background-color: {{VALUE}}; transition:all 300ms;',
@@ -845,7 +848,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'arrows_border_radius',
 		array(
-			'label'      => esc_html__( 'Border Radius', 'wpmozo-addons-for-elementor' ),
+			'label'      => esc_html__( 'Border Radius', 'wpmozo-addons-lite-for-elementor' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => array( 'px', '%', 'em', 'rem', 'custom' ),
 			'selectors'  => array(
@@ -857,13 +860,13 @@ $this->start_controls_section(
 	$this->start_controls_tab(
 		'arrows_hover_tab',
 		array(
-			'label' => esc_html__( 'Hover', 'wpmozo-addons-for-elementor' ),
+			'label' => esc_html__( 'Hover', 'wpmozo-addons-lite-for-elementor' ),
 		)
 	);
 	$this->add_control(
 		'arrows_container_background_color_hover',
 		array(
-			'label'     => esc_html__( 'Container Background Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Container Background Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_swiper_navigation:hover' => 'background-color: {{VALUE}};',
@@ -873,7 +876,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'arrows_text_color_hover',
 		array(
-			'label'     => esc_html__( 'Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_swiper_navigation .swiper-button-next:hover, .wpmozo_swiper_navigation .swiper-button-prev:hover' => 'color: {{VALUE}};',
@@ -883,7 +886,7 @@ $this->start_controls_section(
 	$this->add_control(
 		'arrows_background_color_hover',
 		array(
-			'label'     => esc_html__( 'Background Color', 'wpmozo-addons-for-elementor' ),
+			'label'     => esc_html__( 'Background Color', 'wpmozo-addons-lite-for-elementor' ),
 			'type'      => Controls_Manager::COLOR,
 			'selectors' => array(
 				'{{WRAPPER}} .wpmozo_swiper_navigation .swiper-button-next:hover, .wpmozo_swiper_navigation .swiper-button-prev:hover' => 'background-color: {{VALUE}};',
@@ -900,7 +903,7 @@ $this->start_controls_section(
 	$this->add_responsive_control(
 		'arrows_border_radius_hover',
 		array(
-			'label'      => esc_html__( 'Border Radius', 'wpmozo-addons-for-elementor' ),
+			'label'      => esc_html__( 'Border Radius', 'wpmozo-addons-lite-for-elementor' ),
 			'type'       => Controls_Manager::DIMENSIONS,
 			'size_units' => array( 'px', '%', 'em', 'rem', 'custom' ),
 			'selectors'  => array(

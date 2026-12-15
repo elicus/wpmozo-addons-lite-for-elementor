@@ -80,12 +80,12 @@ class WPMOZO_Addons_Lite_For_Elementor_Settings {
 			$value = array_map( 'sanitize_text_field', $value );
 
 			foreach ( $options as $key => $option ) {
-				if( in_array( $option, $pros ) ){
+				if( in_array( $option, $pros, true ) ){
 					$checked = in_array( $key, explode( ',', $inactive_value ), true ) ? '' : checked( 1, 1, false );
 					$list   .= '
 					<span class="wpmozo_ae_checkbox_wrapper wpmozo-ae-icon-'.$key.' wpmozo_pro">
 						<label for="' . esc_attr( $key ) . '">' . ucwords( esc_html( $option ) ) . '</label>
-						<input disabled type="checkbox" class="wpmozo_ae_panel_checkbox" id="' . esc_attr( $key ) . '" value="' . esc_attr( $key ) . '" ' . (defined('WPMOZO_ADDONS_FOR_ELEMENTOR_VERSION') ? esc_attr( $checked ) : '') . '>
+						<input type="checkbox" class="wpmozo_ae_panel_checkbox" id="' . esc_attr( $key ) . '" value="' . esc_attr( $key ) . '" ' . esc_attr( $checked ) . '>
 						<span class="wpmozo_toggle_slider">
 						    <span class="wpmozo_toggle_dot"></span>
 						</span>

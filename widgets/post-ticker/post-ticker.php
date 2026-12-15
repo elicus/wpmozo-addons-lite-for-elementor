@@ -42,7 +42,7 @@ if ( ! class_exists( 'WPMOZO_AE_Post_Ticker' ) ) {
 		 * @return string Widget title.
 		 */
 		public function get_title() {
-			return esc_html__( 'Post Ticker', 'wpmozo-addons-for-elementor' );
+			return esc_html__( 'Post Ticker', 'wpmozo-addons-lite-for-elementor' );
 		}
 
 		/**
@@ -162,14 +162,18 @@ if ( ! class_exists( 'WPMOZO_AE_Post_Ticker' ) ) {
 			$custom_separator = isset($settings['custom_separator']) ? $settings['custom_separator'] : '';
 
 			if ( ! empty( $custom_separator ) ) {
-				// Escape quotes and slashes properly for CSS
-				$separator_safe = addslashes( $custom_separator );
+				// Every character becomes a CSS escape (e.g. "\2022 "), so the value can never close the string, the rule or the <style> element.
+				$separator_safe = $this->wpmozo_css_escape_string( $custom_separator );
 
-				echo '<style>
-					.elementor-'. get_the_ID().' .elementor-element.elementor-element-'.$this->get_id().' .wpmozo_ticker_effect_scroll .wpmozo_post_ticker_item::after {
-						content: "' . $separator_safe . '" !important;
-					}
-				</style>';
+				if ( '' !== $separator_safe ) {
+					$separator_css = sprintf(
+						'.elementor-%1$d .elementor-element.elementor-element-%2$s .wpmozo_ticker_effect_scroll .wpmozo_post_ticker_item::after { content: "%3$s" !important; }',
+						absint( get_the_ID() ),
+						esc_attr( $this->get_id() ),
+						$separator_safe
+					);
+					echo '<style>' . $separator_css . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- IDs are escaped above and the separator holds only hex CSS escapes and spaces.
+				}
 			}
 
 			$post_type = isset( $settings['post_type'] ) && ! empty( $settings['post_type'] ) ? sanitize_text_field( $settings['post_type'] ) : 'post';
@@ -409,7 +413,7 @@ if ( ! class_exists( 'WPMOZO_AE_Post_Ticker' ) ) {
 											}
 											if( 'svg' === $settings[ 'next_arrow_icon' ][ 'library' ] ) {	
 												?><div <?php $this->print_render_attribute_string( 'swiper_arrow_next' )?> ><?php 
-														Icons_Manager::render( 
+														Icons_Manager::render_icon( 
 															$settings[ 'next_arrow_icon' ],
 															array(
 																'aria-hidden' => 'true',
@@ -499,6 +503,51 @@ if ( ! class_exists( 'WPMOZO_AE_Post_Ticker' ) ) {
 				<?php wp_reset_postdata(); ?>
 				<?php
 			endif;
+		}
+
+		/**
+		 * Turn a string into CSS escape sequences for use inside a quoted CSS `content` value.
+		 *
+		 * Every character becomes "\<hex code point> ", so the result holds only
+		 * backslashes, hex digits and spaces: it cannot end the string, the rule or
+		 * the <style> element, and any character (quotes, symbols, emoji) still shows.
+		 *
+		 * @since 1.9.1
+		 *
+		 * @param mixed $value Raw text.
+		 *
+		 * @return string Escaped text, or an empty string when the value is not valid UTF-8 text.
+		 */
+		private function wpmozo_css_escape_string( $value ) {
+			if ( ! is_scalar( $value ) ) {
+				return '';
+			}
+
+			$chars = preg_split( '//u', (string) $value, -1, PREG_SPLIT_NO_EMPTY );
+			if ( empty( $chars ) ) {
+				return '';
+			}
+
+			$escaped = '';
+			foreach ( $chars as $char ) {
+				$bytes = array_values( unpack( 'C*', $char ) );
+				switch ( count( $bytes ) ) {
+					case 1:
+						$code_point = $bytes[0];
+						break;
+					case 2:
+						$code_point = ( ( $bytes[0] & 0x1F ) << 6 ) | ( $bytes[1] & 0x3F );
+						break;
+					case 3:
+						$code_point = ( ( $bytes[0] & 0x0F ) << 12 ) | ( ( $bytes[1] & 0x3F ) << 6 ) | ( $bytes[2] & 0x3F );
+						break;
+					default:
+						$code_point = ( ( $bytes[0] & 0x07 ) << 18 ) | ( ( $bytes[1] & 0x3F ) << 12 ) | ( ( $bytes[2] & 0x3F ) << 6 ) | ( $bytes[3] & 0x3F );
+				}
+				$escaped .= '\\' . dechex( $code_point ) . ' ';
+			}
+
+			return $escaped;
 		}
 	}
 }

@@ -83,7 +83,6 @@ $this->start_controls_section(
 		array( 
 			'label'        => esc_html__( 'Shake on Flip', 'wpmozo-addons-lite-for-elementor' ),
 			'type'         => Controls_Manager::CHOOSE,
-			'label_block'  => true,
 			'options'      => array( 
 				'no'  => array( 
 					'title' => esc_html__( 'No', 'wpmozo-addons-lite-for-elementor' ),

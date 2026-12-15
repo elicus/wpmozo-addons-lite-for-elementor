@@ -1570,7 +1570,7 @@ $repeater = new Repeater();
 		$this->add_responsive_control(
 			'container_padding',
 			array(
-				'label'      => esc_html__( 'Padding', 'wpmozo-addons-for-elementor' ),
+				'label'      => esc_html__( 'Padding', 'wpmozo-addons-lite-for-elementor' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
@@ -1592,7 +1592,7 @@ $repeater = new Repeater();
 		$this->add_responsive_control(
 			'container_margin',
 			array(
-				'label'      => esc_html__( 'Margin', 'wpmozo-addons-for-elementor' ),
+				'label'      => esc_html__( 'Margin', 'wpmozo-addons-lite-for-elementor' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(

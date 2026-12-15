@@ -1,5 +1,36 @@
 Changelog for WPMozo Addons Lite for Elementor
 
+2026-12-11 - Version 1.9.1
+- NEW: Translation template (languages/wpmozo-addons-lite-for-elementor.pot) with every translatable string of the plugin.
+- UPDATED: Minimum requirements are now WordPress 6.5, PHP 7.4 and Elementor 3.16.
+- FIXED: Post Ticker settings, the settings page and a few labels in other widgets now use this plugin's text domain, so they can be translated.
+- FIXED: Security - Settings page tabs added by add-ons and the Coupon tooltip ID are now escaped.
+- UPDATED: Tested up to WordPress 7.2. Translations are now loaded by WordPress.org instead of the plugin.
+- IMPROVED: Code cleanup from WordPress coding standards checks: removed duplicate widget control settings (no visible change), replaced extract() in Testimonial Slider, and Facebook Like and Facebook Share scripts now load in the footer.
+- IMPROVED: Replaced GSAP and ScrollTrigger, which are not GPL-compatible, with Anime.js (MIT) and a built-in scroll helper. Affects Horizontal Scrolling Posts, Hover List, Image Card Ticker, Scroll Stack Cards, Scroll Text, Scrolling SVG, Scrolling Zoom Gallery and Wavy Gallery; their settings and appearance are unchanged.
+- CHANGED: The plugin no longer allows SVG uploads on its own. To upload SVG files, turn on Elementor > Settings > Advanced > Enable Unfiltered File Uploads (Elementor sanitizes every SVG). SVG files already in the Media Library keep working.
+- IMPROVED: Masonry and imagesLoaded now use the copies included with WordPress instead of bundled copies.
+- IMPROVED: The settings page logo and the Team Member and Testimonial meta box icons now load from the plugin instead of an external site.
+- IMPROVED: Readable source files are now included for all minified scripts and styles. The readme now documents the external services used by the Facebook and Twitter widgets, and the plugin source code.
+- REMOVED: Locked Pro widgets from the widget list on the settings page. Pro widgets are listed only when WPMozo Addons for Elementor is active.
+- REMOVED: The sale banner from the settings page.
+- FIXED: Security - Only administrators (users who can manage options) can save the plugin settings.
+- FIXED: Security - (Post Ticker) The custom separator is now escaped before it is printed in the page CSS.
+- FIXED: Security - (Text Animator) Animated words are now always shown as plain text.
+- FIXED: Security - Select2 search requests in the editor now need a logged-in user who can edit posts.
+- FIXED: Security - (Testimonial Slider) Private testimonials are shown only to users who may read them.
+- FIXED: Security - (Team Slider) The designation heading level accepts only H1-H6.
+- FIXED: Security - (Advanced Tooltip) Only published Elementor templates can be shown, and their output is escaped.
+- FIXED: Security - Added direct file access protection to widget control and layout files.
+- FIXED: Security - (Logo Slider, Team Slider, Before After Slider) Slider settings are now passed to the widget scripts as escaped data instead of inline JavaScript.
+- FIXED: (Logo Slider, Team Slider) The mobile "slides per group" setting is now used on mobile instead of the tablet value.
+- FIXED: "Rate us" links now open this plugin's reviews page.
+- FIXED: (Logo Slider, Team Slider, Testimonial Slider) Fatal error when the next slide arrow used an uploaded SVG icon.
+- FIXED: (Team Slider) Fatal error "Cannot redeclare function" when the widget settings were loaded more than once.
+- FIXED: (Testimonial Slider) Fatal error on PHP 8 when testimonials were filtered by category.
+- FIXED: (Blog Categories) Fatal error on PHP 8 when only one category was selected.
+- FIXED: (Team Slider) PHP warnings when "Show Skills" is on and a team member has no skills saved.
+
 2026-05-05 - Version 1.9.0
 - NEW: New widget Blog Categories.
 - NEW: New widget Alert Box.

@@ -162,7 +162,8 @@ if ( ! class_exists( 'WPMOZO_AE_Blog_Categories' ) ) {
 			);
 
 			if ( ! empty( $selected_cats ) ) {
-				$args['include'] = array_map( 'intval', $selected_cats );
+				// Cast to a list: a single saved value is a string, which array_map() rejects on PHP 8.
+				$args['include'] = array_map( 'intval', (array) $selected_cats );
 			}
 
 			$categories = get_terms( $args );

@@ -68,7 +68,6 @@ $this->start_controls_section(
 				array( 
 					'label'       => esc_html__( 'Show Label Only on Hover', 'wpmozo-addons-lite-for-elementor' ),
 					'type'        => Controls_Manager::CHOOSE,
-					'label_block' => true,
 					'options'     => array( 
 						'1' => array( 
 							'title' => esc_html__( 'No', 'wpmozo-addons-lite-for-elementor' ),
@@ -166,7 +165,6 @@ $this->start_controls_section(
 				array( 
 					'label'       => esc_html__( 'Show Label Only on Hover', 'wpmozo-addons-lite-for-elementor' ),
 					'type'        => Controls_Manager::CHOOSE,
-					'label_block' => true,
 					'options'     => array( 
 						'1' => array( 
 							'title' => esc_html__( 'No', 'wpmozo-addons-lite-for-elementor' ),
@@ -403,7 +401,6 @@ $this->start_controls_section(
 		array( 
 			'name'      => 'label_text_shadow',
 			'label'     => esc_html__( 'Text Shadow', 'wpmozo-addons-lite-for-elementor' ),
-			'separator' => 'after',
 			'selector'  => '{{WRAPPER}} .twentytwenty-before-label:before, {{WRAPPER}} .twentytwenty-after-label:before',
 			'separator' => 'before',
 		 )

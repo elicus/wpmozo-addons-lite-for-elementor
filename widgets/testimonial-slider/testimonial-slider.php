@@ -102,7 +102,7 @@ if ( ! class_exists( 'WPMOZO_AE_Testimonial_Slider' ) ) {
 		 */
 		
 		public function get_style_depends() {
-			wp_register_style( 'wpmozo-ae-testimonial-slider-style', plugins_url( 'assets/css/style.min.css', __FILE__ ) );
+			wp_register_style( 'wpmozo-ae-testimonial-slider-style', plugins_url( 'assets/css/style.min.css', __FILE__ ), array(), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION );
 
 			return array( 'wpmozo-ae-testimonial-slider-style', 'wpmozo-ae-swiper-style', 'wpmozo-ae-font-awesome-style' );
 		}
@@ -159,7 +159,7 @@ if ( ! class_exists( 'WPMOZO_AE_Testimonial_Slider' ) ) {
 			$testimonial_layout                 = esc_attr( $settings[ 'testimonial_layout' ] );
 			$testimonial_layout                 = wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_validate_layout( $testimonial_layout, array( 'layout1', 'layout2' ) );
 			$testimonial_number                 = $settings['testimonial_number'];
-			$include_categories                 = isset( $settings['include_categories'] ) && '' !== $settings['include_categories'] ? implode(',', $settings['include_categories'] ) : '';
+			$include_categories                 = ! empty( $settings['include_categories'] ) ? implode( ',', (array) $settings['include_categories'] ) : '';
 			$testimonial_number                 = ( 0 === $testimonial_number ) ? -1 : (int) $testimonial_number;
 			$show_arrow_on_hover                = $settings['show_arrow_on_hover'];
 			$testimonial_order_by               = $settings['testimonial_order_by'];
@@ -173,7 +173,54 @@ if ( ! class_exists( 'WPMOZO_AE_Testimonial_Slider' ) ) {
 			$custom_position_closing_quote_icon = $settings['custom_position_closing_quote_icon'];
 			$custom_position_opening_quote_icon = $settings['custom_position_opening_quote_icon'];
 
-			extract($settings); // To make code more readable.
+			// Settings used as variables below and in the layout files (this replaces extract()).
+			$arrows_position                    = $settings['arrows_position'];
+			$author_image_size                  = $settings['author_image_size'];
+			$autoplay                           = $settings['autoplay'];
+			$autoplay_speed                     = $settings['autoplay_speed'];
+			$closing_quote_icon_position        = $settings['closing_quote_icon_position'];
+			$control_dot_style                  = $settings['control_dot_style'];
+			$coverflow_depth                    = $settings['coverflow_depth'];
+			$coverflow_rotate                   = $settings['coverflow_rotate'];
+			$custom_position_closing_quote_icon = $settings['custom_position_closing_quote_icon'];
+			$custom_position_opening_quote_icon = $settings['custom_position_opening_quote_icon'];
+			$enable_coverflow_shadow            = $settings['enable_coverflow_shadow'];
+			$enable_dynamic_dots                = $settings['enable_dynamic_dots'];
+			$equalize_testimonials_height       = $settings['equalize_testimonials_height'];
+			$next_slide_arrow                   = $settings['next_slide_arrow'];
+			$opening_quote_icon_position        = $settings['opening_quote_icon_position'];
+			$pause_on_hover                     = $settings['pause_on_hover'];
+			$previous_slide_arrow               = $settings['previous_slide_arrow'];
+			$show_arrow                         = $settings['show_arrow'];
+			$show_arrow_on_hover                = $settings['show_arrow_on_hover'];
+			$show_author_company_name           = $settings['show_author_company_name'];
+			$show_author_designation            = $settings['show_author_designation'];
+			$show_author_image                  = $settings['show_author_image'];
+			$show_closing_quote_icon            = $settings['show_closing_quote_icon'];
+			$show_control_dot                   = $settings['show_control_dot'];
+			$show_opening_quote_icon            = $settings['show_opening_quote_icon'];
+			$show_rating                        = $settings['show_rating'];
+			$slide_effect                       = $settings['slide_effect'];
+			$slide_transition_duration          = $settings['slide_transition_duration'];
+			$slider_loop                        = $settings['slider_loop'];
+			$slides_per_group                   = $settings['slides_per_group'];
+			$space_between_slides               = $settings['space_between_slides'];
+			$testimonial_layout                 = $settings['testimonial_layout'];
+			$testimonial_number                 = $settings['testimonial_number'];
+			$testimonial_order                  = $settings['testimonial_order'];
+			$testimonial_order_by               = $settings['testimonial_order_by'];
+			$testimonial_per_slide              = $settings['testimonial_per_slide'];
+			$use_gravatar                       = $settings['use_gravatar'];
+			// Responsive values exist only when they were saved.
+			$testimonial_per_slide_tablet       = isset( $settings['testimonial_per_slide_tablet'] ) ? $settings['testimonial_per_slide_tablet'] : null;
+			$testimonial_per_slide_mobile       = isset( $settings['testimonial_per_slide_mobile'] ) ? $settings['testimonial_per_slide_mobile'] : null;
+			$slides_per_group_tablet            = isset( $settings['slides_per_group_tablet'] ) ? $settings['slides_per_group_tablet'] : null;
+			$slides_per_group_mobile            = isset( $settings['slides_per_group_mobile'] ) ? $settings['slides_per_group_mobile'] : null;
+			$space_between_slides_tablet        = isset( $settings['space_between_slides_tablet'] ) ? $settings['space_between_slides_tablet'] : null;
+			$space_between_slides_mobile        = isset( $settings['space_between_slides_mobile'] ) ? $settings['space_between_slides_mobile'] : null;
+
+			// Selected testimonial categories as term IDs, whether saved as a list or a single value.
+			$category_ids             = ! empty( $settings['include_categories'] ) ? array_filter( array_map( 'absint', (array) $settings['include_categories'] ) ) : array();
 
 			$slide_effect             = isset( $slide_effect ) ? $slide_effect : 'slide';
 			
@@ -265,14 +312,16 @@ if ( ! class_exists( 'WPMOZO_AE_Testimonial_Slider' ) ) {
 					'publish',
 					'private',
 				);
+				// Private testimonials only for users who may read them (authors see their own).
+				$args['perm'] = 'readable';
 			}
 
-			if ( '' !== $include_categories && !empty( $include_categories ) ) {
+			if ( ! empty( $category_ids ) ) {
 				$args['tax_query'] = array(
 					array(
 						'taxonomy' => 'wpmozo-ae-testimonial-category',
 						'field'    => 'term_id',
-						'terms'    => array_map( 'intval', $include_categories ),
+						'terms'    => $category_ids,
 						'operator' => 'IN',
 					),
 				);
@@ -299,7 +348,7 @@ if ( ! class_exists( 'WPMOZO_AE_Testimonial_Slider' ) ) {
 
 				$control_dot_class = ' ' . $control_dot_style;
 				?> 
-				<div class="wpmozo_swiper_wrapper <?php echo esc_attr( $equal_height ); ?>" data-attr="<?php echo esc_html( json_encode( $data_atts ) );?>">
+				<div class="wpmozo_swiper_wrapper <?php echo esc_attr( $equal_height ); ?>" data-attr="<?php echo esc_attr( wp_json_encode( $data_atts ) ); ?>">
 				<div class="wpmozo_testimonial_layout wpmozo_swiper_inner_wrap <?php echo esc_attr( $testimonial_layout ); ?> <?php echo esc_attr( $equal_height_class ); ?>">
 					<div class="swiper-container">
 					<div class="swiper-wrapper">
@@ -368,7 +417,7 @@ if ( ! class_exists( 'WPMOZO_AE_Testimonial_Slider' ) ) {
 						}
 						if( 'svg' === $settings[ 'next_slide_arrow' ][ 'library' ] ) {	
 							?><div <?php $this->print_render_attribute_string( 'swiper_arrow_next' )?> ><?php 
-									Icons_Manager::render( 
+									Icons_Manager::render_icon( 
 										$settings[ 'next_slide_arrow' ],
 										array( 
 											'aria-hidden' => 'true',

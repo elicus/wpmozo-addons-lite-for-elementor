@@ -11,7 +11,6 @@ use \Elementor\Group_Control_Background;
 use \Elementor\Group_Control_Typography;
 use \Elementor\Group_Control_Border;
 use \Elementor\Group_Control_Box_Shadow;
-use \Elementor\Controls_Manager\URL;
 
 // Button Iitem Section starts
 $this->start_controls_section( 

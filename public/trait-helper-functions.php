@@ -161,6 +161,173 @@ trait Wpmozo_Ae_Helper_Functions {
 	}
 
 	/**
+	 * Render a saved Elementor template for display inside a widget, escaped.
+	 *
+	 * Only a published Elementor library template (or a private one the visitor
+	 * may read) is rendered, so a saved ID can never show another post. The HTML
+	 * Elementor returns is filtered with wp_kses(); inline <style> blocks are kept,
+	 * with every "<" removed so they cannot close the element.
+	 *
+	 * @since 1.9.1
+	 *
+	 * @param mixed $template_id Template post ID from the widget settings.
+	 * @return string Safe HTML, or an empty string.
+	 */
+	public static function wpmozo_ae_get_elementor_template_html( $template_id ) {
+		$template_id = absint( $template_id );
+		$template    = $template_id ? get_post( $template_id ) : null;
+
+		if (
+			! $template ||
+			'elementor_library' !== $template->post_type ||
+			post_password_required( $template ) ||
+			! (
+				'publish' === $template->post_status ||
+				( 'private' === $template->post_status && current_user_can( 'read_post', $template->ID ) )
+			)
+		) {
+			return '';
+		}
+
+		$html = Plugin::instance()->frontend->get_builder_content_for_display( $template->ID, true );
+		if ( ! is_string( $html ) || '' === $html ) {
+			return '';
+		}
+
+		// Set inline styles aside: wp_kses() would turn the ">" of CSS selectors into "&gt;".
+		$styles = array();
+		$html   = preg_replace_callback(
+			'#<style\b([^>]*)>(.*?)</style>#is',
+			function ( $matches ) use ( &$styles ) {
+				$token            = '%%wpmozo-style-' . count( $styles ) . '%%';
+				$attributes       = preg_match( '/\bid=(["\'])([A-Za-z0-9_-]+)\1/', $matches[1], $id ) ? ' id="' . $id[2] . '"' : '';
+				$styles[ $token ] = '<style' . $attributes . '>' . str_replace( '<', '', $matches[2] ) . '</style>';
+				return $token;
+			},
+			$html
+		);
+
+		$html = wp_kses( $html, self::wpmozo_ae_get_allowed_template_html() );
+
+		return strtr( $html, $styles );
+	}
+
+	/**
+	 * HTML allowed in an Elementor template shown inside a widget.
+	 *
+	 * Post HTML, plus the SVG, iframe, video, form and link markup that Elementor
+	 * widgets print. <script> is not allowed.
+	 *
+	 * @since 1.9.1
+	 *
+	 * @return array
+	 */
+	public static function wpmozo_ae_get_allowed_template_html() {
+		static $allowed = null;
+
+		if ( null !== $allowed ) {
+			return $allowed;
+		}
+
+		$svg_presentation = array(
+			'class'           => true,
+			'fill'            => true,
+			'fill-rule'       => true,
+			'clip-rule'       => true,
+			'stroke'          => true,
+			'stroke-width'    => true,
+			'stroke-linecap'  => true,
+			'stroke-linejoin' => true,
+			'transform'       => true,
+			'style'           => true,
+		);
+		$form_field = array(
+			'type'        => true,
+			'name'        => true,
+			'value'       => true,
+			'placeholder' => true,
+			'required'    => true,
+			'checked'     => true,
+			'selected'    => true,
+			'disabled'    => true,
+			'multiple'    => true,
+			'min'         => true,
+			'max'         => true,
+			'step'        => true,
+			'pattern'     => true,
+			'size'        => true,
+			'rows'        => true,
+			'cols'        => true,
+			'for'         => true,
+			'aria-label'  => true,
+			'aria-required' => true,
+		);
+
+		$extra = array(
+			'svg'      => array(
+				'xmlns'       => true,
+				'viewbox'     => true,
+				'width'       => true,
+				'height'      => true,
+				'aria-hidden' => true,
+				'focusable'   => true,
+				'role'        => true,
+			) + $svg_presentation,
+			'g'        => $svg_presentation,
+			'path'     => array( 'd' => true ) + $svg_presentation,
+			'circle'   => array( 'cx' => true, 'cy' => true, 'r' => true ) + $svg_presentation,
+			'ellipse'  => array( 'cx' => true, 'cy' => true, 'rx' => true, 'ry' => true ) + $svg_presentation,
+			'rect'     => array( 'x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true, 'ry' => true ) + $svg_presentation,
+			'line'     => array( 'x1' => true, 'y1' => true, 'x2' => true, 'y2' => true ) + $svg_presentation,
+			'polygon'  => array( 'points' => true ) + $svg_presentation,
+			'polyline' => array( 'points' => true ) + $svg_presentation,
+			'use'      => array( 'href' => true, 'xlink:href' => true ),
+			'defs'     => array(),
+			'title'    => array(),
+			'iframe'   => array(
+				'src'             => true,
+				'title'           => true,
+				'width'           => true,
+				'height'          => true,
+				'frameborder'     => true,
+				'allow'           => true,
+				'allowfullscreen' => true,
+				'loading'         => true,
+				'referrerpolicy'  => true,
+				'sandbox'         => true,
+				'class'           => true,
+				'style'           => true,
+			),
+			'video'    => array( 'src' => true, 'poster' => true, 'controls' => true, 'autoplay' => true, 'loop' => true, 'muted' => true, 'playsinline' => true, 'preload' => true, 'width' => true, 'height' => true, 'class' => true ),
+			'source'   => array( 'src' => true, 'type' => true ),
+			'form'     => array( 'action' => true, 'method' => true, 'name' => true, 'class' => true, 'id' => true, 'novalidate' => true ),
+			'input'    => $form_field + array( 'class' => true, 'id' => true ),
+			'select'   => $form_field + array( 'class' => true, 'id' => true ),
+			'option'   => $form_field,
+			'textarea' => $form_field + array( 'class' => true, 'id' => true ),
+			'button'   => $form_field + array( 'class' => true, 'id' => true ),
+			'link'     => array( 'rel' => true, 'href' => true, 'id' => true, 'media' => true, 'type' => true ),
+			'img'      => array( 'decoding' => true, 'loading' => true, 'fetchpriority' => true, 'sizes' => true, 'srcset' => true ),
+			// The Flip Box widget stores its direction in this attribute.
+			'div'      => array( 'flip-direction' => true ),
+		);
+
+		$allowed = wp_kses_allowed_html( 'post' );
+		foreach ( $extra as $tag => $attributes ) {
+			$allowed[ $tag ] = isset( $allowed[ $tag ] ) ? array_merge( $allowed[ $tag ], $attributes ) : $attributes;
+		}
+
+		// Elementor stores widget settings in data-* attributes; keep them on every tag.
+		foreach ( $allowed as $tag => $attributes ) {
+			if ( is_array( $attributes ) ) {
+				$allowed[ $tag ]['data-*'] = true;
+			}
+		}
+
+		return $allowed;
+	}
+
+	/**
 	 * Function to get testimonial categories.
 	 *
 	 * @since    1.3.0
@@ -177,6 +344,30 @@ trait Wpmozo_Ae_Helper_Functions {
 	        }
 	    }
 	    return $dynamic_options;
+	}
+
+	/**
+	 * Function to get team member categories.
+	 *
+	 * Replaces the global function the Team Slider controls file declared,
+	 * which was redeclared (a fatal error) when its controls were built twice.
+	 *
+	 * @since    1.9.1
+	 */
+	public static function wpmozo_ae_get_team_member_categories() {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'wpmozo-ae-team-member-category',
+				'hide_empty' => false,
+			)
+		);
+		$dynamic_options = array();
+		if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
+			foreach ( $terms as $term ) {
+				$dynamic_options[ $term->term_id ] = $term->name;
+			}
+		}
+		return $dynamic_options;
 	}
 
 	/**

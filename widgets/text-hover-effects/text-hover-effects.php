@@ -169,12 +169,12 @@ if ( ! class_exists( 'WPMOZO_AE_Text_Hover_Effects' ) ) {
 
 				foreach ( $words as $word ) {
 
-					$chars      = mb_str_split( $word );
+					$chars      = function_exists( 'mb_str_split' ) ? mb_str_split( $word ) : preg_split( '//u', $word, -1, PREG_SPLIT_NO_EMPTY );
 					$char_spans = array();
 
 					foreach ( $chars as $ch ) {
 						$char_spans[] =
-							'<span style="transition-delay:' . esc_attr( $delay ) . 's;">' .
+							'<span style="--wpmozo-thf-delay:' . esc_attr( round( $delay, 1 ) ) . 's;">' .
 								esc_html( $ch ) .
 							'</span>';
 

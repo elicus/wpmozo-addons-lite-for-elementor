@@ -3,16 +3,14 @@
  * Plugin Name: WPMozo Addons Lite for Elementor
  * Plugin URI: https://wpmozo.com
  * Description: WPMozo Addons Lite for Elementor is a free multipurpose plugin that comes with a set of essential Elementor widgets. These powerful and easy-to-use widgets help you build engaging web pages and improve your site's overall design and functionality.
- * Version: 1.9.0
+ * Version: 1.9.1
  * Author: Elicus
  * Author URI: https://elicus.com/
  * License: GPL-2.0+
  * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain: wpmozo-addons-lite-for-elementor
- * Domain Path: /languages
- * Requires at least: 5.3
- * Requires PHP: 5.6
- * Tested up to: 6.9
+ * Requires at least: 6.5
+ * Requires PHP: 7.4
  * Elementor tested up to: 4.0.6
  * Elementor Pro tested up to: 4.0.4
  * Requires Plugins: elementor
@@ -66,7 +64,7 @@ if ( ! function_exists( 'wpmozo_addons_lite_for_elementor_admin_notice_minimum_e
         echo wp_kses_post(
             '
             <div class="notice notice-warning is-dismissible">
-                <p>' . __( '<strong>WPMozo Addons Lite for Elementor</strong> requires <strong>Elementor</strong> version 2.0 or greater.', 'wpmozo-addons-lite-for-elementor' ) . '
+                <p>' . __( '<strong>WPMozo Addons Lite for Elementor</strong> requires <strong>Elementor</strong> version 3.16 or greater.', 'wpmozo-addons-lite-for-elementor' ) . '
                 </p>
             </div>'
         );
@@ -74,7 +72,7 @@ if ( ! function_exists( 'wpmozo_addons_lite_for_elementor_admin_notice_minimum_e
         deactivate_plugins( WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_BASENAME );
     }
     // Check for required Elementor version.
-    if ( file_exists(WP_PLUGIN_DIR . '/elementor/elementor.php') && is_plugin_active('elementor/elementor.php') && ! version_compare( ELEMENTOR_VERSION, '2.0', '>=' ) ) {
+    if ( file_exists(WP_PLUGIN_DIR . '/elementor/elementor.php') && is_plugin_active('elementor/elementor.php') && defined( 'ELEMENTOR_VERSION' ) && ! version_compare( ELEMENTOR_VERSION, '3.16.0', '>=' ) ) {
         add_action( 'admin_notices', 'wpmozo_addons_lite_for_elementor_admin_notice_minimum_elementor_version' );
         return;
     }
@@ -153,7 +151,7 @@ function wpmozo_addons_lite_for_elementor() {
  */
 function wpmozo_lite_handle_plugin_activation() {
     define( 'WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_SLUG', 'wpmozo-addons-lite-for-elementor' );
-    define( 'WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION', '1.9.0' );
+    define( 'WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION', '1.9.1' );
     define( 'WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_DIR_URL', plugin_dir_url( __FILE__ ) );
     define( 'WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_DIR_PATH', plugin_dir_path( __FILE__ ) );
     define( 'WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_OPTION', 'wpmozo-addons-for-elementor-option' );

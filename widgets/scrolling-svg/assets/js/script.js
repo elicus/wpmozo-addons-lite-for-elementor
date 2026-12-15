@@ -16,20 +16,13 @@ jQuery(window).on("elementor/frontend/init", function () {
             if (!$svg.length) return;
 
             var $elements = $svg.find('path, rect, circle, ellipse, polygon, polyline, line');
-            if (!$elements.length) return;
-            gsap.registerPlugin( ScrollTrigger );
-            if ( elementorFrontend.isEditMode() ) {
-                this.$element.init(function(){
-                    ScrollTrigger.getAll().forEach(trigger => {
-                        trigger.refresh();
-                    });
-                });
-            }
+            if (!$elements.length || !window.wpmozoScroll) return;
 
             var wrapper = $wrapper[0];
             var inner = $inner[0];
 
             var reverseDraw = $wrapper.data('reverse_draw') === 'yes';
+            var shapes = [];
 
 
             // Prepare SVG paths
@@ -43,39 +36,36 @@ jQuery(window).on("elementor/frontend/init", function () {
                     length = 400;
                 }
 
-                gsap.set(this, {
-                    strokeDasharray: length,
-                    strokeDashoffset: reverseDraw ? 0 : length
-                });
+                this.style.strokeDasharray = length;
+                this.style.strokeDashoffset = (reverseDraw ? 0 : length) + 'px';
 
                 jQuery(this).attr("data-length", length);
+                shapes.push({ el: this, length: length });
 
             });
 
-            // Timeline
-            var tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: wrapper,
-                    start: "top "+$wrapper.data('position_top'),
-                    end: "bottom bottom",
-                    scrub: 1,
-                    pin: inner,
-                    pinSpacing: true,
-                    invalidateOnRefresh: true
+            // Every shape draws at the same time, linearly, as the page scrolls.
+            var draw = {
+                set progress(p) {
+                    shapes.forEach(function (shape) {
+                        shape.el.style.strokeDashoffset = (reverseDraw ? shape.length * p : shape.length * (1 - p)) + 'px';
+                    });
                 }
+            };
+
+            window.wpmozoScroll.create({
+                trigger: wrapper,
+                start: "top "+$wrapper.data('position_top'),
+                end: "bottom bottom",
+                scrub: 1,
+                pin: inner,
+                pinSpacing: true,
+                animation: draw
             });
 
-            $elements.each(function () {
-
-                var length = parseFloat(jQuery(this).attr("data-length"));
-
-                tl.to(this, {
-                    strokeDashoffset: reverseDraw ? length : 0,
-                    //duration: speed,
-                    ease: "none"
-                }, 0);
-
-            });
+            if ( elementorFrontend.isEditMode() ) {
+                window.wpmozoScroll.refresh();
+            }
 
         }
 

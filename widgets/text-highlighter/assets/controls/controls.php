@@ -101,7 +101,6 @@ $this->start_controls_section(
             'label'     => esc_html__( 'Highlighter Color', 'wpmozo-addons-lite-for-elementor' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => array( 
-                '{{WRAPPER}} .wpmozo_text_highlighter_inner_wrapper svg path' => 'fill: {{VALUE}};',
                 '{{WRAPPER}} .wpmozo_text_highlighter_inner_wrapper svg path' => 'stroke: {{VALUE}};',
             ),
             'default'   => '#2B87DA', 

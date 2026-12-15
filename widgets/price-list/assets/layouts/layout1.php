@@ -1,3 +1,4 @@
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } // Exit if accessed directly. ?>
 <div class="wpmozo_price_list_layout wpmozo_price_list_<?php echo esc_attr( $layout ); ?> column_<?php echo esc_attr( $number_of_columns ); ?> wpmozo_currency_pos_<?php echo esc_attr( $currency_symbol_position ); ?>">
 	<?php foreach ( $items_content as $index => $item ) { ?>
 		<div class="wpmozo_price_list_item">

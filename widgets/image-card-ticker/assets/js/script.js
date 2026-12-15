@@ -16,47 +16,127 @@
 					let layout = $wrapper.data('layout') ?? 'marquee';
 					
 
-					// create
-					let mm = gsap.matchMedia();
+					// One context per media query, as gsap.matchMedia() gave.
+					let mm = wpmozoTickerMatchMedia();
 
 					// add a media query. When it matches, the associated function will run
-					mm.add("(min-width: 1024px)", () => {
+					mm.add("(min-width: 1024px)", (ctx) => {
 						if ('marquee' === layout) {
-								wpmozoInitImageCardTickerMarquee($wrapper);
+								wpmozoInitImageCardTickerMarquee($wrapper, ctx);
 						} else if ('3d_circular' === layout) {
-								wpmozoInitImageCardTicker3DCircle($wrapper);
+								wpmozoInitImageCardTicker3DCircle($wrapper, ctx);
 						} else if ('curve' === layout) {
-								wpmozoInitImageCardTickerCurve($wrapper);
+								wpmozoInitImageCardTickerCurve($wrapper, ctx);
 						}
 					});
 
-					mm.add("(max-width: 1024px) and (min-width: 768px)", () => {
+					mm.add("(max-width: 1024px) and (min-width: 768px)", (ctx) => {
 						if ('marquee' === layout) {
-								wpmozoInitImageCardTickerMarqueeTablet($wrapper);
+								wpmozoInitImageCardTickerMarqueeTablet($wrapper, ctx);
 						} else if ('3d_circular' === layout) {
-								wpmozoInitImageCardTicker3DCircleTablet($wrapper);
+								wpmozoInitImageCardTicker3DCircleTablet($wrapper, ctx);
 						} else if ('curve' === layout) {
-								wpmozoInitImageCardTickerCurveTablet($wrapper);
+								wpmozoInitImageCardTickerCurveTablet($wrapper, ctx);
 						}
 					});
 
-					mm.add("(max-width: 767px)", () => {
+					mm.add("(max-width: 767px)", (ctx) => {
 						if ('marquee' === layout) {
-								wpmozoInitImageCardTickerMarqueeMobile($wrapper);
+								wpmozoInitImageCardTickerMarqueeMobile($wrapper, ctx);
 						} else if ('3d_circular' === layout) {
-								wpmozoInitImageCardTicker3DCircleMobile($wrapper);
+								wpmozoInitImageCardTicker3DCircleMobile($wrapper, ctx);
 						} else if ('curve' === layout) {
-								wpmozoInitImageCardTickerCurveMobile($wrapper);
+								wpmozoInitImageCardTickerCurveMobile($wrapper, ctx);
 						}
 					});
 
 					
 				});
 
+				// Unitless sizes are pixels, as GSAP read them.
+				function px(value) {
+					return ('number' === typeof value || /^-?[\d.]+$/.test(String(value).trim())) ? value + 'px' : value;
+				}
+
+				// A card on the 3D ring. GSAP turned "z: radius" with a transform origin
+				// of -radius into this translation, after the stylesheet's centring.
+				function ring(radius, angle) {
+					let rad = angle * Math.PI / 180;
+					return 'translate(-50%, -50%) translate3d(' + (radius * Math.sin(rad)) + 'px, 0px, ' + (radius * Math.cos(rad)) + 'px) rotateY(' + angle + 'deg)';
+				}
+
+				// What a breakpoint changed: inline styles it set and loops it started.
+				function wpmozoTickerContext() {
+					let styles = new Map(),
+						loops  = [];
+					return {
+						set: function (el, props) {
+							if (!styles.has(el)) {
+								styles.set(el, el.getAttribute('style'));
+							}
+							Object.keys(props).forEach(function (key) {
+								el.style[key] = props[key];
+							});
+						},
+						// An endless linear loop over `seconds`, like repeat: -1, ease: 'none'.
+						loop: function (el, props, seconds) {
+							if (!styles.has(el)) {
+								styles.set(el, el.getAttribute('style'));
+							}
+							let params = Object.assign({ duration: parseFloat(seconds) * 1000, ease: 'linear', loop: true }, props);
+							let animation = window.anime.animate(el, params);
+							loops.push(animation);
+							return animation;
+						},
+						revert: function () {
+							loops.forEach(function (animation) {
+								animation.cancel();
+							});
+							loops = [];
+							styles.forEach(function (style, el) {
+								if (null === style) {
+									el.removeAttribute('style');
+								} else {
+									el.setAttribute('style', style);
+								}
+							});
+							styles.clear();
+						}
+					};
+				}
+
+				// Runs a function while its media query matches and reverts it after.
+				function wpmozoTickerMatchMedia() {
+					return {
+						add: function (query, run) {
+							if (!window.anime) {
+								return;
+							}
+							let mql = window.matchMedia(query),
+								ctx = null;
+							let apply = function () {
+								if (ctx) {
+									ctx.revert();
+									ctx = null;
+								}
+								if (mql.matches) {
+									ctx = wpmozoTickerContext();
+									run(ctx);
+								}
+							};
+							if (mql.addEventListener) {
+								mql.addEventListener('change', apply);
+							} else {
+								mql.addListener(apply);
+							}
+							apply();
+						}
+					};
+				}
+
 				// Marquee mobile responsive.
-				function wpmozoInitImageCardTickerMarqueeMobile($wrapper) {
-					// gsap.registerPlugin(ScrollTrigger);
-		
+				function wpmozoInitImageCardTickerMarqueeMobile($wrapper, ctx) {
+							
 					let $innerWrap = $wrapper.find('.wpmozo_image_card_ticker_inner');
 		
 					let direction = $wrapper.data('direction_mobile') || 'left',
@@ -88,26 +168,15 @@
 					let [startPos, endPos] = ['right', 'bottom'].includes(direction) ? [-distance, 0] : [0, -distance];
 					let prop = isVertical ? 'y' : 'x';
 					if (['right', 'bottom'].includes(direction)) {
-						gsap.set($innerWrap, { [prop]: startPos });
+						ctx.set($innerWrap[0], { transform: ('x' === prop ? 'translateX(' : 'translateY(') + startPos + 'px)' });
 					}
 		
 					let $items = $innerWrap.children();
 					$items.each((i, card) => {
-						gsap.set(card, {
-							width: imgWidth,
-							height: imgHeight,
-							marginRight: isVertical ? 0 : imgGap,
-							marginBottom: isVertical ? imgGap : 0,
-						});
+						ctx.set(card, { width: px(imgWidth), height: px(imgHeight), marginRight: px(isVertical ? 0 : imgGap), marginBottom: px(isVertical ? imgGap : 0) });
 					});
 		
-					let tween = gsap.to($innerWrap, {
-						[prop]: endPos,
-						duration: speed,
-						ease: 'none',
-						repeat: -1,
-						onRepeat: () => gsap.set($innerWrap, { [prop]: startPos })
-					});
+					let tween = ctx.loop($innerWrap[0], { [prop]: [startPos, endPos] }, speed);
 		
 					// Pause on hover
 					if (pauseOnHover === 'yes') {
@@ -118,9 +187,8 @@
 					$wrapper.addClass("marquee-inited");
 				}
 				// Marquee tablet responsive.
-				function wpmozoInitImageCardTickerMarqueeTablet($wrapper) {
-					// gsap.registerPlugin(ScrollTrigger);
-		
+				function wpmozoInitImageCardTickerMarqueeTablet($wrapper, ctx) {
+							
 					let $innerWrap = $wrapper.find('.wpmozo_image_card_ticker_inner');
 		
 					let direction = $wrapper.data('direction_tablet') || 'left',
@@ -152,26 +220,15 @@
 					let [startPos, endPos] = ['right', 'bottom'].includes(direction) ? [-distance, 0] : [0, -distance];
 					let prop = isVertical ? 'y' : 'x';
 					if (['right', 'bottom'].includes(direction)) {
-						gsap.set($innerWrap, { [prop]: startPos });
+						ctx.set($innerWrap[0], { transform: ('x' === prop ? 'translateX(' : 'translateY(') + startPos + 'px)' });
 					}
 		
 					let $items = $innerWrap.children();
 					$items.each((i, card) => {
-						gsap.set(card, {
-							width: imgWidth,
-							height: imgHeight,
-							marginRight: isVertical ? 0 : imgGap,
-							marginBottom: isVertical ? imgGap : 0,
-						});
+						ctx.set(card, { width: px(imgWidth), height: px(imgHeight), marginRight: px(isVertical ? 0 : imgGap), marginBottom: px(isVertical ? imgGap : 0) });
 					});
 		
-					let tween = gsap.to($innerWrap, {
-						[prop]: endPos,
-						duration: speed,
-						ease: 'none',
-						repeat: -1,
-						onRepeat: () => gsap.set($innerWrap, { [prop]: startPos })
-					});
+					let tween = ctx.loop($innerWrap[0], { [prop]: [startPos, endPos] }, speed);
 		
 					// Pause on hover
 					if (pauseOnHover === 'yes') {
@@ -182,9 +239,8 @@
 					$wrapper.addClass("marquee-inited");
 				}
 				// Marquee desktop responsive.
-				function wpmozoInitImageCardTickerMarquee($wrapper) {
-					// gsap.registerPlugin(ScrollTrigger);
-
+				function wpmozoInitImageCardTickerMarquee($wrapper, ctx) {
+					
 					let $innerWrap = $wrapper.find('.wpmozo_image_card_ticker_inner');
 
 					let direction = $wrapper.data('direction') || 'left',
@@ -216,26 +272,15 @@
 					let [startPos, endPos] = ['right', 'bottom'].includes(direction) ? [-distance, 0] : [0, -distance];
 					let prop = isVertical ? 'y' : 'x';
 					if (['right', 'bottom'].includes(direction)) {
-						gsap.set($innerWrap, { [prop]: startPos });
+						ctx.set($innerWrap[0], { transform: ('x' === prop ? 'translateX(' : 'translateY(') + startPos + 'px)' });
 					}
 
 					let $items = $innerWrap.children();
 					$items.each((i, card) => {
-						gsap.set(card, {
-							width: imgWidth,
-							height: imgHeight,
-							marginRight: isVertical ? 0 : imgGap,
-							marginBottom: isVertical ? imgGap : 0,
-						});
+						ctx.set(card, { width: px(imgWidth), height: px(imgHeight), marginRight: px(isVertical ? 0 : imgGap), marginBottom: px(isVertical ? imgGap : 0) });
 					});
 
-					let tween = gsap.to($innerWrap, {
-						[prop]: endPos,
-						duration: speed,
-						ease: 'none',
-						repeat: -1,
-						onRepeat: () => gsap.set($innerWrap, { [prop]: startPos })
-					});
+					let tween = ctx.loop($innerWrap[0], { [prop]: [startPos, endPos] }, speed);
 
 					// Pause on hover
 					if (pauseOnHover === 'yes') {
@@ -247,9 +292,8 @@
 				}
 
 				// 3D Circular mobile responsive.
-				function wpmozoInitImageCardTicker3DCircleMobile($wrapper) {
-					// gsap.registerPlugin(ScrollTrigger);
-
+				function wpmozoInitImageCardTicker3DCircleMobile($wrapper, ctx) {
+					
 					let $innerWrap = $wrapper.find('.wpmozo_image_card_ticker_inner');
 
 					let imgWidth = $wrapper.data('image_width_mobile') || '200',
@@ -268,28 +312,14 @@
 
 					$innerWrap.children().each((i, card) => {
 						let angle = (360 / totalCards) * i;
-						gsap.set(card, {
-							rotationY: angle,
-							width: imgWidth,
-							height: imgHeight,
-							z: radius,
-							transformOrigin: `center center -${radius}px`
-						});
+						ctx.set(card, { width: px(imgWidth), height: px(imgHeight), transform: ring(radius, angle) });
 					});
 
 					// Direction logic (360 or -360)
 					let rotationAmount = (direction === 'left') ? 360 : -360;
 
-					let tween = gsap.to($innerWrap, {
-						rotationY: `+=${rotationAmount}`,
-						duration: speed,
-						repeat: -1,
-						ease: 'none',
-						transformOrigin: 'center center',
-						transformStyle: 'preserve-3d',
-						overflow: 'visible',
-						position: 'relative'
-					});
+					ctx.set($innerWrap[0], { transformOrigin: '50% 50%', transformStyle: 'preserve-3d', overflow: 'visible', position: 'relative' });
+					let tween = ctx.loop($innerWrap[0], { rotateY: [0, rotationAmount] }, speed);
 
 					// Pause on hover
 					if (pauseOnHover === 'yes') {
@@ -298,9 +328,8 @@
 					}
 				}
 				// 3D Circular tablet responsive.
-				function wpmozoInitImageCardTicker3DCircleTablet($wrapper) {
-					// gsap.registerPlugin(ScrollTrigger);
-
+				function wpmozoInitImageCardTicker3DCircleTablet($wrapper, ctx) {
+					
 					let $innerWrap = $wrapper.find('.wpmozo_image_card_ticker_inner');
 
 					let imgWidth = $wrapper.data('image_width_tablet') || '200',
@@ -319,28 +348,14 @@
 
 					$innerWrap.children().each((i, card) => {
 						let angle = (360 / totalCards) * i;
-						gsap.set(card, {
-							rotationY: angle,
-							width: imgWidth,
-							height: imgHeight,
-							z: radius,
-							transformOrigin: `center center -${radius}px`
-						});
+						ctx.set(card, { width: px(imgWidth), height: px(imgHeight), transform: ring(radius, angle) });
 					});
 
 					// Direction logic (360 or -360)
 					let rotationAmount = (direction === 'left') ? 360 : -360;
 
-					let tween = gsap.to($innerWrap, {
-						rotationY: `+=${rotationAmount}`,
-						duration: speed,
-						repeat: -1,
-						ease: 'none',
-						transformOrigin: 'center center',
-						transformStyle: 'preserve-3d',
-						overflow: 'visible',
-						position: 'relative'
-					});
+					ctx.set($innerWrap[0], { transformOrigin: '50% 50%', transformStyle: 'preserve-3d', overflow: 'visible', position: 'relative' });
+					let tween = ctx.loop($innerWrap[0], { rotateY: [0, rotationAmount] }, speed);
 
 					// Pause on hover
 					if (pauseOnHover === 'yes') {
@@ -349,9 +364,8 @@
 					}
 				}
 				// 3D Circular desktop responsive.
-				function wpmozoInitImageCardTicker3DCircle($wrapper) {
-					// gsap.registerPlugin(ScrollTrigger);
-
+				function wpmozoInitImageCardTicker3DCircle($wrapper, ctx) {
+					
 					let $innerWrap = $wrapper.find('.wpmozo_image_card_ticker_inner');
 
 					let imgWidth = $wrapper.data('image_width') || '200',
@@ -370,28 +384,14 @@
 
 					$innerWrap.children().each((i, card) => {
 						let angle = (360 / totalCards) * i;
-						gsap.set(card, {
-							rotationY: angle,
-							width: imgWidth,
-							height: imgHeight,
-							z: radius,
-							transformOrigin: `center center -${radius}px`
-						});
+						ctx.set(card, { width: px(imgWidth), height: px(imgHeight), transform: ring(radius, angle) });
 					});
 
 					// Direction logic (360 or -360)
 					let rotationAmount = (direction === 'left') ? 360 : -360;
 
-					let tween = gsap.to($innerWrap, {
-						rotationY: `+=${rotationAmount}`,
-						duration: speed,
-						repeat: -1,
-						ease: 'none',
-						transformOrigin: 'center center',
-						transformStyle: 'preserve-3d',
-						overflow: 'visible',
-						position: 'relative'
-					});
+					ctx.set($innerWrap[0], { transformOrigin: '50% 50%', transformStyle: 'preserve-3d', overflow: 'visible', position: 'relative' });
+					let tween = ctx.loop($innerWrap[0], { rotateY: [0, rotationAmount] }, speed);
 
 					// Pause on hover
 					if (pauseOnHover === 'yes') {
@@ -401,9 +401,8 @@
 				}
 
 				// Curve mobile responsive.
-				function wpmozoInitImageCardTickerCurveMobile($wrapper) {
-					// gsap.registerPlugin(ScrollTrigger);
-				
+				function wpmozoInitImageCardTickerCurveMobile($wrapper, ctx) {
+									
 					let $innerWrap = $wrapper.find('.wpmozo_image_card_ticker_inner');
 				
 					let imgWidth = $wrapper.data('image_width_mobile') || '200',
@@ -440,11 +439,7 @@
 				
 					let $items = $innerWrap.children();
 					$items.each((i, card) => {
-						gsap.set(card, {
-							width: imgWidth,
-							height: imgHeight,
-							marginRight: imgGap
-						});
+						ctx.set(card, { width: px(imgWidth), height: px(imgHeight), marginRight: px(imgGap) });
 					});
 				
 					// Determine animation start and end positions
@@ -460,18 +455,10 @@
 					}
 				
 					// Set initial position
-					gsap.set($innerWrap, { x: startX });
+					ctx.set($innerWrap[0], { transform: 'translateX(' + startX + 'px)' });
 				
-					// Animate using GSAP
-					let tween = gsap.to($innerWrap, {
-						x: endX,
-						duration: speed,
-						ease: "none",
-						repeat: -1,
-						onRepeat: () => {
-							gsap.set($innerWrap, { x: startX });
-						}
-					});
+					// Animate the ticker loop (Anime.js)
+					let tween = ctx.loop($innerWrap[0], { x: [startX, endX] }, speed);
 				
 					// Pause on hover
 					if (pauseOnHover === 'yes') {
@@ -480,9 +467,8 @@
 					}
 				}
 				// Curve tablet responsive.
-				function wpmozoInitImageCardTickerCurveTablet($wrapper) {
-					// gsap.registerPlugin(ScrollTrigger);
-				
+				function wpmozoInitImageCardTickerCurveTablet($wrapper, ctx) {
+									
 					let $innerWrap = $wrapper.find('.wpmozo_image_card_ticker_inner');
 				
 					let imgWidth = $wrapper.data('image_width_tablet') || '200',
@@ -519,11 +505,7 @@
 				
 					let $items = $innerWrap.children();
 					$items.each((i, card) => {
-						gsap.set(card, {
-							width: imgWidth,
-							height: imgHeight,
-							marginRight: imgGap
-						});
+						ctx.set(card, { width: px(imgWidth), height: px(imgHeight), marginRight: px(imgGap) });
 					});
 				
 					// Determine animation start and end positions
@@ -539,18 +521,10 @@
 					}
 				
 					// Set initial position
-					gsap.set($innerWrap, { x: startX });
+					ctx.set($innerWrap[0], { transform: 'translateX(' + startX + 'px)' });
 				
-					// Animate using GSAP
-					let tween = gsap.to($innerWrap, {
-						x: endX,
-						duration: speed,
-						ease: "none",
-						repeat: -1,
-						onRepeat: () => {
-							gsap.set($innerWrap, { x: startX });
-						}
-					});
+					// Animate the ticker loop (Anime.js)
+					let tween = ctx.loop($innerWrap[0], { x: [startX, endX] }, speed);
 				
 					// Pause on hover
 					if (pauseOnHover === 'yes') {
@@ -559,9 +533,8 @@
 					}
 				}
 				// Curve desktop responsive.
-				function wpmozoInitImageCardTickerCurve($wrapper) {
-					// gsap.registerPlugin(ScrollTrigger);
-				
+				function wpmozoInitImageCardTickerCurve($wrapper, ctx) {
+									
 					let $innerWrap = $wrapper.find('.wpmozo_image_card_ticker_inner');
 				
 					let imgWidth = $wrapper.data('image_width') || '200',
@@ -598,11 +571,7 @@
 				
 					let $items = $innerWrap.children();
 					$items.each((i, card) => {
-						gsap.set(card, {
-							width: imgWidth,
-							height: imgHeight,
-							marginRight: imgGap
-						});
+						ctx.set(card, { width: px(imgWidth), height: px(imgHeight), marginRight: px(imgGap) });
 					});
 				
 					// Determine animation start and end positions
@@ -618,9 +587,9 @@
 					}
 				
 					// Set initial position
-					gsap.set($innerWrap, { x: startX });
+					ctx.set($innerWrap[0], { transform: 'translateX(' + startX + 'px)' });
 				
-					// Animate using GSAP
+					// Animate the ticker loop (Anime.js)
 					let wrapWidth = $wrapper.width(),
 						wrapHalf = wrapWidth/2,
 						wrapQart = wrapWidth/4,
@@ -629,15 +598,7 @@
 						wrapHHalf = wrapHeight/2,
 						wrapHQart = wrapHeight/4,
 						wrapH3Quart = wrapHQart*3;
-					let tween = gsap.to($innerWrap, {
-						x: endX,
-						duration: speed,
-						ease: "none",
-						repeat: -1,
-						onRepeat: () => {
-							gsap.set($innerWrap, { x: startX });
-						},
-					});
+					let tween = ctx.loop($innerWrap[0], { x: [startX, endX] }, speed);
 
 					let svgHtmlMac = '<svg width="0" height="0" style="position:absolute"> <defs> <mask id="wpmozo_image_card_ticker_curve_mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"> <rect width="100%" height="100%" fill="black" /> <path d="M0,0 Q'+wrapHalf+','+wrapHQart+' '+wrapWidth+',0 V'+wrapHeight+' Q'+wrapHalf+','+wrapH3Quart+' 0,'+wrapHeight+' Z" fill="white" /> </mask> </defs> </svg>';
 

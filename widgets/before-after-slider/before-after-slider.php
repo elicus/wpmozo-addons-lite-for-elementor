@@ -113,7 +113,8 @@ if ( ! class_exists( 'WPMOZO_AE_Before_After_Slider' ) ) {
 		 * @return array Element scripts dependencies.
 		 */
 		public function get_script_depends() {
-			return array( 'wpmozo-ae-twenty-twenty', 'wpmozo-ae-move-event' );
+			wp_register_script( 'wpmozo-ae-before-after-slider-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery', 'wpmozo-ae-twenty-twenty', 'wpmozo-ae-move-event' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
+			return array( 'wpmozo-ae-twenty-twenty', 'wpmozo-ae-move-event', 'wpmozo-ae-before-after-slider-script' );
 		}
 
 		/**
@@ -179,7 +180,6 @@ if ( ! class_exists( 'WPMOZO_AE_Before_After_Slider' ) ) {
 			$orientation          = ( '' !== $settings[ 'slider_orientation_select' ] ) ? $settings[ 'slider_orientation_select' ] : 'horizontal';
 			$move_slider_on_hover = ( 'yes' === $settings[ 'move_handle_on_hover_switcher' ] ) ? true : false;
 			$click_to_move        = ( 'yes' === $settings[ 'move_handle_on_click_switcher' ] && ! $move_slider_on_hover ) ? true : false;
-			$order_class          = 'elementor-element-' . $this->get_id();
 
 			if ( 'yes' === $settings[ 'before_label_show_switcher' ] ) {
 				$before_label = ( '' !== $settings[ 'before_label_text' ] ) ? sprintf( esc_html( '%s' ), esc_html( $settings[ 'before_label_text' ] ) ) : '';
@@ -192,27 +192,24 @@ if ( ! class_exists( 'WPMOZO_AE_Before_After_Slider' ) ) {
 			} else {
 				$after_label = '';
 			}
+			// Options for the comparison slider, read by assets/js/script.js. The labels stay
+			// HTML-escaped because the twentytwenty library inserts them into HTML.
+			$slider_options = array(
+				'default_offset_pct'    => is_numeric( $offset ) ? (float) $offset : 0.5,
+				'orientation'           => 'vertical' === $orientation ? 'vertical' : 'horizontal',
+				'before_label'          => esc_attr( $before_label ),
+				'after_label'           => esc_attr( $after_label ),
+				'move_slider_on_hover'  => $move_slider_on_hover,
+				'move_with_handle_only' => true,
+				'click_to_move'         => $click_to_move,
+			);
 			?>
 				<div class="wpmozo-ale-before-after-slider-wrapper">
-					<div class="wpmozo-ale-before-after-image-wrapper">
+					<div class="wpmozo-ale-before-after-image-wrapper" data-wpmozo-before-after="<?php echo esc_attr( wp_json_encode( $slider_options, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>">
 						<img <?php $this->print_render_attribute_string( 'before_image' ); ?> />
 						<img <?php $this->print_render_attribute_string( 'after_image' ); ?> />
 					</div>
 				</div>
-				<!-- Slider script -->
-				<script type="text/javascript">
-					jQuery( function( $ ) {
-						$( ".<?php echo esc_attr( $order_class ); ?> .wpmozo-ale-before-after-image-wrapper" ).twentytwenty( {
-							default_offset_pct: "<?php echo esc_attr( $offset ); ?>",
-							orientation: "<?php echo esc_attr( $orientation ); ?>",
-							before_label: "<?php echo esc_attr( $before_label ); ?>",
-							after_label: "<?php echo esc_attr( $after_label ); ?>",
-							move_slider_on_hover: "<?php echo esc_attr( $move_slider_on_hover ); ?>",
-							move_with_handle_only: true,
-							click_to_move: "<?php echo esc_attr( $click_to_move ); ?>"
-						} );
-					} );
-				</script>
 			<?php
 		}
 	}

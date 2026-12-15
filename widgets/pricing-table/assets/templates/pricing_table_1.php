@@ -2,6 +2,9 @@
 use \Elementor\Group_Control_Image_Size;
 use \Elementor\Control_Media;
 use \Elementor\Icons_Manager;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 if ( 'image' === $header_graphics ){
 	$image  = array_map( 'esc_attr', $settings[ 'header_image' ] );
 }

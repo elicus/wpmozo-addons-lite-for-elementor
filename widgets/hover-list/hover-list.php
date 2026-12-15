@@ -111,9 +111,9 @@ if ( ! class_exists( 'WPMOZO_AE_Hover_List' ) ) {
 		 * @return array Element scripts dependencies.
 		 */
 		public function get_script_depends() {
-			wp_register_script( 'wpmozo-ae-hover-list-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
+			wp_register_script( 'wpmozo-ae-hover-list-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery', 'wpmozo-ae-anime' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
 
-			return array( 'wpmozo-ae-hover-list-script', 'wpmozo-ae-gsap' );
+			return array( 'wpmozo-ae-anime', 'wpmozo-ae-hover-list-script' );
 		}
 
 		/**

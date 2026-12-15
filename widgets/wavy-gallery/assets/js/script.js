@@ -6,17 +6,7 @@
             },
             change: function () {
                 const $this = this.$element.find('.wpmozo_wavy_gallery_wrapper');
-                if( !$this.find('.wpmozo_wavy_gallery_no_item').length > 0 && $this.length > 0 ){
-                    gsap.registerPlugin(ScrollTrigger);
-                    ScrollTrigger.normalizeScroll(true);
-                
-                    if ( elementorFrontend.isEditMode() ) {
-                        this.$element.init(function(){
-                            ScrollTrigger.getAll().forEach(trigger => {
-                                trigger.refresh();
-                            });
-                        });
-                    }
+                if( !$this.find('.wpmozo_wavy_gallery_no_item').length > 0 && $this.length > 0 && window.anime && window.wpmozoScroll ){
 
                     $this.each(function() {
                         let $section = $this,
@@ -54,36 +44,39 @@
                             return (1 - amt) * start + amt * end;
                         }
 
-                        let tween = gsap.to(wrapperEl, {
-                            x: () => `-${scrollDistance}`,
-                            ease: "none",
-                            scrollTrigger: {
-                                trigger: sectionEl,
-                                start: "top top",
-                                end: () => `+=${scrollDistance}`,
-                                scrub: true,
-                                pin: true,
-                                onEnter: () => $('html').addClass("wpmozo_hide_scrollbar"),
-                                onLeave: () => $('html').removeClass("wpmozo_hide_scrollbar"),
-                                onEnterBack: () => $('html').addClass("wpmozo_hide_scrollbar"),
-                                onLeaveBack: () => $('html').removeClass("wpmozo_hide_scrollbar"),
-                                onUpdate: (self) => {
-                                    isScrolling = true;
-                                    let currentScrollX = self.scroll(),
-                                        currentTime = performance.now(),
-                                        deltaTime = currentTime - lastTime || 1;
+                        // Pin the section and slide the images left as the page scrolls.
+                        window.wpmozoScroll.create({
+                            trigger: sectionEl,
+                            start: "top top",
+                            end: () => `+=${scrollDistance}`,
+                            scrub: true,
+                            pin: true,
+                            onEnter: () => $('html').addClass("wpmozo_hide_scrollbar"),
+                            onLeave: () => $('html').removeClass("wpmozo_hide_scrollbar"),
+                            onEnterBack: () => $('html').addClass("wpmozo_hide_scrollbar"),
+                            onLeaveBack: () => $('html').removeClass("wpmozo_hide_scrollbar"),
+                            onUpdate: (self) => {
+                                wrapperEl.style.transform = 'translate3d(' + (-scrollDistance * self.progress) + 'px, 0px, 0px)';
 
-                                    scrollSpeed = Math.abs(currentScrollX - lastScrollX) / deltaTime * 100;
-                                    lastScrollX = currentScrollX;
-                                    lastTime = currentTime;
+                                isScrolling = true;
+                                let currentScrollX = self.scroll(),
+                                    currentTime = performance.now(),
+                                    deltaTime = currentTime - lastTime || 1;
 
-                                    clearTimeout(scrollTimeout);
-                                    scrollTimeout = setTimeout(() => {
-                                        isScrolling = false;
-                                    }, 200);
-                                }
+                                scrollSpeed = Math.abs(currentScrollX - lastScrollX) / deltaTime * 100;
+                                lastScrollX = currentScrollX;
+                                lastTime = currentTime;
+
+                                clearTimeout(scrollTimeout);
+                                scrollTimeout = setTimeout(() => {
+                                    isScrolling = false;
+                                }, 200);
                             }
                         });
+
+                        if ( elementorFrontend.isEditMode() ) {
+                            window.wpmozoScroll.refresh();
+                        }
 
                         $section.on('wheel', function(e) {
                         if (Math.abs(e.originalEvent.deltaX) > 0 || (e.shiftKey && e.originalEvent.deltaY !== 0)) {
@@ -200,14 +193,17 @@
 
                         function centerOverlayImageOnClick() {
                             $overlayContent.find('.wpmozo_wavy_gallery_item').off('click').on('click', function () {
-                                gsap.to($overlayContent[0], {
-                                    duration: 1,
-                                    scrollLeft: this.offsetLeft - ( $overlayContent[0].offsetWidth / 2 ) + ( this.offsetWidth / 2 ),
-                                    /*scrollTo: {
-                                        x: this.offsetLeft - ($overlayContent[0].offsetWidth / 2) + (this.offsetWidth / 2)
-                                    },*/
-                                    ease: "sine.out",
-                                    onUpdate: updateOverlayTitle
+                                // Scroll the overlay to centre the clicked image; GSAP sine.out is outSine.
+                                let content = $overlayContent[0],
+                                    scroll  = { left: content.scrollLeft };
+                                anime.animate(scroll, {
+                                    left: this.offsetLeft - ( content.offsetWidth / 2 ) + ( this.offsetWidth / 2 ),
+                                    duration: 1000,
+                                    ease: 'outSine',
+                                    onUpdate: () => {
+                                        content.scrollLeft = scroll.left;
+                                        updateOverlayTitle();
+                                    }
                                 });
                             });
                         }

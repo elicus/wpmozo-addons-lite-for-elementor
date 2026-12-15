@@ -6,8 +6,7 @@
             },
             change: function () {
             	const $this = this.$element.find('.wpmozo_horizontal_scrolling_posts')
-				if ( $this.length > 0 ) {
-					gsap.registerPlugin( ScrollTrigger );
+				if ( $this.length > 0 && window.wpmozoScroll ) {
 					$this.each( function() {
 						let $section         = $( this ),
 							$container       = $section.find('.wpmozo_sticky_posts_wrapper'),
@@ -18,18 +17,17 @@
 			
 						let triggerPosition  = $container.data( 'animation_start_element_pos' ) || 'center',
 							viewPortPosition = $container.data( 'animation_start_viewport_pos' ) || 'center',
-							animationSpeed   = parseFloat( $container.data( 'animation_speed' ) ) || 1;
-			
-						gsap.to( $container, {
-							x: -totalScroll,
-							ease: "none",
-							duration: animationSpeed,
-							scrollTrigger: {
-								trigger: $scroller,
-								pin: true,
-								start: `${triggerPosition} ${viewPortPosition}`,
-								scrub: true,
-								end: () => `+=${totalScroll}`
+							container        = $container[0];
+
+						// Pin the scroller and slide the posts left as the page scrolls.
+						window.wpmozoScroll.create( {
+							trigger: $scroller[0],
+							pin: true,
+							start: `${triggerPosition} ${viewPortPosition}`,
+							scrub: true,
+							end: () => `+=${totalScroll}`,
+							onUpdate: ( self ) => {
+								container.style.transform = 'translate3d(' + ( -totalScroll * self.progress ) + 'px, 0px, 0px)';
 							}
 						} );
 					} );

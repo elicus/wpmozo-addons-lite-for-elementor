@@ -115,9 +115,9 @@ if ( ! class_exists( 'WPMOZO_AE_Image_Card_Ticker' ) ) {
 		 * @return array Element scripts dependencies.
 		 */
 		public function get_script_depends() {
-			wp_register_script( 'wpmozo-ae-image-card-ticker-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
+			wp_register_script( 'wpmozo-ae-image-card-ticker-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery', 'wpmozo-ae-anime' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
 
-			return array( 'wpmozo-ae-image-card-ticker-script', 'wpmozo-ae-gsap', 'wpmozo-ae-imagesloaded' );
+			return array( 'wpmozo-ae-anime', 'wpmozo-ae-image-card-ticker-script', 'wpmozo-ae-imagesloaded' );
 		}
 
 		/**

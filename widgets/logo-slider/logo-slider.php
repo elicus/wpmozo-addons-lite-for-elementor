@@ -115,9 +115,9 @@ if ( ! class_exists( 'WPMOZO_AE_Logo_Slider' ) ) {
 		 * @return array Element scripts dependencies.
 		 */
 		public function get_script_depends() {
-			wp_register_script( 'wpmozo-ae-logo-slider-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
+			wp_register_script( 'wpmozo-ae-logo-slider-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery', 'wpmozo-ae-swiper' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
 
-			return array( 'wpmozo-ae-logo-slider-script', 'wpmozo-ae-swiper' );
+			return array( 'wpmozo-ae-swiper', 'wpmozo-ae-logo-slider-script' );
 		}
 
 		/**
@@ -134,195 +134,114 @@ if ( ! class_exists( 'WPMOZO_AE_Logo_Slider' ) ) {
 		}
 
 		/**
-		 * This function dynamically creates script parameters according to the user settings.
+		 * Build the Swiper options from the widget settings.
 		 *
-		 * @since 1.0.0
-		 * @return string
-		 * */
-		public function wpmozo_ae_render_slider_script() {
-			$order_class         = 'elementor-element-'.$this->get_id();
-			$swiper              = str_replace( '-', '_', $order_class );
-			$settings            = $this->get_settings_for_display();
-			$slide_effect        = esc_attr( $settings[ 'slide_effect' ] );
-			$show_arrow          = esc_attr( $settings[ 'show_arrow' ] );
-			$show_control_dot    = esc_attr( $settings[ 'show_control_dot' ] );
-			$loop                = esc_attr( $settings[ 'slider_loop' ] );
-			$autoplay            = esc_attr( $settings[ 'autoplay' ] );
-			$autoplay_speed      = intval( $settings[ 'autoplay_speed' ] );
-			$transition_duration = intval( $settings[ 'slide_transition_duration' ] );
-			$pause_on_hover      = esc_attr( $settings[ 'pause_on_hover' ] );
-			$dynamic_bullets     = 'yes' === $settings[ 'enable_dynamic_dots' ] && in_array( $settings[ 'control_dot_style' ], array( 'solid_dot', 'transparent_dot', 'square_dot' ), true ) ? 'true' : 'false';
-			$autoheight          = 'yes' === $settings[ 'enable_auto_height' ] ? 'true' : 'false';
+		 * The options are printed as JSON in a data attribute and read by
+		 * assets/js/script.js, so no setting is ever printed as JavaScript.
+		 * Every value is checked: numbers become numbers, choices come from a
+		 * fixed list and switches become true or false.
+		 *
+		 * @since 1.9.1
+		 * @return array
+		 */
+		public function wpmozo_ae_get_slider_options() {
+			$settings       = $this->get_settings_for_display();
+			$slide_effect   = in_array( $settings['slide_effect'], array( 'slide', 'cube', 'coverflow', 'flip' ), true ) ? $settings['slide_effect'] : 'slide';
+			$multi_card     = in_array( $slide_effect, array( 'slide', 'coverflow' ), true );
+			$autoplay       = 'yes' === $settings['autoplay'];
+			$pause_on_hover = 'yes' === $settings['pause_on_hover'];
+			$loop           = 'yes' === $settings['slider_loop'];
 
-			if( 'coverflow' === $slide_effect || 'slide' === $slide_effect ) {
-				$cards_per_slide          = $settings[ 'cards_per_slide' ];
-				$slides_per_group         = $settings[ 'slides_per_group' ];
-				$space_between_slides     = $settings[ 'space_between_slides' ][ 'size' ];
-				$enable_coverflow_shadow  = 'yes' === $settings[ 'enable_coverflow_shadow' ] ? 'true' : 'false';
-				$coverflow_rotate         = 'coverflow' === $slide_effect ? intval( $settings[ 'coverflow_rotate' ][ 'size' ] ) : '';
-				$coverflow_depth          = 'coverflow' === $slide_effect ? intval( $settings[ 'coverflow_depth' ][ 'size' ] ) : '' ;
+			$cards_per_view   = $multi_card ? self::wpmozo_ae_number( $settings['cards_per_slide'], 1 ) : 1;
+			$space_between    = $multi_card ? intval( $settings['space_between_slides']['size'] ?? 0 ) : 0;
+			$slides_per_group = $multi_card ? self::wpmozo_ae_number( $settings['slides_per_group'], 1 ) : 1;
+
+			$slides_per_group_skip = 0;
+			if ( $multi_card && $cards_per_view > $slides_per_group && 1 !== $settings['slides_per_group'] ) {
+				$slides_per_group_skip = $cards_per_view - $slides_per_group;
 			}
 
-			$autoplay_speed       = '' !== $autoplay_speed || 0 !== $autoplay_speed ? $autoplay_speed : 3000;
-			$transition_duration  = '' !== $transition_duration || 0 !== $transition_duration ? $transition_duration : 1000;
-			$loop                 = 'yes' === $loop ? 'true' : 'false';
-			$arrows               = 'false';
-			$dots                 = 'false';
-			$autoplaySlides       = 0;
-			$cube                 = 'false';
-			$coverflow            = 'false';
-			$slidesPerGroup       = 1;
-			$slidesPerGroupSkip   = 0;
-			$slidesPerGroupIpad   = 1;
-			$slidesPerGroupMobile = 1;
-		
+			$cards_tablet  = ! empty( $settings['cards_per_slide_tablet'] ) ? self::wpmozo_ae_number( $settings['cards_per_slide_tablet'], $cards_per_view ) : $cards_per_view;
+			$cards_mobile  = ! empty( $settings['cards_per_slide_mobile'] ) ? self::wpmozo_ae_number( $settings['cards_per_slide_mobile'], $cards_per_view ) : $cards_per_view;
+			$group_tablet  = ! empty( $settings['slides_per_group_tablet'] ) ? self::wpmozo_ae_number( $settings['slides_per_group_tablet'], $slides_per_group ) : $slides_per_group;
+			$group_mobile  = ! empty( $settings['slides_per_group_mobile'] ) ? self::wpmozo_ae_number( $settings['slides_per_group_mobile'], $slides_per_group ) : $slides_per_group;
+			$space_tablet  = isset( $settings['space_between_slides_tablet']['size'] ) ? intval( $settings['space_between_slides_tablet']['size'] ) : $space_between;
+			$space_mobile  = isset( $settings['space_between_slides_mobile']['size'] ) ? intval( $settings['space_between_slides_mobile']['size'] ) : $space_between;
 
-			if ( in_array( $slide_effect, array( 'slide', 'coverflow' ), true ) ) {
-				$cards_per_view             = $cards_per_slide;
-				$cards_space_between        = $space_between_slides;
-				$slidesPerGroup             = $slides_per_group;
+			$dynamic_bullets = 'yes' === $settings['enable_dynamic_dots'] && in_array( $settings['control_dot_style'], array( 'solid_dot', 'transparent_dot', 'square_dot' ), true );
 
-				if ( $cards_per_view > $slidesPerGroup && 1 !== $slidesPerGroup ) {
-					$slidesPerGroupSkip = $cards_per_view - $slidesPerGroup;
-				}
-			} else {
-				$cards_per_view             = 1;
-				$cards_space_between        = 0;
-				$slides_per_group            = 1;
+			return array(
+				'slidesPerView'      => $cards_per_view,
+				'autoplay'           => $autoplay ? array(
+					'delay'                => intval( $settings['autoplay_speed'] ),
+					'disableOnInteraction' => $pause_on_hover,
+				) : false,
+				'spaceBetween'       => $space_between,
+				'slidesPerGroup'     => $slides_per_group,
+				'slidesPerGroupSkip' => $slides_per_group_skip,
+				'effect'             => $slide_effect,
+				'cubeEffect'         => 'cube' === $slide_effect ? array(
+					'shadow'       => false,
+					'slideShadows' => false,
+				) : false,
+				'coverflowEffect'    => 'coverflow' === $slide_effect ? array(
+					'rotate'       => intval( $settings['coverflow_rotate']['size'] ?? 0 ),
+					'stretch'      => 0,
+					'depth'        => intval( $settings['coverflow_depth']['size'] ?? 0 ),
+					'modifier'     => 1,
+					'slideShadows' => 'yes' === $settings['enable_coverflow_shadow'],
+				) : false,
+				'speed'              => intval( $settings['slide_transition_duration'] ),
+				'pagination'         => 'yes' === $settings['show_control_dot'] ? array(
+					'dynamicBullets' => $dynamic_bullets,
+					'clickable'      => true,
+				) : false,
+				'navigation'         => 'yes' === $settings['show_arrow'],
+				'grabCursor'         => true,
+				'autoHeight'         => 'yes' === $settings['enable_auto_height'],
+				'observer'           => true,
+				'observeParents'     => true,
+				'loop'               => $loop,
+				'breakpoints'        => array(
+					981 => array(
+						'slidesPerView'      => $cards_per_view,
+						'spaceBetween'       => $space_between,
+						'slidesPerGroup'     => $slides_per_group,
+						'slidesPerGroupSkip' => $slides_per_group_skip,
+					),
+					768 => array(
+						'slidesPerView'      => $cards_tablet,
+						'spaceBetween'       => $space_tablet,
+						'slidesPerGroup'     => $group_tablet,
+						'slidesPerGroupSkip' => $slides_per_group_skip,
+					),
+					0   => array(
+						'slidesPerView'      => $cards_mobile,
+						'spaceBetween'       => $space_mobile,
+						'slidesPerGroup'     => $group_mobile,
+						'slidesPerGroupSkip' => $slides_per_group_skip,
+					),
+				),
+				// Not Swiper options: read by assets/js/script.js.
+				'wpmozoPauseOnHover' => $autoplay && $pause_on_hover,
+				'wpmozoStopAtEnd'    => ! $loop,
+			);
+		}
+
+		/**
+		 * Return a setting as a number (whole or decimal), or the default when it is not numeric.
+		 *
+		 * @since 1.9.1
+		 *
+		 * @param mixed     $value   Setting value.
+		 * @param int|float $default Default value.
+		 * @return int|float
+		 */
+		private static function wpmozo_ae_number( $value, $default ) {
+			if ( ! is_numeric( $value ) ) {
+				return $default;
 			}
-
-			$cards_per_slide_tablet = isset( $settings[ 'cards_per_slide_tablet' ] ) && !empty( $settings[ 'cards_per_slide_tablet' ] ) ? $settings[ 'cards_per_slide_tablet' ] : $cards_per_view;
-			$cards_per_slide_mobile = isset( $settings[ 'cards_per_slide_mobile' ] ) && !empty( $settings[ 'cards_per_slide_mobile' ] ) ? $settings[ 'cards_per_slide_mobile' ] : $cards_per_view;
-			$slides_per_group_tablet = isset( $settings[ 'slides_per_group_tablet' ] ) && !empty( $settings[ 'slides_per_group_tablet' ] ) ? $settings[ 'slides_per_group_tablet' ] : $slides_per_group;
-			$slides_per_group_mobile = isset( $settings[ 'slides_per_group_mobile' ] )  && !empty( $settings[ 'slides_per_group_mobile' ] ) ? $settings[ 'slides_per_group_tablet' ] : $slides_per_group;	
-
-			$space_between_slides_tablet = $cards_space_between;
-			if( isset( $settings[ 'space_between_slides_tablet' ][ 'size' ] ) )
-			{
-				$space_between_slides_tablet = $settings[ 'space_between_slides_tablet' ][ 'size' ];
-			}	
-
-			$space_between_slides_mobile = $cards_space_between;
-			if( isset( $settings[ 'space_between_slides_mobile' ][ 'size' ] ) )
-			{
-				$space_between_slides_mobile = $settings[ 'space_between_slides_mobile' ][ 'size' ];
-			}
-			if ( 'yes' === $show_arrow ) {
-				$arrows = "{    
-	                            nextEl: '." . esc_attr( $order_class ) . " .swiper-button-next',
-	                            prevEl: '." . esc_attr( $order_class ) . " .swiper-button-prev',
-	                    }";
-			}
-
-			if ( 'yes' === $show_control_dot ) {
-				$dots = "{
-	                        el: '." . esc_attr( $order_class ) . " .swiper-pagination',
-	                        dynamicBullets: " . $dynamic_bullets . ",
-	                        clickable: true,
-	                    }";
-			}
-
-			if ( 'yes' === $autoplay ) {
-				if ( 'yes' === $pause_on_hover ) {
-					$autoplaySlides = '{
-	                                delay:' . $autoplay_speed . ',
-	                                disableOnInteraction: true,
-	                            }';
-				} else {
-					$autoplaySlides = '{
-	                                delay:' . $autoplay_speed . ',
-	                                disableOnInteraction: false,
-	                            }';
-				}
-			}
-
-			if ( 'cube' === $slide_effect ) {
-				$cube = '{
-	                        shadow: false,
-	                        slideShadows: false,
-	                    }';
-			}
-
-			if ( 'coverflow' === $slide_effect ) {
-				$coverflow = '{
-	                            rotate: ' . $coverflow_rotate . ',
-	                            stretch: 0,
-	                            depth: ' . $coverflow_depth . ',
-	                            modifier: 1,
-	                            slideShadows : ' . $enable_coverflow_shadow . ',
-	                        }';
-			}
-			?>
-			<script type="text/javascript">
-				jQuery( function( $ ) {
-					var <?php echo wp_kses_post( $swiper ); ?>_swiper = new Swiper( '.<?php echo wp_kses_post( $order_class ); ?> .swiper-container',{
-						slidesPerView: <?php echo wp_kses_post( $cards_per_view ); ?>,
-						autoplay: <?php echo wp_kses_post( $autoplaySlides ); ?>,
-						spaceBetween: <?php echo intval( $cards_space_between ); ?>,
-						slidesPerGroup: <?php echo wp_kses_post( $slidesPerGroup ); ?>,
-						slidesPerGroupSkip: <?php echo wp_kses_post( $slidesPerGroupSkip ); ?>,
-						effect: "<?php echo wp_kses_post( $slide_effect ); ?>",
-						cubeEffect: <?php echo wp_kses_post( $cube ); ?>,
-						coverflowEffect: <?php echo wp_kses_post( $coverflow ); ?>,
-						speed: <?php echo wp_kses_post( $transition_duration ); ?>,
-						pagination: <?php echo wp_kses_post( $dots ); ?>,
-						navigation: <?php echo wp_kses_post( $arrows ); ?>,
-						grabCursor: 'true',
-						autoHeight: <?php echo wp_kses_post( $autoheight ); ?>,
-						observer: true,
-						observeParents: true,
-						loop: <?php echo wp_kses_post( $loop ); ?>,
-						breakpoints: {
-	                            	981: {
-			                          	slidesPerView: <?php echo  wp_kses_post( $cards_per_view ) ; ?>,
-			                          	spaceBetween: <?php echo  intval( $cards_space_between ) ; ?>,
-	                            		slidesPerGroup: <?php echo  wp_kses_post( $slidesPerGroup ) ; ?>,
-	                            		slidesPerGroupSkip: <?php echo  wp_kses_post( $slidesPerGroupSkip ) ; ?>,
-			                        },
-									768: {
-										slidesPerView: <?php echo wp_kses_post( $cards_per_slide_tablet ); ?>,
-										spaceBetween: <?php echo intval( $space_between_slides_tablet ); ?>,
-										slidesPerGroup: <?php echo wp_kses_post( isset( $slides_per_group_tablet ) ? $slides_per_group_tablet : 1 ); ?>,
-										slidesPerGroupSkip: <?php echo wp_kses_post( $slidesPerGroupSkip ); ?>,
-									},
-									0: {
-										slidesPerView: <?php echo wp_kses_post( $cards_per_slide_mobile ); ?>,
-										spaceBetween:<?php echo intval( $space_between_slides_mobile ); ?>,
-										slidesPerGroup: <?php echo wp_kses_post( isset( $slides_per_group_mobile ) ? $slides_per_group_mobile : 1 ); ?>,
-										slidesPerGroupSkip: <?php echo wp_kses_post( $slidesPerGroupSkip ); ?>,
-									},
-			                    },
-					
-					} );
-			
-					<?php
-					if ( 'yes' === $pause_on_hover && 'yes' === $autoplay ) {
-						?>					
-							jQuery( ".<?php echo wp_kses_post( $order_class ); ?> .swiper-container" ).on( "mouseenter", function( e ) {
-								if ( typeof <?php echo wp_kses_post( $swiper ); ?>_swiper.autoplay.stop === "function" ) {
-									<?php echo wp_kses_post( $swiper ); ?>_swiper.autoplay.stop();
-								}
-							} );
-
-							jQuery( ".<?php echo wp_kses_post( $order_class ); ?> .swiper-container" ).on( "mouseleave", function( e ) {
-								if ( typeof <?php echo wp_kses_post( $swiper ); ?>_swiper.autoplay.start === "function" ) {
-									<?php echo wp_kses_post( $swiper ); ?>_swiper.autoplay.start();
-								}
-							} );					
-						<?php
-					}
-					if ( 'true' !== $loop ) {
-						?>				
-							<?php echo wp_kses_post( $swiper ); ?>_swiper.on( 'reachEnd', function() {
-								<?php echo wp_kses_post( $swiper ); ?>_swiper.autoplay = false;
-							} );
-						
-						<?php
-					}
-					?>
-				} );
-			</script>
-			<?php
+			return 0 + $value;
 		}
 
 		/**
@@ -371,7 +290,7 @@ if ( ! class_exists( 'WPMOZO_AE_Logo_Slider' ) ) {
 				?>
 					<div class="wpmozo_swiper_wrapper <?php echo esc_attr( $equal_height ); ?>">
 						<div class="wpmozo_swiper_layout wpmozo_swiper_inner_wrap">
-							<div class="swiper-container">
+							<div class="swiper-container" data-wpmozo-swiper="<?php echo esc_attr( wp_json_encode( $this->wpmozo_ae_get_slider_options(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>">
 								<div class="swiper-wrapper<?php echo esc_attr( $equal_height ); ?>">
 									<?php
 									foreach ( $swiper_layout_items as $index => $item ) {
@@ -435,7 +354,7 @@ if ( ! class_exists( 'WPMOZO_AE_Logo_Slider' ) ) {
 						}
 						if( 'svg' === $settings[ 'next_slide_arrow' ][ 'library' ] ) {	
 							?><div <?php $this->print_render_attribute_string( 'swiper_arrow_next' )?> ><?php 
-									Icons_Manager::render( 
+									Icons_Manager::render_icon( 
 										$settings[ 'next_slide_arrow' ],
 										array( 
 											'aria-hidden' => 'true',
@@ -538,7 +457,6 @@ if ( ! class_exists( 'WPMOZO_AE_Logo_Slider' ) ) {
 					</div>
 				<?php
 			}
-			$this->wpmozo_ae_render_slider_script();
 		}
 	}
 }

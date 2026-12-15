@@ -282,6 +282,16 @@ if ( ! class_exists( 'WPMOZO_AE_Masonry_Gallery' ) ) {
 					</div>
 			<?php
 
+			/*
+			 * Editor only: keep this inline script. Do not move it to assets/js/script.js.
+			 *
+			 * When a widget's markup has no <script>, the Elementor editor builds the
+			 * widget's elements in its own window and then moves them into the preview
+			 * iframe. Isotope only accepts elements that are instanceof the iframe's
+			 * HTMLElement, so it finds no items and the gallery is left unarranged.
+			 * With this <script> in the markup, the editor builds the elements inside
+			 * the iframe and the layout works. The front end uses assets/js/script.js.
+			 */
 			if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 				?>
 					<script type="text/javascript">

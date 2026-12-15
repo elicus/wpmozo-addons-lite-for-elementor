@@ -17,18 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_I18n' ) ) {
 	class WPMOZO_Addons_Lite_For_Elementor_I18n {
 
-		/**
-		 * Load the plugin text domain for translation.
-		 *
-		 * @since    1.0.0
+		/*
+		 * Translations are loaded by WordPress itself (since WordPress 4.6, for plugins
+		 * hosted on WordPress.org), so this class no longer calls load_plugin_textdomain().
+		 * It is kept so code that creates it keeps working.
 		 */
-		public function load_plugin_textdomain() {
-
-			load_plugin_textdomain(
-				'wpmozo-addons-lite-for-elementor',
-				false,
-				dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
-			);
-		}
 	}
 }

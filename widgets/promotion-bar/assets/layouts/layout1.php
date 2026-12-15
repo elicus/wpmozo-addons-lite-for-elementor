@@ -1,6 +1,9 @@
 <?php
 use Elementor\Group_Control_Image_Size;
 use Elementor\Control_Media;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 ?>
 <div class="wpmozo_promotion_bar_inner">
 <div class="wpmozo_promotion_bar_content">

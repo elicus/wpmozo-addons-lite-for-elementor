@@ -111,8 +111,8 @@ if ( ! class_exists( 'WPMOZO_AE_Scrolling_Svg' ) ) {
 		 * @return array Element scripts dependencies.
 		 */
 		public function get_script_depends() {
-			wp_register_script( 'wpmozo-ae-scrolling-svg', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
-			return array( 'wpmozo-ae-scrolling-svg', 'wpmozo-ae-gsap', 'wpmozo-ae-scrollTrigger' );
+			wp_register_script( 'wpmozo-ae-scrolling-svg', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery', 'wpmozo-ae-scroll' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
+			return array( 'wpmozo-ae-scroll', 'wpmozo-ae-scrolling-svg' );
 		}
 
 		/**

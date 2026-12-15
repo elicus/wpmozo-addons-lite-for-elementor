@@ -120,7 +120,6 @@ if ( ! class_exists( 'WPMOZO_AE_Facebook_Comments' ) ) {
 		
 			
 		    wp_register_script( 'wpmozo-ae-facebook-comments-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, false );
-			wp_register_script( 'elicus-facebook-sdk', 'https://connect.facebook.net/en_us/sdk.js#xfbml=1&version=v13.0&appId=731764030978054', array('jquery'), null, true );
 	
 
 			return array( 'wpmozo-ae-facebook-comments-script', );

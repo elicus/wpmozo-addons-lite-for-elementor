@@ -7,6 +7,9 @@ use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Utils;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 
 // Start Content Tab.
 $this->start_controls_section(
@@ -1688,7 +1691,7 @@ $this->start_controls_section(
 					'icon'  => 'eicon-angle-left',
 				),
 				'row'         => array(
-					'title' => esc_html__( 'After', 'elementor' ),
+					'title' => esc_html__( 'After', 'wpmozo-addons-lite-for-elementor' ),
 					'icon'  => 'eicon-angle-right',
 				),
 			),

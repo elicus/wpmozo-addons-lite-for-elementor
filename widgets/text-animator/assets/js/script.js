@@ -136,8 +136,9 @@ jQuery( window ).on( "elementor/frontend/init", function () {
                 let splitLetters = function( word ) {
                     let letters = [  ];
                     for ( let j = 0; j < word.length; j++ ) {
-                        let char = ' ' === word.charAt( j ) ? '&nbsp;' : word.charAt( j );
-                        let letter = jQuery( '<span class="wpmozo-wave-letter">'+char+'</span>' );
+                        // A non-breaking space keeps the gap between words; .text() never parses HTML.
+                        let char = ' ' === word.charAt( j ) ? ' ' : word.charAt( j );
+                        let letter = jQuery( '<span class="wpmozo-wave-letter"></span>' ).text( char );
                         letters.push( letter );
                     }
                     splitWords.push( letters );
@@ -147,7 +148,7 @@ jQuery( window ).on( "elementor/frontend/init", function () {
                     splitLetters( words[ j ] );
                 }
 
-                animatedBlock.html( splitWords[ 0 ] );
+                animatedBlock.empty().append( splitWords[ 0 ] );
                 
                 let animateLetterOut = function( cw, i ) {
                     let animation = parseInt( animationTime/cw.length );
@@ -179,7 +180,7 @@ jQuery( window ).on( "elementor/frontend/init", function () {
                     }
                     
                     setTimeout( function() {
-                        animatedBlock.html( nw );
+                        animatedBlock.empty().append( nw );
                         for ( let j = 0; j < nw.length; j++ ) {
                             nw[ j ].removeClass( 'out' );
                             nw[ j ].addClass( 'behind' );
@@ -223,7 +224,7 @@ jQuery( window ).on( "elementor/frontend/init", function () {
                         animatedBlock.fadeIn( '100', 'swing', function() {
                             animatedBlock.removeClass( 'wpmozo-bounceOut' );
                             animatedBlock.addClass( 'wpmozo-bounceIn' );
-                            animatedBlock.html( words[ i ] );
+                            animatedBlock.text( words[ i ] );
                         } );
                     }, animationTime );
                 };
@@ -260,7 +261,7 @@ jQuery( window ).on( "elementor/frontend/init", function () {
                         animatedBlock.fadeIn( '100', 'swing', function() {
                             animatedBlock.removeClass( 'wpmozo-zoomOut' );
                             animatedBlock.addClass( 'wpmozo-zoomIn' );
-                            animatedBlock.html( words[ i ] );
+                            animatedBlock.text( words[ i ] );
                         } );
                     }, animationTime );
                 };
@@ -297,7 +298,7 @@ jQuery( window ).on( "elementor/frontend/init", function () {
                         animatedBlock.fadeIn( '100', 'swing', function() {
                             animatedBlock.removeClass( 'wpmozo-slideOut' );
                             animatedBlock.addClass( 'wpmozo-slideIn' );
-                            animatedBlock.html( words[ i ] );
+                            animatedBlock.text( words[ i ] );
                         } );
                     }, animationTime );
                 };
@@ -334,7 +335,7 @@ jQuery( window ).on( "elementor/frontend/init", function () {
                         animatedBlock.fadeIn( '100', 'swing', function() {
                             animatedBlock.removeClass( 'wpmozo-flipUpFirst' );
                             animatedBlock.addClass( 'wpmozo-flipUpSecond' );
-                            animatedBlock.html( words[ i ] );
+                            animatedBlock.text( words[ i ] );
                         } );
                     }, animationTime );
                 };
@@ -371,7 +372,7 @@ jQuery( window ).on( "elementor/frontend/init", function () {
                         animatedBlock.fadeIn( '100', 'swing', function() {
                             animatedBlock.removeClass( 'wpmozo-fadeOut' );
                             animatedBlock.addClass( 'wpmozo-fadeIn' );
-                            animatedBlock.html( words[ i ] );
+                            animatedBlock.text( words[ i ] );
                         } );
                     }, animationTime );
                 };
@@ -408,7 +409,7 @@ jQuery( window ).on( "elementor/frontend/init", function () {
                         animatedBlock.fadeIn( '100', 'swing', function() {
                             animatedBlock.removeClass( 'wpmozo-wipeOut' );
                             animatedBlock.addClass( 'wpmozo-wipeIn' );
-                            animatedBlock.html( words[ i ] );
+                            animatedBlock.text( words[ i ] );
                         } );
                     }, animationTime );
                 };

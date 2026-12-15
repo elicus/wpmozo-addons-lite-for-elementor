@@ -1,10 +1,10 @@
 === WPMozo Addons Lite for Elementor ===
 Contributors: elicus
 Tags: elementor, page builder, addons, elementor extension, elementor addon
-Requires at least: 5.3
-Tested up to: 7.0
-Stable tag: 1.9.0
-Requires PHP: 7.0
+Requires at least: 6.5
+Tested up to: 7.2
+Stable tag: 1.9.1
+Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires Plugins: elementor
@@ -144,7 +144,7 @@ A feature-packed plugin designed to complement your [Elementor](https://wordpres
 
 
 ## Premium Version Available
-Upgrade to the premium version [WPMozo Addons for Elementor](https://wpmozo.com/product/wpmozo-addons-for-elementor/) and unlock additional features, dedicated support, and exclusive widgets. 
+Upgrade to the premium version [WPMozo Addons for Elementor](https://wpmozo.com/product/wpmozo-addons-for-elementor/) to get additional widgets and features, and dedicated support. 
 
 1. [Modal Popup](https://wpmozoaddons.com/elementor-modal-popup/) - Create interactive popups to engage your users using the Modal Popup widget for Elementor.
 
@@ -198,6 +198,47 @@ Upgrade to the premium version [WPMozo Addons for Elementor](https://wpmozo.com/
 
 26. [Hero Slider](https://wpmozoaddons.com/elementor-hero-slider/) - Create stunning, full-width hero sections with sliders using the Hero Slider widget for Elementor, designed to make impactful first impressions on your WordPress website.
 
+== External services ==
+
+This plugin can connect to the following third-party services. They are used only by the widgets listed below. If you do not add these widgets to your pages, no data is sent to these services.
+
+= Facebook (Meta) - Facebook SDK for JavaScript =
+
+Used by the Facebook Comments, Facebook Embedded Video, Facebook Like and Facebook Share widgets to display the comments plugin, embedded video, Like button and Share button.
+
+- When: the Facebook SDK (https://connect.facebook.net/en_US/sdk.js) is loaded from Facebook's servers when a page containing one of these widgets is viewed, and when the widget is shown in the Elementor editor.
+- What is sent: the Facebook App ID (if one is entered in the widget) and the URL configured in the widget, plus the data any browser sends when loading content from another site: the visitor's IP address, browser and device information, the URL of the page being viewed, and any Facebook cookies the visitor already has.
+- Service provider: Meta Platforms, Inc.
+- Terms of Service: https://www.facebook.com/terms.php
+- Meta Platform Terms: https://developers.facebook.com/terms/
+- Privacy Policy: https://www.facebook.com/privacy/policy/
+
+= X (formerly Twitter) - X for Websites widgets =
+
+Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Share Button widgets to display an embedded post, a follow button and a share (post) button.
+
+- When: the X widgets script (https://platform.twitter.com/widgets.js) is loaded from X's servers when a page containing one of these widgets is viewed, and when the widget is shown in the Elementor editor.
+- What is sent: the post URL, username or share text and URL configured in the widget, plus the data any browser sends when loading content from another site: the visitor's IP address, browser and device information, the URL of the page being viewed, and any X cookies the visitor already has. Each widget has a "Do not track" option that, when enabled, asks X not to use this data for personalization.
+- Service provider: X Corp.
+- Terms of Service: https://x.com/en/tos
+- Privacy Policy: https://x.com/en/privacy
+
+== Source Code ==
+
+The plugin loads minified JavaScript and CSS (`.min.js` and `.min.css` files). The readable source of every plugin script and style is included in the plugin, next to the minified file and with the same name without `.min`, for example `widgets/flip-box/assets/css/style.css` for `style.min.css`.
+
+- Source code repository: [GitHub](https://github.com/elicus/wpmozo-addons-lite-for-elementor)
+- Plugin scripts and styles: `admin/assets/`, `includes/controls/js/`, `assets/js/wpmozo-scroll/` and each widget's `assets/js/` and `assets/css/` folder.
+- Anime.js: `assets/js/anime/` holds a subset build of Anime.js 5.0.1. `assets/js/anime/BUILD.md` explains how it is built from the official source.
+- Third-party libraries in `assets/js/` and `assets/css/`: see `license.txt` for each library's license and source.
+
+How to rebuild the minified files:
+
+1. Install [Node.js](https://nodejs.org/) 18 or later.
+2. JavaScript: `npx terser path/to/script.js -c -m -o path/to/script.min.js`
+3. CSS: any CSS minifier, for example `npx csso-cli path/to/style.css -o path/to/style.min.css`
+
+Translation template: `languages/wpmozo-addons-lite-for-elementor.pot` holds every translatable string. Rebuild it with [WP-CLI](https://wp-cli.org/) after changing strings: `wp i18n make-pot . languages/wpmozo-addons-lite-for-elementor.pot --domain=wpmozo-addons-lite-for-elementor --exclude=node_modules,vendor,assets/js`
 
 == Documentation and Support ==
 - For detailed usage instructions, check out the [plugin documentation](https://wpmozo.com/documentation/wpmozo-addons-for-elementor/).
@@ -209,7 +250,7 @@ Do you like our plugin?
 - Connect with us on [Facebook](https://www.facebook.com/helloelicus "Facebook")!
 - Follow us on [Twitter](https://twitter.com/helloelicus "Twitter")!
 - Join our [YouTube](https://www.youtube.com/channel/UCOVS7z4-XeyiUcVDhYkIMNw "YouTube") channel
-- Rate us on [WordPress](https://wordpress.org/support/plugin/wpmozo-product-carousel-for-woocommerce/reviews/?rate=5#new-post "Rate our plugin").
+- Rate us on [WordPress](https://wordpress.org/support/plugin/wpmozo-addons-lite-for-elementor/reviews/ "Rate our plugin").
 
 == Screenshots ==
 1. The WPMozo Addons Lite for Elementor plugin.
@@ -273,8 +314,24 @@ For a detailed list of server requirements, please refer to the official WordPre
 4. Activate the plugin through the Plugins menu in WordPress.
 
 == Upgrade Notice ==
+= 1.9.1 =
+Security and compatibility fixes. Requires WordPress 6.5, PHP 7.4 and Elementor 3.16 or later. To upload SVG files, turn on Elementor's Enable Unfiltered File Uploads setting.
 
 == Changelog ==
+2026-12-15 - Version 1.9.1
+- NEW: Translation template (languages/wpmozo-addons-lite-for-elementor.pot) with every translatable string of the plugin.
+- IMPROVED: Replaced GSAP and ScrollTrigger, which are not GPL-compatible, with Anime.js (MIT) and a built-in scroll helper.
+- CHANGED: The plugin no longer allows SVG uploads on its own. To upload SVG files, turn on Elementor > Settings > Advanced > Enable Unfiltered File Uploads. SVG files already in the Media Library keep working.
+- FIXED: Security - Only administrators (users who can manage options) can save the plugin settings.
+- FIXED: Security - The custom separator is now escaped before it is printed in the page CSS.
+- FIXED: Security - Animated words are now always shown as plain text.
+- FIXED: Security - Select2 search requests in the editor now need a logged-in user who can edit posts.
+- FIXED: Security - Private testimonials are shown only to users who may read them.
+- FIXED: Security - The designation heading level accepts only H1-H6.
+- FIXED: Security - Only published Elementor templates can be shown, and their output is escaped.
+- FIXED: Security - Added direct file access protection to widget control and layout files.
+- FIXED: Security - Slider settings are now passed to the widget scripts as escaped data instead of inline JavaScript.
+
 2026-05-05 - Version 1.9.0
 - NEW: New widget Blog Categories.
 - NEW: New widget Alert Box.

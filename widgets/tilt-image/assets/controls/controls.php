@@ -1507,7 +1507,6 @@ $this->start_controls_section(
 		'label'     => esc_html__( 'Alignment', 'wpmozo-addons-lite-for-elementor' ),
 		'tab'       => Controls_Manager::TAB_ADVANCED,
 		'condition' => array( 
-			'tilt_image_size_size!' => 'full',
 			'tilt_image_size_size!' => 'custom',
 		 ),
 	 )
