@@ -34,6 +34,48 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Public' ) ) {
 		}
 
 		/**
+		 * CSS that maps animate.css v4 class names onto Elementor's animation keyframes.
+		 *
+		 * One rule per animation offered by Elementor's Animation control, so a widget that
+		 * prints "animate__animated animate__fadeIn" animates with Elementor's "fadeIn".
+		 *
+		 * @since 1.9.1
+		 *
+		 * @return string CSS.
+		 */
+		public function wpmozo_ae_get_animate_class_css() {
+			$css = '.animate__animated{animation-duration:var(--animate-duration,1s);animation-fill-mode:both}';
+
+			if ( ! class_exists( '\Elementor\Control_Animation' ) ) {
+				return $css;
+			}
+
+			// Extra declarations Elementor's own rules carry for these animations.
+			$extras = array(
+				'bounce'       => 'transform-origin:center bottom;',
+				'headShake'    => 'animation-timing-function:ease-in-out;',
+				'swing'        => 'transform-origin:top center;',
+				'jello'        => 'transform-origin:center;',
+				'lightSpeedIn' => 'animation-timing-function:ease-out;',
+			);
+
+			foreach ( \Elementor\Control_Animation::get_animations() as $group ) {
+				if ( ! is_array( $group ) ) {
+					continue;
+				}
+				foreach ( array_keys( $group ) as $name ) {
+					$name = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $name );
+					if ( '' === $name || 'none' === $name ) {
+						continue;
+					}
+					$css .= '.animate__' . $name . '{animation-name:' . $name . ';' . ( $extras[ $name ] ?? '' ) . '}';
+				}
+			}
+
+			return $css . '@media (prefers-reduced-motion:reduce){.animate__animated{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}';
+		}
+
+		/**
 		 * Register the styles
 		 *
 		 * @since 1.0.0
@@ -44,7 +86,17 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Public' ) ) {
 
 			wp_register_style( 'wpmozo-ae-swiper-style', plugins_url( 'assets/css/swiper/swiper.min.css', plugin_dir_path( __FILE__ ) ), null, WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION );
 
-			wp_register_style( 'wpmozo-ae-animate-style', plugins_url( 'assets/css/animate/animate.min.css', plugin_dir_path( __FILE__ ) ), null, WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION );
+			// animate.css is no longer bundled. The handle stays for widgets (and the Pro plugin) that
+			// use animate.css v4 class names: Elementor's own animation library gives the keyframes,
+			// and the inline rules below map "animate__animated animate__{name}" onto them.
+			$elementor_animations = defined( 'ELEMENTOR_PATH' ) && defined( 'ELEMENTOR_ASSETS_URL' ) && file_exists( ELEMENTOR_PATH . 'assets/lib/animations/animations.min.css' );
+			wp_register_style(
+				'wpmozo-ae-animate-style',
+				$elementor_animations ? ELEMENTOR_ASSETS_URL . 'lib/animations/animations.min.css' : false,
+				array(),
+				$elementor_animations ? ELEMENTOR_VERSION : WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION
+			);
+			wp_add_inline_style( 'wpmozo-ae-animate-style', $this->wpmozo_ae_get_animate_class_css() );
 
 			wp_register_style( 'wpmozo-ae-font-awesome-style', plugins_url( 'assets/css/font-awesome/font-awesome.min.css', plugin_dir_path( __FILE__ ) ), null, WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION );
 
@@ -247,10 +299,13 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Public' ) ) {
 	            );
 
 	            if ( 1 === $page ) {
+	                // 0 or -1 per page would divide by zero or give a negative count: show one page then.
+	                $per_page = (int) $args['posts_per_page'];
+	                $per_page = $per_page > 0 ? $per_page : max( 1, (int) $query->found_posts );
 	                if ( '' !== $args['offset'] && ! empty( $args['offset'] ) ) {
-	                    $data['total_pages'] = intval( ceil( ( $query->found_posts - $args['offset'] ) / $args['posts_per_page'] ) );
+	                    $data['total_pages'] = intval( ceil( ( $query->found_posts - $args['offset'] ) / $per_page ) );
 	                } else {
-	                    $data['total_pages'] = intval( ceil( $query->found_posts / $args['posts_per_page'] ) );
+	                    $data['total_pages'] = intval( ceil( $query->found_posts / $per_page ) );
 	                }
 	            }
 
@@ -467,5 +522,22 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Public' ) ) {
 				wp_send_json_error( array() );
 			}
 		}
+	}
+}
+
+if ( ! function_exists( 'wpmozo_team_slider_for_elementor_get_team_member_categories' ) ) {
+	/**
+	 * Team member categories as term_id => name.
+	 *
+	 * Kept for code written against 1.9.0 and older, where the Team Slider controls defined
+	 * this function. New code should call the helper method on the public class.
+	 *
+	 * @since 1.9.1
+	 * @deprecated 1.9.1 Use WPMOZO_Addons_Lite_For_Elementor_Public::wpmozo_ae_get_team_member_categories().
+	 *
+	 * @return array
+	 */
+	function wpmozo_team_slider_for_elementor_get_team_member_categories() {
+		return WPMOZO_Addons_Lite_For_Elementor_Public::wpmozo_ae_get_team_member_categories();
 	}
 }

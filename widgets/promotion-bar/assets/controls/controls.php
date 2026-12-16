@@ -15,14 +15,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 $this->start_controls_section(
 	'date_content_tab',
 	array(
-		'label' => esc_html__( 'Date & Content', 'wpmozo-addons-lite-for-elementor' ),
+		'label' => esc_html__( 'Date and Content', 'wpmozo-addons-lite-for-elementor' ),
 		'tab'   => Controls_Manager::TAB_CONTENT,
 	)
 );
 $this->add_control(
 	'date_time',
 	array(
-		'label' => esc_html__( 'Date & Time', 'wpmozo-addons-lite-for-elementor' ),
+		'label' => esc_html__( 'Date and Time', 'wpmozo-addons-lite-for-elementor' ),
 		'type'  => Controls_Manager::DATE_TIME,
 	)
 );

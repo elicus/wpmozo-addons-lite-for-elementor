@@ -6,7 +6,7 @@
             <?php if ( 'use_image' === $item[ 'item_thumbnail_type' ] ) { ?>
                 <div class="wpmozo_price_list_item_thumbnail">
                     <?php if ( isset( $item[ 'item_item_thumbnail' ][ 'url' ] ) && !empty( $item[ 'item_item_thumbnail' ][ 'url' ] ) ) {  ?>
-                        <img decoding="async" src="<?php echo esc_attr( $item[ 'item_item_thumbnail' ][ 'url' ] ); ?>" alt="<?php echo esc_attr( $item[ 'item_thumbnail_alt' ] ); ?>">
+                        <img decoding="async" src="<?php echo esc_url( $item[ 'item_item_thumbnail' ][ 'url' ] ); ?>" alt="<?php echo esc_attr( $item[ 'item_thumbnail_alt' ] ); ?>">
                     <?php } ?>
                 </div>
             <?php }elseif ( 'use_icon' === $item[ 'item_thumbnail_type' ] ) { ?>

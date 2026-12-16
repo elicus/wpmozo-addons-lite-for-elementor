@@ -146,7 +146,12 @@ if ( ! class_exists( 'WPMOZO_AE_Before_After_Slider' ) ) {
 			if ( ! empty( $settings[ 'before_state_image' ][ 'url' ] ) ) {
 				$before_image           = $settings[ 'before_state_image' ];
 				$before_image_attach_id = $before_image[ 'id' ];
-				$before_img_url         = ( 'default-image-id' !== $before_image_attach_id ) ? wp_get_attachment_image_src( $before_image_attach_id, 'full' )[ 0 ] : $before_image[ 'url' ];
+				$before_img_url         = $before_image[ 'url' ];
+				if ( 'default-image-id' !== $before_image_attach_id ) {
+					// A deleted attachment returns false: keep the saved URL then.
+					$src = wp_get_attachment_image_src( $before_image_attach_id, 'full' );
+					$before_img_url = is_array( $src ) ? $src[ 0 ] : $before_image[ 'url' ];
+				}
 
 				$this->add_render_attribute( 
 					'before_image',
@@ -163,7 +168,12 @@ if ( ! class_exists( 'WPMOZO_AE_Before_After_Slider' ) ) {
 			if ( ! empty( $settings[ 'after_state_image' ][ 'url' ] ) ) {
 				$after_image           = $settings[ 'after_state_image' ];
 				$after_image_attach_id = $after_image[ 'id' ];
-				$after_img_url         = ( 'default-image-id' !== $after_image_attach_id ) ? wp_get_attachment_image_src( $after_image_attach_id, 'full' )[ 0 ] : $after_image[ 'url' ];
+				$after_img_url         = $after_image[ 'url' ];
+				if ( 'default-image-id' !== $after_image_attach_id ) {
+					// A deleted attachment returns false: keep the saved URL then.
+					$src           = wp_get_attachment_image_src( $after_image_attach_id, 'full' );
+					$after_img_url = is_array( $src ) ? $src[ 0 ] : $after_image[ 'url' ];
+				}
 
 				$this->add_render_attribute( 
 					'after_image',

@@ -154,7 +154,7 @@ if ( ! class_exists( 'WPMOZO_AE_Advanced_Button' ) ) {
 
 			$settings 				= $this->get_settings_for_display();
 			$inline_buttons			= $settings['inline_buttons'] ?? '';
-			$order_class            = 'elementor-element-' . $this->get_id();
+			$order_class            = 'elementor-element-' . wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_css_safe_id( $this->get_id() );
 
 			$this->add_render_attribute( 'button_secondary_text', 'class', 'wpmozo_button_secondary_text' );
 			$this->add_render_attribute( 'background_effect_wrap', 'class', 'wpmozo_background_effect_wrap' );

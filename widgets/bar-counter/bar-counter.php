@@ -125,10 +125,11 @@ if ( ! class_exists( 'WPMOZO_AE_Bar_Counter' ) ) {
 		 */
 		protected function render() {
 			$settings            = $this->get_settings_for_display();
-			$widget_id           = $this->get_id();
+			$widget_id           = wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_css_safe_id( $this->get_id() );
 			$layout              = $settings[ 'layout' ];
 			$title               = $settings[ 'title' ];
-			$percentage          = $settings[ 'percentage' ][ 'size' ];
+			// A cleared slider gives '' (a TypeError in arithmetic on PHP 8), so fall back to 0.
+			$percentage          = isset( $settings[ 'percentage' ][ 'size' ] ) && is_numeric( $settings[ 'percentage' ][ 'size' ] ) ? $settings[ 'percentage' ][ 'size' ] + 0 : 0;
 			$display_empty_bar   = $settings[ 'display_empty_bar' ];
 			$use_strip_class     = isset( $settings[ 'use_stripes' ] ) && 'yes' === $settings[ 'use_stripes' ] ? 'wpmozo_bar_counter_animated_striped_bar' : '';
 			$title_heading_level = wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_validate_heading_level( $settings[ 'title_heading_level' ] );

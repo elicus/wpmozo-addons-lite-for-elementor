@@ -119,8 +119,8 @@ if ( ! class_exists( 'WPMOZO_AE_Testimonial_Slider' ) ) {
 		 */
 	    
 	    public function get_script_depends() {
-			wp_register_script( 'wpmozo-testimonial-slider-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
-			return array( 'wpmozo-testimonial-slider-script', 'wpmozo-ae-swiper'  );
+			wp_register_script( 'wpmozo-ae-testimonial-slider-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery', 'wpmozo-ae-swiper' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
+			return array( 'wpmozo-ae-swiper', 'wpmozo-ae-testimonial-slider-script' );
 		}
 
 		/**
@@ -147,7 +147,7 @@ if ( ! class_exists( 'WPMOZO_AE_Testimonial_Slider' ) ) {
 		protected function render() {
 			$settings                           = $this->get_settings_for_display();
 			$show_rating                        = $settings['show_rating'];
-			$order_class                        = 'elementor-element-' . $this->get_id();
+			$order_class                        = 'elementor-element-' . wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_css_safe_id( $this->get_id() );
 			$use_gravatar                       = $settings['use_gravatar'];
 			$equal_height                       = ( 'equal_height' === $settings[ 'equalize_testimonials_height' ] ) ? ' equal-height' : '';
 			$no_result_text                     = $settings['no_result_text'];
@@ -237,8 +237,8 @@ if ( ! class_exists( 'WPMOZO_AE_Testimonial_Slider' ) ) {
 			$slides_per_group_mob     = isset( $slides_per_group_mobile ) && !empty( $slides_per_group_mobile ) ? $slides_per_group_mobile : $slides_per_group_tab;
 			
 			$show_arrow               = isset( $show_arrow ) && 'yes' === $show_arrow ? true : false;
-			$next_slide_arrow         = '.elementor-element-'.$this->get_id()." .swiper-button-next";
-			$previous_slide_arrow     = '.elementor-element-'.$this->get_id()." .swiper-button-prev";
+			$next_slide_arrow         = '.' . $order_class . ' .swiper-button-next';
+			$previous_slide_arrow     = '.' . $order_class . ' .swiper-button-prev';
 			
 			$transition_duration      = isset( $slide_transition_duration ) && !empty( $slide_transition_duration ) ? $slide_transition_duration : 1000;
 			
@@ -295,7 +295,7 @@ if ( ! class_exists( 'WPMOZO_AE_Testimonial_Slider' ) ) {
 				"pauseOnHover"          => $pause_on_hover,
 				"autoplaySpeed"         => $autoplay_speed,
 				
-				"clientId"              => "elementor-element-".$this->get_id()
+				"clientId"              => $order_class
 			);
 
 

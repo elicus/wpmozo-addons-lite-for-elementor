@@ -127,9 +127,10 @@ if ( ! class_exists( 'WPMOZO_AE_Fancy_Text' ) ) {
 		protected function render() {
 
 			$settings = $this->get_settings_for_display();
+			$css_id   = wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_css_safe_id( $this->get_id() );
 
 			$this->add_render_attribute( 'wrapper', 'class', esc_attr( $settings[ 'text_style' ] ) );
-			$this->add_render_attribute( 'wrapper', 'id', esc_attr( $settings[ 'text_style' ] . '-' . $this->get_id() ) );
+			$this->add_render_attribute( 'wrapper', 'id', esc_attr( $settings[ 'text_style' ] . '-' . $css_id ) );
 			$this->add_render_attribute( 'text-wrapper', 'class', 'wpmozo_ae_text_wrapper' );
 			$this->add_render_attribute( 'inner-text-wrapper', 'class', array( 'wpmozo_ae_text_wrapper_inner', esc_attr( $settings[ 'text_style' ] ) . '_text' ) );
 
@@ -137,11 +138,12 @@ if ( ! class_exists( 'WPMOZO_AE_Fancy_Text' ) ) {
 				$this->add_render_attribute( 'image', 'style', 'background-image: url( ' . $settings[ 'clip_image' ][ 'url' ] . ' );' );
 			}
 
-			if ( 'none' !== $settings[ 'clip_overlay' ] ) {
+			// The overlay setting only applies to the Background Clipping style; its saved value stays when the style changes.
+			if ( 'wpmozo_ae_clipping' === $settings[ 'text_style' ] && 'none' !== ( $settings[ 'clip_overlay' ] ?? 'none' ) ) {
 				?>
 				<style type="text/css">
-					#wpmozo_ae_clipping-<?php echo wp_kses_post( $this->get_id() ); ?> .wpmozo_ae_text_wrapper .wpmozo_ae_text_wrapper_inner::before,
-					#wpmozo_ae_clipping-<?php echo wp_kses_post( $this->get_id() ); ?> .wpmozo_ae_text_wrapper .wpmozo_ae_text_wrapper_inner::after {
+					#wpmozo_ae_clipping-<?php echo esc_attr( $css_id ); ?> .wpmozo_ae_text_wrapper .wpmozo_ae_text_wrapper_inner::before,
+					#wpmozo_ae_clipping-<?php echo esc_attr( $css_id ); ?> .wpmozo_ae_text_wrapper .wpmozo_ae_text_wrapper_inner::after {
 						content: "";
 					}
 				</style>

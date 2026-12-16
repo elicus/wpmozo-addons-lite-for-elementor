@@ -151,6 +151,10 @@ if ( !class_exists( 'WPMOZO_AE_Breadcrumb' ) ) {
 		 */
 		private function get_breadcrumb( $separator, $separator_icon, $breadcrumb_layout, $open_link, $opacity_range, $home_link_text, $home_link_icon, $display_icon_only ) {
 		    global $post;
+		    // No current post (a 404 or archive template): there is no trail to show.
+		    if ( ! $post instanceof WP_Post ) {
+		        return;
+		    }
 		    ?>
 		    <div class="wpmozo_breadcrumb">
 		        <div class="wpmozo_breadcrumb_section">

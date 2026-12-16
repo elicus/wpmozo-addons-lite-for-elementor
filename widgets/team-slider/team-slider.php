@@ -119,10 +119,10 @@ if ( ! class_exists( 'WPMOZO_AE_Team_Slider' ) ) {
 		 */
 	    
 	    public function get_script_depends() {
-			wp_register_script( 'wpmozo-blog-slider-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery', 'wpmozo-ae-swiper' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
+			wp_register_script( 'wpmozo-ae-team-slider-script', plugins_url( 'assets/js/script.min.js', __FILE__ ), array( 'jquery', 'wpmozo-ae-swiper' ), WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_VERSION, true );
 			
 			
-			return array( 'wpmozo-ae-swiper', 'wpmozo-blog-slider-script'  );
+			return array( 'wpmozo-ae-swiper', 'wpmozo-ae-team-slider-script' );
 		}
 
 		/**
@@ -278,7 +278,7 @@ if ( ! class_exists( 'WPMOZO_AE_Team_Slider' ) ) {
 			$show_control_dot                    = $settings[ 'show_control_dot' ];
 			$control_dot_style                   = $settings[ 'control_dot_style' ];
 			$arrows_position                     = $settings[ 'arrows_position' ];
-			$order_class                         = 'elementor-element-'.$this->get_id();
+			$order_class                         = 'elementor-element-'.wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_css_safe_id( $this->get_id() );
 
 			$layout 							 = esc_attr( $settings[ 'layout' ] );
 			$layout 							 = wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_validate_layout( $layout, array( 'layout1', 'layout2' ) );

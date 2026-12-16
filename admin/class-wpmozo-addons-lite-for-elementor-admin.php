@@ -981,7 +981,7 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Admin' ) ) {
 			}
 
 			// if current user can not edit the post.
-			if ( ! current_user_can( 'edit_posts', $post_id ) ) {
+			if ( ! current_user_can( 'edit_post', $post_id ) ) {
 				return;
 			}
 
@@ -1093,7 +1093,7 @@ if ( ! class_exists( 'WPMOZO_Addons_Lite_For_Elementor_Admin' ) ) {
 	        }
 
 	        // if current user can not edit the post.
-	        if ( ! current_user_can( 'edit_posts', $post_id ) ) {
+	        if ( ! current_user_can( 'edit_post', $post_id ) ) {
 	            return;
 	        }
 

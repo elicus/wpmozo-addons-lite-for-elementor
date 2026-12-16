@@ -141,8 +141,9 @@ if ( ! class_exists( 'WPMOZO_AE_Split_Image' ) ) {
 		protected function render() {
 			$settings = $this->get_settings_for_display();
 
-			$rows    = isset( $settings['image_row']['size'] ) ? $settings['image_row']['size'] : 3;
-			$columns = isset( $settings['image_columns']['size'] ) ? $settings['image_columns']['size'] : 3;
+			// A cleared slider gives '' (a TypeError in arithmetic on PHP 8), so fall back to 3.
+			$rows    = isset( $settings['image_row']['size'] ) && is_numeric( $settings['image_row']['size'] ) ? max( 1, (int) $settings['image_row']['size'] ) : 3;
+			$columns = isset( $settings['image_columns']['size'] ) && is_numeric( $settings['image_columns']['size'] ) ? max( 1, (int) $settings['image_columns']['size'] ) : 3;
 			$gap     = ! empty( $settings['image_gap']['size'] ) ? $settings['image_gap']['size'] : 0;
 
 			$image_url = '';

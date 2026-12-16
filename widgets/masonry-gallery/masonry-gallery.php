@@ -149,10 +149,12 @@ if ( ! class_exists( 'WPMOZO_AE_Masonry_Gallery' ) ) {
 			$gallery_items                    = is_array( $settings[ 'gallery' ] ) ? $settings[ 'gallery' ] : array();
 			$enable_overlay                   = $settings[ 'overlay_on_hover_switcher' ];
 			$show_title                       = $settings[ 'image_title_switcher' ];
-			$title_area                       = $settings[ 'title_show_select' ];
+			$helper                           = wpmozo_addons_lite_for_elementor()::$public_instance;
+			// These values become class names, so only the control's own options are accepted.
+			$title_area                       = $helper->wpmozo_ae_validate_select2( (string) ( $settings[ 'title_show_select' ] ?? '' ), array( 'wpmozo_title_lightbox_only', 'wpmozo_title_gallery_only', 'wpmozo_title_both' ) ) ?: 'wpmozo_title_both';
 			$show_caption                     = $settings[ 'caption_switcher' ];
-			$caption_area                     = $settings[ 'caption_show_select' ];
-			$lightbox_title_and_caption_style = $settings[ 'title_caption_style_select' ];
+			$caption_area                     = $helper->wpmozo_ae_validate_select2( (string) ( $settings[ 'caption_show_select' ] ?? '' ), array( 'wpmozo_caption_lightbox_only', 'wpmozo_caption_gallery_only', 'wpmozo_caption_both' ) ) ?: 'wpmozo_caption_both';
+			$lightbox_title_and_caption_style = $helper->wpmozo_ae_validate_select2( (string) ( $settings[ 'title_caption_style_select' ] ?? '' ), array( 'wpmozo_ae_masonry_gallery_img_ovl', 'wpmozo_ae_masonry_gallery_img_blw' ) ) ?: 'wpmozo_ae_masonry_gallery_img_blw';
 			$title_heading_level              = wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_validate_heading_level( $settings[ 'title_heading_level' ] );
 			$column_count                     = $settings[ 'select_number_of_column' ];
 			$column_spacing                   = $settings [ 'column_spacing_slider' ][ 'size' ] . $settings [ 'column_spacing_slider' ][ 'unit' ];

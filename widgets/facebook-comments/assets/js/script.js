@@ -17,7 +17,12 @@ jQuery(window).on("elementor/frontend/init", function () {
                 }
                 if ( jQuery( "body" ).find( ".elementor-widget-wpmozo_ae_facebook_comments" ).length > 0 ) {
                     jQuery( "body" ).find( ".elementor-widget-wpmozo_ae_facebook_comments" ).each( function () {
-                        let $appID = jQuery( this ).find( ".wpmozo_ae_facebook_comments.fb-comments" ).data().appId;
+                        let $comments = jQuery( this ).find( ".wpmozo_ae_facebook_comments.fb-comments" );
+                        // No App ID yet: the widget shows a notice and has no comments box.
+                        if ( ! $comments.length ) {
+                            return;
+                        }
+                        let $appID = $comments.data( 'appId' ) ?? '';
                         
                         // Initialize the Facebook SDK
                         window.fbAsyncInit = function () {

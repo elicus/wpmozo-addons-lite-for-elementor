@@ -212,7 +212,7 @@ $this->start_controls_section(
 	$this->add_control( 
 		'title_caption_style_select',
 		array( 
-			'label'       => __( 'Title & Caption Style in Lightbox', 'wpmozo-addons-lite-for-elementor' ),
+			'label'       => __( 'Title and Caption Style in Lightbox', 'wpmozo-addons-lite-for-elementor' ),
 			'label_block' => false,
 			'type'        => Controls_Manager::SELECT,
 			'options'     => array( 
@@ -842,7 +842,7 @@ $this->start_controls_section(
 	$this->add_responsive_control( 
 		'title_and_caption_color',
 		array( 
-			'label'       => esc_html__( 'Title & Caption Background Color', 'wpmozo-addons-lite-for-elementor' ),
+			'label'       => esc_html__( 'Title and Caption Background Color', 'wpmozo-addons-lite-for-elementor' ),
 			'label_block' => false,
 			'type'        => Controls_Manager::COLOR,
 			'default'     => '#FFFFFF75',

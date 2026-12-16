@@ -16,49 +16,49 @@ A feature-packed plugin designed to complement your [Elementor](https://wordpres
 
 ### [View Demo](https://wpmozoaddons.com "View Demo")
 ## Key Features of the Plugin
-- **59 Widgets for Elementor**: Unlock a collection of free Elementor widgets ranging from Fancy Heading and Pricing Table to Image Card and Before After Slider.
-- **Enhanced Design Options**: Customize your website design with intuitive controls and a wide array of styling options.
+- **59 Widgets for Elementor**: A collection of free Elementor widgets, from Fancy Heading and Pricing Table to Image Card and Before After Slider.
+- **Enhanced Design Options**: Customize your website design with Elementor controls for colors, typography, spacing and more.
 - **Interactive Elements**: Engage your audience with interactive elements like Interactive Image Card, Flip Box, and Fancy Text.
-- **Responsive and Lightweight**: Ensure a seamless user experience across all devices without compromising on performance.
+- **Responsive and Lightweight**: Widgets adapt to desktop, tablet and mobile, and each one loads its scripts and styles only on pages that use it.
 
 
 ## Widgets Included in WPMozo Addons Lite for Elementor
 
-1. [Hover List](https://wpmozoaddons.com/elementor-hover-list/) - Add interactivity and elegance to your WordPress website with the WPMozo Hover List widget for Elementor. Reveal image when users hover over list items, perfect for features, services, or team highlights.
+1. [Hover List](https://wpmozoaddons.com/elementor-hover-list/) - Add interactivity to your WordPress website with the WPMozo Hover List widget for Elementor. Reveal an image when users hover over list items, for features, services, or team highlights.
 
-2. [Image Card Ticker](https://wpmozoaddons.com/elementor-image-card-ticker/) - Combine motion and design with the WPMozo Image Card Ticker widget for Elementor. Seamlessly showcase images in various ticker layouts that add both energy and visual storytelling to the content of your WordPress website.
+2. [Image Card Ticker](https://wpmozoaddons.com/elementor-image-card-ticker/) - Combine motion and design with the WPMozo Image Card Ticker widget for Elementor. Show images in various ticker layouts that add movement and visual storytelling to the content of your WordPress website.
 
 3. [Split Image](https://wpmozoaddons.com/elementor-split-image/) - Create visually appealing layouts by splitting a single image into multiple sections using the WPMozo Split Image widget for Elementor. Achieve unique mosaic or grid-style effects, adding artistic depth and modern design flair to your WordPress website.
 
-4. [Wavy Gallery](https://wpmozoaddons.com/elementor-wavy-gallery/) - Showcase your images in a stunning wave-style gallery with the WPMozo Wavy Gallery widget for Elementor. Add smooth motion and unique visual flow to your WordPress website’s media section, making your gallery stand out.
+4. [Wavy Gallery](https://wpmozoaddons.com/elementor-wavy-gallery/) - Show your images in a wave-style gallery with the WPMozo Wavy Gallery widget for Elementor. Add wave motion to your WordPress website’s media section so your gallery stands out.
 
-5. [Post Ticker](https://wpmozoaddons.com/elementor-post-ticker/) - Display your latest posts or news headlines in an eye-catching scrolling format using the WPMozo Post Ticker widget for Elementor. It’s perfect for highlighting recent updates, announcements, or trending topics on your WordPress website in a dynamic and engaging way.
+5. [Post Ticker](https://wpmozoaddons.com/elementor-post-ticker/) - Display your latest posts or news headlines in a scrolling format using the WPMozo Post Ticker widget for Elementor. Use it to highlight recent updates, announcements, or trending topics on your WordPress website.
 
-6. [Scroll Progress](https://wpmozoaddons.com/elementor-scroll-progress/) - Show a live progress indicator that fills as users scroll through your WordPress website's page with the WPMozo Scroll Progress widget for Elementor. Perfect for long pages, reading indicators, or creative visual feedback.
+6. [Scroll Progress](https://wpmozoaddons.com/elementor-scroll-progress/) - Show a live progress indicator that fills as users scroll through your WordPress website's page with the WPMozo Scroll Progress widget for Elementor. Useful for long pages, reading indicators, or visual feedback.
 
-7. [Dropdown Button](https://wpmozoaddons.com/elementor-dropdown-button/) - Display hidden links or content in a compact and user-friendly way with the WPMozo Dropdown Button widget for Elementor, perfect for navigation menus, quick actions, or additional options without cluttering the layout.
+7. [Dropdown Button](https://wpmozoaddons.com/elementor-dropdown-button/) - Display hidden links or content in a compact way with the WPMozo Dropdown Button widget for Elementor. Use it for navigation menus, quick actions, or additional options without cluttering the layout.
 
-8. [Advanced Tooltip](https://wpmozoaddons.com/elementor-advanced-tooltip/) - Enhance user interaction on your website with dynamic hover content using WPMozo Advanced Tooltip widget for Elementor, perfect for showcasing extra information in a sleek and modern way.
+8. [Advanced Tooltip](https://wpmozoaddons.com/elementor-advanced-tooltip/) - Add hover content to your website with the WPMozo Advanced Tooltip widget for Elementor, to show extra information when users hover over an element.
 
-9. [Scroll Stack Cards](https://wpmozoaddons.com/elementor-scroll-stack-cards/) - Present your content in a neat stacked layout that flows with the scroll using the WPMozo Scroll Stack Cards widget for Elementor, ideal for creating clean, organized, and engaging reading experiences.
+9. [Scroll Stack Cards](https://wpmozoaddons.com/elementor-scroll-stack-cards/) - Present your content in a stacked layout that moves with the scroll using the WPMozo Scroll Stack Cards widget for Elementor, so readers go through it one card at a time.
 
-10. [Image Hover Effect](https://wpmozoaddons.com/elementor-image-hover-effect/) - Add stylish visual appeal to your website with interactive hover animations using the WPMozo Image Hover Effect widget for Elementor, ideal for highlighting images with elegant effects and smooth transitions.
+10. [Image Hover Effect](https://wpmozoaddons.com/elementor-image-hover-effect/) - Add hover animations to your images using the WPMozo Image Hover Effect widget for Elementor, with a choice of effects and transitions.
 
 11. [Horizontal Scrolling Posts](https://wpmozoaddons.com/elementor-horizontal-scrolling-posts/) - Display your blog posts in a stylish side-scroll layout and grab visitors' attention with the WPMozo Horizontal Scrolling Posts widget for Elementor.
 
-12. [Rotating Text](https://wpmozoaddons.com/elementor-rotating-text/) - Highlight key words or phrases with smooth rotating effects using the WPMozo Rotating Text widget for Elementor—perfect for drawing attention and boosting engagement.
+12. [Rotating Text](https://wpmozoaddons.com/elementor-rotating-text/) - Highlight key words or phrases with rotating effects using the WPMozo Rotating Text widget for Elementor, to draw attention to them.
 
-13. [Scroll Text](https://wpmozoaddons.com/elementor-scroll-text/) - Add animated scrolling text to your WordPress site with the WPMozo Scroll Text widget for Elementor—perfect for highlighting important messages with smooth scroll effects.
+13. [Scroll Text](https://wpmozoaddons.com/elementor-scroll-text/) - Add animated scrolling text to your WordPress site with the WPMozo Scroll Text widget for Elementor, to highlight important messages as users scroll.
 
-14. [Scrolling Zoom Gallery](https://wpmozoaddons.com/elementor-scrolling-zoom-gallery/) - Showcase your images with stylish scroll and zoom effects using the WPMozo Scrolling Zoom Gallery widget for Elementor—ideal for creating interactive, eye-catching image galleries.
+14. [Scrolling Zoom Gallery](https://wpmozoaddons.com/elementor-scrolling-zoom-gallery/) - Show your images with scroll and zoom effects using the WPMozo Scrolling Zoom Gallery widget for Elementor, for interactive image galleries.
 
-15. [Image Stack](https://wpmozoaddons.com/elementor-image-stack/) - Showcase images and icons in an expandable stack and make your WordPress website amazing with the WPMozo Image Stack widget for Elementor.
+15. [Image Stack](https://wpmozoaddons.com/elementor-image-stack/) - Show images and icons in an expandable stack with the WPMozo Image Stack widget for Elementor.
 
-16. [Background Switcher](https://wpmozoaddons.com/elementor-background-switcher/) - Display content on your WordPress website with various backgrounds in a single widget—be it image, color, or gradient—using the WPMozo Background Switcher widget.
+16. [Background Switcher](https://wpmozoaddons.com/elementor-background-switcher/) - Display content on your WordPress website with image, color, or gradient backgrounds in a single widget, using the WPMozo Background Switcher widget.
 
 17. [Mystery Image](https://wpmozoaddons.com/elementor-mystery-image/) - Show one random image from multiple images on your WordPress website whenever the page is refreshed using the WPMozo Mystery Image widget.
 
-18. [Promotion Bar](https://wpmozoaddons.com/elementor-promotion-bar/) - Highlight announcements, offers, or seasonal deals with the WPMozo Promotion Bar widget for Elementor. Perfect for grabbing user attention and boosting conversions.
+18. [Promotion Bar](https://wpmozoaddons.com/elementor-promotion-bar/) - Highlight announcements, offers, or seasonal deals with the WPMozo Promotion Bar widget for Elementor. Use it to point visitors to a current offer or message.
 
 19. [Before After Slider](https://wpmozoaddons.com/elementor-before-and-after-slider/) - Display a before and after version of any element in the form of images using the WPMozo Before After Slider widget for Elementor.
 
@@ -66,19 +66,19 @@ A feature-packed plugin designed to complement your [Elementor](https://wordpres
 
 21. [Fancy Text](https://wpmozoaddons.com/elementor-fancy-text/) - Add creativity and engagement to your text using the Fancy Text widget for Elementor. Customize colors, incorporate images, and style your text exactly how you like it.
 
-22. [Flip Box](https://wpmozoaddons.com/elementor-flip-box/) - Create captivating flip boxes using this widget to showcase your content in an interactive and engaging manner.
+22. [Flip Box](https://wpmozoaddons.com/elementor-flip-box/) - Create flip boxes that show different content on the front and back, to present your content in an interactive way.
 
-23. [Interactive Image Card](https://wpmozoaddons.com/elementor-interactive-image-card/) - Display content on images with smooth animations using the Interactive Image Card widget for Elementor—no need for complex CSS.
+23. [Interactive Image Card](https://wpmozoaddons.com/elementor-interactive-image-card/) - Display content on images with hover animations using the Interactive Image Card widget for Elementor, without writing CSS.
 
-24. [Image Card](https://wpmozoaddons.com/elementor-image-card/) - Make your images more engaging by combining content, icons, and “read more” links using the Image Card widget from WPMozo Addons Lite for Elementor.
+24. [Image Card](https://wpmozoaddons.com/elementor-image-card/) - Combine images with content, icons, and “read more” links using the Image Card widget from WPMozo Addons Lite for Elementor.
 
-25. [Masonry Gallery](https://wpmozoaddons.com/elementor-masonry-gallery/) - Craft beautiful masonry galleries with the WPMozo Addons Lite for Elementor. Customize columns, enable lightbox, optimize image gaps, and enhance visibility for an appealing showcase.
+25. [Masonry Gallery](https://wpmozoaddons.com/elementor-masonry-gallery/) - Build masonry galleries with the WPMozo Addons Lite for Elementor. Customize columns, enable lightbox, and set image gaps.
 
-26. [Pricing Table](https://wpmozoaddons.com/elementor-pricing-table/) - Create and display responsive pricing tables easily using the WPMozo Pricing Table widget for Elementor.
+26. [Pricing Table](https://wpmozoaddons.com/elementor-pricing-table/) - Create and display responsive pricing tables using the WPMozo Pricing Table widget for Elementor.
 
 27. [Tilt Image](https://wpmozoaddons.com/elementor-tilt-image/) - Add tilt effects to images that respond to user hover with the WPMozo Tilt Image widget for Elementor. Customize with overlays, buttons, and 3D enhancements.
 
-28. [Logo Slider](https://wpmozoaddons.com/elementor-logo-slider/) - Showcase client logos or partner brands with the WPMozo Logo Slider widget for Elementor—perfect for displaying affiliations and endorsements.
+28. [Logo Slider](https://wpmozoaddons.com/elementor-logo-slider/) - Showcase client logos or partner brands with the WPMozo Logo Slider widget for Elementor, to display affiliations and endorsements.
 
 29. [Bar Counter](https://wpmozoaddons.com/elementor-progress-bar-counter/) - Highlight progress or achievements with animated bar counters using the WPMozo Bar Counter widget for Elementor.
 
@@ -90,11 +90,11 @@ A feature-packed plugin designed to complement your [Elementor](https://wordpres
 
 33. [Breadcrumb](https://wpmozoaddons.com/elementor-breadcrumbs/) - Display navigational breadcrumbs on your pages using the WPMozo Breadcrumb widget for Elementor.
 
-34. [Scroll Image](https://wpmozoaddons.com/elementor-scroll-image/) - Showcase images with smooth scrolling effects using the WPMozo Scroll Image widget for Elementor.
+34. [Scroll Image](https://wpmozoaddons.com/elementor-scroll-image/) - Show images with scrolling effects using the WPMozo Scroll Image widget for Elementor.
 
 35. [Separator](https://wpmozoaddons.com/elementor-separator/) - Add stylish and customizable dividers between sections with the WPMozo Separator widget for Elementor.
 
-36. [Star Rating](https://wpmozoaddons.com/elementor-star-rating/) - Display customer ratings and reviews elegantly using the WPMozo Star Rating widget for Elementor.
+36. [Star Rating](https://wpmozoaddons.com/elementor-star-rating/) - Display customer ratings and reviews using the WPMozo Star Rating widget for Elementor.
 
 37. [Text Animator](https://wpmozoaddons.com/elementor-text-animator/) - Animate your text with stylish motion effects using the WPMozo Text Animator widget for Elementor.
 
@@ -104,7 +104,7 @@ A feature-packed plugin designed to complement your [Elementor](https://wordpres
 
 40. [Lottie](https://wpmozoaddons.com/elementor-lottie/) - Add interactive animations with full customization and control using the WPMozo Lottie widget for Elementor.
 
-41. [Testimonial Slider](https://wpmozoaddons.com/elementor-testimonial-slider/) - Display testimonials beautifully with the WPMozo Testimonial Slider widget for Elementor—boost credibility and user engagement.
+41. [Testimonial Slider](https://wpmozoaddons.com/elementor-testimonial-slider/) - Display testimonials in a slider with the WPMozo Testimonial Slider widget for Elementor, to build credibility with visitors.
 
 42. [Twitter Embedded Tweet](https://wpmozoaddons.com/elementor-twitter-widgets/) - Embed Tweets directly on your Elementor website using the Twitter Embedded Tweet widget for Elementor.
 
@@ -114,9 +114,9 @@ A feature-packed plugin designed to complement your [Elementor](https://wordpres
 
 45. [Blog Timeline](https://wpmozoaddons.com/elementor-blog-timeline/) - Showcase your blog posts in an attractive timeline layout using the WPMozo Blog Timeline widget for Elementor.
 
-46. [List](https://wpmozoaddons.com/elementor-list/) - Display lists beautifully on your Elementor website using the WPMozo List widget.
+46. [List](https://wpmozoaddons.com/elementor-list/) - Display styled lists on your Elementor website using the WPMozo List widget.
 
-47. [Price List](https://wpmozoaddons.com/elementor-price-list/) - Display prices and items elegantly using the WPMozo Price List widget for Elementor.
+47. [Price List](https://wpmozoaddons.com/elementor-price-list/) - Display prices and items using the WPMozo Price List widget for Elementor.
 
 48. [Facebook Like](https://wpmozoaddons.com/elementor-facebook-widgets/) - Add a Facebook Like button to your website using the WPMozo Facebook Like widget for Elementor.
 
@@ -126,9 +126,9 @@ A feature-packed plugin designed to complement your [Elementor](https://wordpres
 
 51. [Facebook Embedded Video](https://wpmozoaddons.com/elementor-facebook-widgets/) - Embed Facebook videos directly into your website using the WPMozo Facebook Embedded Video widget for Elementor.
 
-52. [Scrolling SVG](https://wpmozoaddons.com/elementor-scrolling-svg/) - Create scroll-based SVG animations easily with the WPMozo Scrolling SVG widget for Elementor.
+52. [Scrolling SVG](https://wpmozoaddons.com/elementor-scrolling-svg/) - Create scroll-based SVG animations with the WPMozo Scrolling SVG widget for Elementor.
 
-53. [Blog Categories](https://wpmozoaddons.com/elementor-blog-categories/) - Organize and showcase post categories beautifully using the WPMozo Blog Categories widget for Elementor.
+53. [Blog Categories](https://wpmozoaddons.com/elementor-blog-categories/) - Organize and show post categories using the WPMozo Blog Categories widget for Elementor.
 
 54. [Alert Box](https://wpmozoaddons.com/elementor-alert-box/) - Highlight important messages with customizable styles using the WPMozo Alert Box widget for Elementor.
 
@@ -136,11 +136,11 @@ A feature-packed plugin designed to complement your [Elementor](https://wordpres
 
 56. [Coupon](https://wpmozoaddons.com/elementor-coupon/) - Display attractive and clickable discount coupons using the WPMozo Coupon widget for Elementor.
 
-57. [Pie Chart](https://wpmozoaddons.com/elementor-pie-chart/) - Visualize data in a clean circular format with the WPMozo Pie Chart widget for Elementor.
+57. [Pie Chart](https://wpmozoaddons.com/elementor-pie-chart/) - Visualize data in a circular format with the WPMozo Pie Chart widget for Elementor.
 
 58. [Bar Chart](https://wpmozoaddons.com/elementor-bar-chart/) - Present comparisons and statistics clearly using the WPMozo Bar Chart widget for Elementor.
 
-59. [SVG Animator](https://wpmozoaddons.com/elementor-svg-animator/) - Bring vector graphics to life with smooth animations using the WPMozo SVG Animator widget for Elementor.
+59. [SVG Animator](https://wpmozoaddons.com/elementor-svg-animator/) - Animate vector graphics using the WPMozo SVG Animator widget for Elementor.
 
 
 ## Premium Version Available
@@ -154,15 +154,15 @@ Upgrade to the premium version [WPMozo Addons for Elementor](https://wpmozo.com/
 
 4. [Ajax Search](https://wpmozoaddons.com/elementor-ajax-search/) - Add a live search experience to your Elementor website with support for WooCommerce products using the Ajax Search widget.
 
-5. [Content Toggle](https://wpmozoaddons.com/elementor-content-toggle/) - Display content in an interactive toggle format using the Content Toggle widget for Elementor, perfect for FAQs, comparisons, or layered content.
+5. [Content Toggle](https://wpmozoaddons.com/elementor-content-toggle/) - Display content in an interactive toggle format using the Content Toggle widget for Elementor, for FAQs, comparisons, or layered content.
 
 6. [Instagram Feed](https://wpmozoaddons.com/elementor-instagram-feed/) - Display your Instagram feed directly on your website using the Instagram Feed widget for Elementor.
 
 7. [Image Hotspot](https://wpmozoaddons.com/elementor-image-hotspot/) - Create interactive image hotspots that display information about specific locations or objects using the Image Hotspot widget for Elementor.
 
-8. [Advanced Blog](https://wpmozoaddons.com/elementor-advanced-blog/) - Design a beautiful and modern blog layout in Elementor using the Advanced Blog widget, complete with styling and layout options.
+8. [Advanced Blog](https://wpmozoaddons.com/elementor-advanced-blog/) - Design a blog layout in Elementor using the Advanced Blog widget, with styling and layout options.
 
-9. [Timeline](https://wpmozoaddons.com/elementor-timeline/) - Create engaging timeline sections on your Elementor website using the Timeline widget, perfect for showcasing history or progress.
+9. [Timeline](https://wpmozoaddons.com/elementor-timeline/) - Create timeline sections on your Elementor website using the Timeline widget, to show history or progress.
 
 10. [Instagram Feed Carousel](https://wpmozoaddons.com/elementor-instagram-feed-carousel/) - Showcase your Instagram feed in a responsive carousel layout with navigation controls using the Instagram Feed Carousel widget for Elementor.
 
@@ -182,21 +182,21 @@ Upgrade to the premium version [WPMozo Addons for Elementor](https://wpmozo.com/
 
 18. [Gravity Form Styler](https://wpmozoaddons.com/elementor-gravity-form-styler/) - Style your Gravity Forms with advanced customization options using the Gravity Form Styler widget for Elementor.
 
-19. [Product Gallery](https://wpmozoaddons.com/elementor-product-gallery/) - Showcase products with multiple images in an elegant gallery using the Product Gallery widget for Elementor.
+19. [Product Gallery](https://wpmozoaddons.com/elementor-product-gallery/) - Show products with multiple images in a gallery using the Product Gallery widget for Elementor.
 
 20. [Product Accordion](https://wpmozoaddons.com/elementor-product-accordion/) - Organize your WooCommerce products in collapsible sections using the Product Accordion widget for Elementor.
 
 21. [Image Carousel](https://wpmozoaddons.com/elementor-image-carousel/) - Showcase your images in a dynamic and responsive carousel using the Image Carousel widget for Elementor.
 
-22. [Facebook Embedded Post](https://wpmozoaddons.com/elementor-facebook-widgets/) - Embed Facebook posts directly into your Elementor website using the Facebook Embedded Post widget for seamless social integration.
+22. [Facebook Embedded Post](https://wpmozoaddons.com/elementor-facebook-widgets/) - Embed Facebook posts directly into your Elementor website using the Facebook Embedded Post widget.
 
 23. [Facebook Page](https://wpmozoaddons.com/elementor-facebook-widgets/) - Embed and showcase your Facebook page directly on your Elementor website using the Facebook Page widget.
 
-24. [Marquee Text](https://wpmozoaddons.com/elementor-marquee-text/) - Add continuously scrolling text effects to your WordPress website with the Marquee Text widget for Elementor, perfect for creating eye-catching headlines and ticker-style animations.
+24. [Marquee Text](https://wpmozoaddons.com/elementor-marquee-text/) - Add continuously scrolling text to your WordPress website with the Marquee Text widget for Elementor, for headlines and ticker-style animations.
 
-25. [Horizontal Scrolling Card](https://wpmozoaddons.com/elementor-horizontal-scrolling-card/) - Display cards in a smooth scrolling layouts with the Horizontal Scrolling Card widget for Elementor in a modern interactive style.
+25. [Horizontal Scrolling Card](https://wpmozoaddons.com/elementor-horizontal-scrolling-card/) - Display cards in a horizontal scrolling layout with the Horizontal Scrolling Card widget for Elementor.
 
-26. [Hero Slider](https://wpmozoaddons.com/elementor-hero-slider/) - Create stunning, full-width hero sections with sliders using the Hero Slider widget for Elementor, designed to make impactful first impressions on your WordPress website.
+26. [Hero Slider](https://wpmozoaddons.com/elementor-hero-slider/) - Create full-width hero sections with sliders using the Hero Slider widget for Elementor.
 
 == External services ==
 
@@ -228,6 +228,7 @@ Used by the Twitter Embedded Tweet, Twitter Follow Button and Twitter Share Butt
 The plugin loads minified JavaScript and CSS (`.min.js` and `.min.css` files). The readable source of every plugin script and style is included in the plugin, next to the minified file and with the same name without `.min`, for example `widgets/flip-box/assets/css/style.css` for `style.min.css`.
 
 - Source code repository: [GitHub](https://github.com/elicus/wpmozo-addons-lite-for-elementor)
+- Source code for version 1.9.1: [GitHub tag 1.9.1](https://github.com/elicus/wpmozo-addons-lite-for-elementor/tree/1.9.1)
 - Plugin scripts and styles: `admin/assets/`, `includes/controls/js/`, `assets/js/wpmozo-scroll/` and each widget's `assets/js/` and `assets/css/` folder.
 - Anime.js: `assets/js/anime/` holds a subset build of Anime.js 5.0.1. `assets/js/anime/BUILD.md` explains how it is built from the official source.
 - Third-party libraries in `assets/js/` and `assets/css/`: see `license.txt` for each library's license and source.
@@ -284,10 +285,10 @@ To install the plugin, follow these steps:
 Yes, there is a premium version available with additional features and support. You can explore the [WPMozo Addons for Elementor](https://wpmozo.com/product/wpmozo-addons-for-elementor/ "WPMozo Addons for Elementor").
 
 = Are the widgets responsive? =
-All widgets included in WPMozo Addons Lite for Elementor are designed to be fully responsive, ensuring seamless display across various devices.
+All widgets included in WPMozo Addons Lite for Elementor are responsive and have separate settings for desktop, tablet and mobile.
 
 = Can I customize the widgets? =
-Yes, each widget comes with a wide range of customization options allowing you to tailor them to match your website's design seamlessly.
+Yes, each widget comes with options for layout, colors, typography and spacing, so you can match it to your website's design.
 
 = Where can I get support or report issues? =
 If you encounter any issues or need assistance, please visit our [support forum](https://wordpress.org/support/plugin/wpmozo-addons-lite-for-elementor/). Our team will be happy to help you.

@@ -8,7 +8,7 @@ $widgets      = glob( WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_DIR_PATH . 'widgets/*', G
 if ( is_array( $widgets ) && ! empty( $widgets ) ) {
 	$plugin_option = get_option( WPMOZO_ADDONS_LITE_FOR_ELEMENTOR_OPTION );
 	$widgets       = array_map( 'basename', $widgets );
-	$inactives     = array_diff( explode( ',', $plugin_option['wpmozo_inactive_widgets'] ), $widgets );
+	$inactives     = array_diff( explode( ',', (string) ( is_array( $plugin_option ) ? ( $plugin_option['wpmozo_inactive_widgets'] ?? '' ) : '' ) ), $widgets );
 	$widgets_list  = array();
 	foreach ( $widgets as $widget ) {
 		$mod                  = trim( preg_replace( '/[A-Z]([A-Z](?![a-z]))*/', ' $0', $widget ) );

@@ -91,7 +91,7 @@ function wpmozo_lite_check_dependencies() {
     }
 
     $current_screen = get_current_screen();
-    if ($current_screen->base !== 'plugins') {
+    if (!$current_screen || $current_screen->base !== 'plugins') {
         return; // Only show notices on the Plugins page
     }
 
@@ -129,8 +129,8 @@ function wpmozo_lite_check_dependencies() {
             </div>';
     }
 }
-$plugin_file = 'elementor/elementor.php';
-if ( file_exists(WP_PLUGIN_DIR . '/' . $plugin_file) && is_plugin_active($plugin_file) ) {
+$wpmozo_lite_elementor_file = 'elementor/elementor.php';
+if ( file_exists(WP_PLUGIN_DIR . '/' . $wpmozo_lite_elementor_file) && is_plugin_active($wpmozo_lite_elementor_file) ) {
     add_action( 'init', 'wpmozo_lite_handle_plugin_activation' ) ;
 }
 

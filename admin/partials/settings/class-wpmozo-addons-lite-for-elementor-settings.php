@@ -65,6 +65,8 @@ class WPMOZO_Addons_Lite_For_Elementor_Settings {
 		if ( isset( $plugin_option ) && isset( $plugin_option[ $inactive_name ] ) ) {
 			$inactive_value = $plugin_option[ $inactive_name ];
 		}
+		// The default can be an array of widget names; the stored option is a comma-separated string.
+		$inactive_value = is_array( $inactive_value ) ? implode( ',', $inactive_value ) : (string) $inactive_value;
 
 		if ( $label ) {
 			$label_field = sprintf(

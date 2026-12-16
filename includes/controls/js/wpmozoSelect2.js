@@ -42,28 +42,21 @@
 										}
 									).done(
 										function (response) {
-											console.log(response);
 											if (response.success && typeof response.data.results != 'undefined') {
-												let wpmozoOptions = '';
 												ids.forEach(
-													function (item, index){
+													function (item){
 														if (typeof response.data.results[item] != 'undefined') {
-															const key      = item;
-															const value    = response.data.results[item];
-															/*console.log(key);
-															console.log(value);*/
-															wpmozoOptions += `<option selected="selected" value="${key}">${value}</option>`;
+															// new Option() sets the label as text, so titles are not parsed as HTML.
+															element.append( new Option( response.data.results[item], item, true, true ) );
 														}
 													}
 												)
-												element.append( wpmozoOptions );
-												console.log(element);
 											}
 											label.siblings( '.elementor-control-spinner' ).remove();
 										}
-									).error(
+									).fail(
 										function(error){
-											console.log("Error Reported");
+											label.siblings( '.elementor-control-spinner' ).remove();
 											console.error(error);
 										}
 									);

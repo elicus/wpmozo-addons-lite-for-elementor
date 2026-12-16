@@ -128,7 +128,8 @@ trait Wpmozo_Ae_Helper_Functions {
 		);
 		$post_types = wp_list_pluck( $post_types, 'label', 'name' );
 
-		return array_diff_key( $post_types, array( 'elementor_library', 'attachment' ) );
+		// array_flip(): array_diff_key() compares keys, and these names are the keys to drop.
+		return array_diff_key( $post_types, array_flip( array( 'elementor_library', 'attachment' ) ) );
 	}
 
 	/**
@@ -194,22 +195,21 @@ trait Wpmozo_Ae_Helper_Functions {
 			return '';
 		}
 
-		// Set inline styles aside: wp_kses() would turn the ">" of CSS selectors into "&gt;".
-		$styles = array();
+		// Take inline styles out before filtering: wp_kses() would turn the ">" of CSS selectors
+		// into "&gt;". They are printed in front of the filtered markup, never put back in place,
+		// so a <style> found inside an attribute value cannot end up inside that attribute again.
+		$styles = '';
 		$html   = preg_replace_callback(
 			'#<style\b([^>]*)>(.*?)</style>#is',
 			function ( $matches ) use ( &$styles ) {
-				$token            = '%%wpmozo-style-' . count( $styles ) . '%%';
-				$attributes       = preg_match( '/\bid=(["\'])([A-Za-z0-9_-]+)\1/', $matches[1], $id ) ? ' id="' . $id[2] . '"' : '';
-				$styles[ $token ] = '<style' . $attributes . '>' . str_replace( '<', '', $matches[2] ) . '</style>';
-				return $token;
+				$attributes = preg_match( '/\bid=(["\'])([A-Za-z0-9_-]+)\1/', $matches[1], $id ) ? ' id="' . $id[2] . '"' : '';
+				$styles    .= '<style' . $attributes . '>' . str_replace( '<', '', $matches[2] ) . '</style>';
+				return '';
 			},
 			$html
 		);
 
-		$html = wp_kses( $html, self::wpmozo_ae_get_allowed_template_html() );
-
-		return strtr( $html, $styles );
+		return $styles . wp_kses( $html, self::wpmozo_ae_get_allowed_template_html() );
 	}
 
 	/**
@@ -455,11 +455,16 @@ trait Wpmozo_Ae_Helper_Functions {
 		if ( strpos( $svg_file, '.svg' ) === false ) {
 			return '';
 		}
-		$response = wp_remote_get(
+		// Only http(s) URLs. wp_safe_remote_get() refuses private and loopback addresses
+		// (other than this site's own host), so the widget URL cannot reach internal services.
+		if ( ! in_array( wp_parse_url( $svg_file, PHP_URL_SCHEME ), array( 'http', 'https' ), true ) ) {
+			return '';
+		}
+		$response = wp_safe_remote_get(
 			$svg_file,
 			array(
-				'timeout'     => 10,
-				'redirection' => 5,
+				'timeout'     => 5,
+				'redirection' => 3,
 				'sslverify'   => true,
 			)
 		);
@@ -483,5 +488,20 @@ trait Wpmozo_Ae_Helper_Functions {
 		}
 
 		return $content;
+	}
+
+	/**
+	 * Make an Elementor element ID safe to print in a CSS selector.
+	 *
+	 * Elementor stores element IDs as sent by the editor, so an ID may contain
+	 * characters such as braces that would end the selector inside a <style>
+	 * block. Elementor's own IDs are short hex strings, so they are unchanged.
+	 *
+	 * @since 1.9.1
+	 * @param string $id Element ID.
+	 * @return string ID with only letters, digits, underscores and hyphens.
+	 */
+	public static function wpmozo_ae_css_safe_id( $id ) {
+		return preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $id );
 	}
 }

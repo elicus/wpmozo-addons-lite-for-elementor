@@ -273,7 +273,7 @@ if ( ! class_exists( 'WPMOZO_AE_Logo_Slider' ) ) {
 			$show_arrow_on_hover     = $settings[ 'show_arrow_on_hover' ];
 			$show_control_dot        = $settings[ 'show_control_dot' ];
 			$control_dot_style       = $settings[ 'control_dot_style' ];
-			$order_class             = 'elementor-element-' . $this->get_id();
+			$order_class             = 'elementor-element-' . wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_css_safe_id( $this->get_id() );
 
 			$arrows_position         = $settings[ 'arrows_position' ];
 

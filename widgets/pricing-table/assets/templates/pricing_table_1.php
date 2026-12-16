@@ -41,7 +41,7 @@ if ( isset( $header_icon ) ) {
 				<?php
 					$img_url   = esc_url( $settings[ 'header_image' ][ 'url' ] );
 					$attach_id = is_numeric( $settings[ 'header_image' ][ 'id' ] ) ? absint( $settings[ 'header_image' ][ 'id' ] ) : '';
-					$img_url   = ! empty( $attach_id ) ? Group_Control_Image_Size::get_attachment_image_src( $attach_id, 'header_image_size', $settings ) : $img_url;
+					$img_url   = ! empty( $attach_id ) ? Group_Control_Image_Size::get_attachment_image_src( $attach_id, 'header_image_size', $settings + array( 'header_image_size_size' => 'full' ) ) : $img_url;
 					if ( empty( $img_url ) ) {
 						$img_url = esc_url( $settings[ 'header_image' ][ 'url' ] );
 					}

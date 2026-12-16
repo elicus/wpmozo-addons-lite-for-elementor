@@ -119,7 +119,7 @@ use Elementor\Controls_Manager;
 				'bottom' => esc_html__( 'Bottom', 'wpmozo-addons-lite-for-elementor' ),
 			),
 			'condition'   => array( 'use_custom_pos!' => 'yes' ),
-			'description' => esc_html__( 'Choose when the animation should start—for example, ( Element Top, Viewport Center ) means the animation starts when the Top of this Element/Widget reaches the Center of the Viewport.', 'wpmozo-addons-lite-for-elementor' ),
+			'description' => esc_html__( 'Choose when the animation should start. For example, ( Element Top, Viewport Center ) means the animation starts when the Top of this Element/Widget reaches the Center of the Viewport.', 'wpmozo-addons-lite-for-elementor' ),
 		)
 	);
 	$this->add_control(
@@ -157,7 +157,7 @@ use Elementor\Controls_Manager;
 				'bottom' => esc_html__( 'Bottom', 'wpmozo-addons-lite-for-elementor' ),
 			),
 			'condition'   => array( 'use_custom_pos!' => 'yes' ),
-			'description' => esc_html__( 'Choose when the animation should end—for example, ( Element Bottom, Viewport Center ) means the animation ends when the Bottom of this Element/Widget reaches the Center of the Viewport.', 'wpmozo-addons-lite-for-elementor' ),
+			'description' => esc_html__( 'Choose when the animation should end. For example, ( Element Bottom, Viewport Center ) means the animation ends when the Bottom of this Element/Widget reaches the Center of the Viewport.', 'wpmozo-addons-lite-for-elementor' ),
 		)
 	);
 	$this->add_control(

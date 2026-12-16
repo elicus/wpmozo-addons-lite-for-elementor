@@ -169,7 +169,7 @@ if ( ! class_exists( 'WPMOZO_AE_Post_Ticker' ) ) {
 					$separator_css = sprintf(
 						'.elementor-%1$d .elementor-element.elementor-element-%2$s .wpmozo_ticker_effect_scroll .wpmozo_post_ticker_item::after { content: "%3$s" !important; }',
 						absint( get_the_ID() ),
-						esc_attr( $this->get_id() ),
+						esc_attr( wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_css_safe_id( $this->get_id() ) ),
 						$separator_safe
 					);
 					echo '<style>' . $separator_css . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- IDs are escaped above and the separator holds only hex CSS escapes and spaces.
@@ -177,6 +177,10 @@ if ( ! class_exists( 'WPMOZO_AE_Post_Ticker' ) ) {
 			}
 
 			$post_type = isset( $settings['post_type'] ) && ! empty( $settings['post_type'] ) ? sanitize_text_field( $settings['post_type'] ) : 'post';
+			// Only the public post types the control offers, so other post types cannot be listed.
+			if ( ! array_key_exists( $post_type, wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_get_post_types() ) ) {
+				$post_type = 'post';
+			}
 			$exclude_posts_array = array();
 
 			if ( ! empty( $exclude_posts ) ) {

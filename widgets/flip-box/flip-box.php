@@ -245,7 +245,8 @@ if ( ! class_exists( 'WPMOZO_AE_Flip_Box' ) ) {
 									if ( 'yes' === $settings[ 'front_style_icon' ] ) {
 
 										$icon_class  = 'wpmozo_ae_icon_' . $settings[ 'front_icon_shape' ];
-										$icon_style .= 'background-color:' . esc_attr( $settings[ 'front_shape_color' ] ) . ';';
+										// The shape colour also has a CSS selector; Elementor 4 may leave it out of the front-end settings.
+										$icon_style  = '' !== ( $settings[ 'front_shape_color' ] ?? '' ) ? 'background-color:' . esc_attr( $settings[ 'front_shape_color' ] ) . ';' : '';
 										if ( 'hexagon' === $settings[ 'front_icon_shape' ] ) {
 											?>
 													<div class="wpmozo_ae_flipbox_icon">
@@ -351,7 +352,8 @@ if ( ! class_exists( 'WPMOZO_AE_Flip_Box' ) ) {
 									if ( 'yes' === $settings[ 'back_style_icon' ] ) {
 
 										$icon_class  = 'wpmozo_ae_icon_' . $settings[ 'back_icon_shape' ];
-										$icon_style .= 'background-color:' . esc_attr( $settings[ 'back_shape_color' ] ) . ';';
+										// The shape colour also has a CSS selector; Elementor 4 may leave it out of the front-end settings.
+										$icon_style  = '' !== ( $settings[ 'back_shape_color' ] ?? '' ) ? 'background-color:' . esc_attr( $settings[ 'back_shape_color' ] ) . ';' : '';
 										if ( 'hexagon' === $settings[ 'back_icon_shape' ] ) {
 											?>
 												<div class="wpmozo_ae_flipbox_icon">

@@ -39,8 +39,9 @@ jQuery( window ).on(
 									gallery: { enabled: ! 0, tPrev: "", tNext: "", tCounter: "" },
 									image: {
 										markup:
-										'<div class="mfp-figure"><div class="mfp-close"></div><div class="mfp-img"></div><div class="mfp-bottom-bar ' +
-										t.find( ".wpmozo_ae_masonry_gallery_title_caption_wrapper" ).attr( "class" ) +
+										'<div class="mfp-figure"><div class="mfp-close"></div><div class="mfp-img"></div><div class="mfp-bottom-bar wpmozo_ae_masonry_gallery_title_caption_wrapper ' +
+										// Only known class names go into the markup, never the attribute text itself.
+										( t.find( ".wpmozo_ae_masonry_gallery_title_caption_wrapper" ).hasClass( "wpmozo_ae_masonry_gallery_img_ovl" ) ? "wpmozo_ae_masonry_gallery_img_ovl" : "wpmozo_ae_masonry_gallery_img_blw" ) +
 										'"><div class="mfp-title"></div></div></div>',
 										titleSrc: function ( e ) {
 											return 0 < e.el.find( ".wpmozo_ae_masonry_gallery_title_caption_wrapper" ).length ? e.el.find( ".wpmozo_ae_masonry_gallery_title_caption_wrapper" ).html() : "";

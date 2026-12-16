@@ -144,7 +144,7 @@ if ( ! class_exists( 'WPMOZO_AE_Image_Stack' ) ) {
 		protected function render() {
 			$settings           = $this->get_settings_for_display();
 			/*var_dump($settings);*/
-			$widget_id          = $this->get_id();
+			$widget_id          = wpmozo_addons_lite_for_elementor()::$public_instance->wpmozo_ae_css_safe_id( $this->get_id() ); // Also goes into Tippy HTML and selectors.
 			$stack_item_list    = isset( $settings['stack_item_list'] ) ? $settings['stack_item_list'] : array();
 			$show_tooltip_on    = $settings['show_tooltip_on'] ?? '';
 			$show_speech_bubble = $settings['show_speech_bubble'] ?? '';
