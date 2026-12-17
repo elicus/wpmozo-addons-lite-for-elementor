@@ -1,4 +1,4 @@
-=== WPMozo Addons Lite for Elementor ===
+=== WPMozo Addons for Elementor ===
 Contributors: elicus
 Tags: elementor, page builder, addons, elementor extension, elementor addon
 Requires at least: 6.5
@@ -13,6 +13,8 @@ WPMozo Addons Lite for Elementor is a plugin that adds new design and functional
 
 == Description ==
 A feature-packed plugin designed to complement your [Elementor](https://wordpress.org/plugins/elementor/) page-building experience with a range of custom widgets to enhance both functionality and design.
+
+https://www.youtube.com/watch?v=cGaeTiipj3U
 
 ### [View Demo](https://wpmozoaddons.com "View Demo")
 ## Key Features of the Plugin
@@ -144,59 +146,7 @@ A feature-packed plugin designed to complement your [Elementor](https://wordpres
 
 
 ## Premium Version Available
-Upgrade to the premium version [WPMozo Addons for Elementor](https://wpmozo.com/product/wpmozo-addons-for-elementor/) to get additional widgets and features, and dedicated support. 
-
-1. [Modal Popup](https://wpmozoaddons.com/elementor-modal-popup/) - Create interactive popups to engage your users using the Modal Popup widget for Elementor.
-
-2. [WooCommerce Product Carousel](https://wpmozoaddons.com/elementor-woocommerce-product-carousel/) - Create an interactive WooCommerce product carousel on your Elementor based website.
-
-3. [WooCommerce Product Grid](https://wpmozoaddons.com/elementor-woocommerce-product-grid/) - Display your WooCommerce products in masonry or grid format using the WooCommerce Product Grid widget for Elementor.
-
-4. [Ajax Search](https://wpmozoaddons.com/elementor-ajax-search/) - Add a live search experience to your Elementor website with support for WooCommerce products using the Ajax Search widget.
-
-5. [Content Toggle](https://wpmozoaddons.com/elementor-content-toggle/) - Display content in an interactive toggle format using the Content Toggle widget for Elementor, for FAQs, comparisons, or layered content.
-
-6. [Instagram Feed](https://wpmozoaddons.com/elementor-instagram-feed/) - Display your Instagram feed directly on your website using the Instagram Feed widget for Elementor.
-
-7. [Image Hotspot](https://wpmozoaddons.com/elementor-image-hotspot/) - Create interactive image hotspots that display information about specific locations or objects using the Image Hotspot widget for Elementor.
-
-8. [Advanced Blog](https://wpmozoaddons.com/elementor-advanced-blog/) - Design a blog layout in Elementor using the Advanced Blog widget, with styling and layout options.
-
-9. [Timeline](https://wpmozoaddons.com/elementor-timeline/) - Create timeline sections on your Elementor website using the Timeline widget, to show history or progress.
-
-10. [Instagram Feed Carousel](https://wpmozoaddons.com/elementor-instagram-feed-carousel/) - Showcase your Instagram feed in a responsive carousel layout with navigation controls using the Instagram Feed Carousel widget for Elementor.
-
-11. [Advanced Tabs](https://wpmozoaddons.com/elementor-advanced-tabs/) - Display content or Elementor templates inside tabs using the Advanced Tabs widget for Elementor.
-
-12. [Dynamic Gallery](https://wpmozoaddons.com/elementor-dynamic-gallery/) - Create dynamic galleries with filters and advanced customization using the Dynamic Gallery widget for Elementor.
-
-13. [Testimonial Grid](https://wpmozoaddons.com/elementor-testimonial-grid/) - Showcase testimonials, feedback, and reviews in a responsive grid layout using the Testimonial Grid widget for Elementor.
-
-14. [Advanced Blog Slider](https://wpmozoaddons.com/elementor-advanced-blog-slider/) - Present your blog posts in a stylish slider format using the Advanced Blog Slider widget for Elementor.
-
-15. [Team Grid](https://wpmozoaddons.com/elementor-team-grid/) - Display your team members, their skills, and profiles in a grid layout using the Team Grid widget for Elementor.
-
-16. [Twitter Timeline](https://wpmozoaddons.com/elementor-twitter-widgets/) - Embed your Twitter feed directly on your Elementor website with the Twitter Timeline widget.
-
-17. [WooCommerce Product Categories](https://wpmozoaddons.com/elementor-product-categories/) - Display your WooCommerce products organized by categories using the Product Categories widget for Elementor.
-
-18. [Gravity Form Styler](https://wpmozoaddons.com/elementor-gravity-form-styler/) - Style your Gravity Forms with advanced customization options using the Gravity Form Styler widget for Elementor.
-
-19. [Product Gallery](https://wpmozoaddons.com/elementor-product-gallery/) - Show products with multiple images in a gallery using the Product Gallery widget for Elementor.
-
-20. [Product Accordion](https://wpmozoaddons.com/elementor-product-accordion/) - Organize your WooCommerce products in collapsible sections using the Product Accordion widget for Elementor.
-
-21. [Image Carousel](https://wpmozoaddons.com/elementor-image-carousel/) - Showcase your images in a dynamic and responsive carousel using the Image Carousel widget for Elementor.
-
-22. [Facebook Embedded Post](https://wpmozoaddons.com/elementor-facebook-widgets/) - Embed Facebook posts directly into your Elementor website using the Facebook Embedded Post widget.
-
-23. [Facebook Page](https://wpmozoaddons.com/elementor-facebook-widgets/) - Embed and showcase your Facebook page directly on your Elementor website using the Facebook Page widget.
-
-24. [Marquee Text](https://wpmozoaddons.com/elementor-marquee-text/) - Add continuously scrolling text to your WordPress website with the Marquee Text widget for Elementor, for headlines and ticker-style animations.
-
-25. [Horizontal Scrolling Card](https://wpmozoaddons.com/elementor-horizontal-scrolling-card/) - Display cards in a horizontal scrolling layout with the Horizontal Scrolling Card widget for Elementor.
-
-26. [Hero Slider](https://wpmozoaddons.com/elementor-hero-slider/) - Create full-width hero sections with sliders using the Hero Slider widget for Elementor.
+[WPMozo Addons for Elementor](https://wpmozo.com/product/wpmozo-addons-for-elementor/) is a separate paid plugin with 26 more widgets and dedicated support, including Modal Popup, Advanced Tabs, Timeline, Hero Slider, Instagram Feed, Ajax Search, Image Hotspot and WooCommerce product widgets.
 
 == External services ==
 
@@ -248,30 +198,22 @@ Translation template: `languages/wpmozo-addons-lite-for-elementor.pot` holds eve
 
 ### Like our Plugin?
 Do you like our plugin?
-- Connect with us on [Facebook](https://www.facebook.com/helloelicus "Facebook")!
-- Follow us on [Twitter](https://twitter.com/helloelicus "Twitter")!
-- Join our [YouTube](https://www.youtube.com/channel/UCOVS7z4-XeyiUcVDhYkIMNw "YouTube") channel
-- Rate us on [WordPress](https://wordpress.org/support/plugin/wpmozo-addons-lite-for-elementor/reviews/ "Rate our plugin").
+- Connect with us on [Facebook](https://www.facebook.com/hellowpmozo/ "Facebook")!
+- Follow us on [X](https://x.com/hellowpmozo "X")!
+- Follow us on [LinkedIn](https://www.linkedin.com/showcase/wpmozo "LinkedIn")!
+- Join our [YouTube](https://www.youtube.com/@wpmozo "YouTube") channel
+- Rate us on [WordPress](https://wordpress.org/support/plugin/wpmozo-addons-lite-for-elementor/reviews/#new-post "Rate our plugin").
 
 == Screenshots ==
 1. The WPMozo Addons Lite for Elementor plugin.
 2. Masonry gallery widget for Elementor.
-3. Instagram widget for Elementor.
-4. Gravity Forms styler for Elementor.
-5. Pricing table widget.
-6. WooCommerce product grid widget for Elementor.
-7. Timeline widget for Elementor.
-8. Flipbox widget for Elementor.
-9. Image hostspot widget for Elementor.
-10. Ajax search widget for Elementor.
-11. Content toggle and switch for Elementor.
-12. Bar counter widget for Elementor.
-13. Fancy text widget for Elementor.
-14. Advanced blog widget for Elementor.
-15. Modal popup widget for Elementor.
-16. Before after image slider widget for Elementor.
-17. Image magnifier widget for Elementor.
-18. Star rating widget for Elementor.
+3. Pricing table widget.
+4. Flipbox widget for Elementor.
+5. Bar counter widget for Elementor.
+6. Fancy text widget for Elementor.
+7. Before after image slider widget for Elementor.
+8. Image magnifier widget for Elementor.
+9. Star rating widget for Elementor.
 
 == Frequently Asked Questions ==
 = How do I install WPMozo Addons Lite for Elementor? =
@@ -298,7 +240,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Installation ==
 ### Minimum Requirements
-PHP 7.0 or greater is required (PHP 7.3 or greater is recommended)
+PHP 7.4 or greater is required
 MySQL 5.6 or greater, OR MariaDB version 10.1 or greater, is required
 For a detailed list of server requirements, please refer to the official WordPress requirements documentation.
 
@@ -321,17 +263,32 @@ Security and compatibility fixes. Requires WordPress 6.5, PHP 7.4 and Elementor 
 == Changelog ==
 2026-12-15 - Version 1.9.1
 - NEW: Translation template (languages/wpmozo-addons-lite-for-elementor.pot) with every translatable string of the plugin.
-- IMPROVED: Replaced GSAP and ScrollTrigger, which are not GPL-compatible, with Anime.js (MIT) and a built-in scroll helper.
+- UPDATED: Minimum requirements are now WordPress 6.5, PHP 7.4 and Elementor 3.16.
+- UPDATED: Tested up to WordPress 7.2. Translations are now loaded from WordPress.org.
+- IMPROVED: Replaced GSAP and ScrollTrigger, which are not GPL-compatible, with Anime.js (MIT) and a built-in scroll helper. Affects Horizontal Scrolling Posts, Hover List, Image Card Ticker, Scroll Stack Cards, Scroll Text, Scrolling SVG, Scrolling Zoom Gallery and Wavy Gallery; their settings and appearance are unchanged.
+- IMPROVED: Masonry and imagesLoaded now use the copies included with WordPress.
+- IMPROVED: The settings page logo and the Team Member and Testimonial icons now load from the plugin instead of an external site.
+- IMPROVED: Facebook Like and Facebook Share scripts now load at the end of the page.
+- IMPROVED: Readable source files are now included for all minified scripts and styles. The readme now lists the external services used by the Facebook and Twitter widgets.
 - CHANGED: The plugin no longer allows SVG uploads on its own. To upload SVG files, turn on Elementor > Settings > Advanced > Enable Unfiltered File Uploads. SVG files already in the Media Library keep working.
-- FIXED: Security - Only administrators (users who can manage options) can save the plugin settings.
-- FIXED: Security - The custom separator is now escaped before it is printed in the page CSS.
-- FIXED: Security - Animated words are now always shown as plain text.
-- FIXED: Security - Select2 search requests in the editor now need a logged-in user who can edit posts.
-- FIXED: Security - Private testimonials are shown only to users who may read them.
-- FIXED: Security - The designation heading level accepts only H1-H6.
-- FIXED: Security - Only published Elementor templates can be shown, and their output is escaped.
+- REMOVED: The Pro widget list from the settings page. Pro widgets are listed there only when WPMozo Addons for Elementor is active.
+- REMOVED: The sale banner from the settings page.
+- FIXED: Post Ticker, the settings page and some labels in other widgets can now be translated.
+- FIXED: Security - Only administrators can save the plugin settings.
+- FIXED: Security - Settings page tabs added by add-ons and the Coupon tooltip are now escaped.
+- FIXED: Security - (Post Ticker) The custom separator is now escaped before it is printed in the page CSS.
+- FIXED: Security - (Text Animator) Animated words are now always shown as plain text.
+- FIXED: Security - Post and category search in the Elementor editor now needs a logged-in user who can edit posts.
+- FIXED: Security - (Testimonial Slider) Private testimonials are shown only to users who may read them.
+- FIXED: Security - (Team Slider) The designation heading level accepts only H1-H6.
+- FIXED: Security - (Advanced Tooltip) Only published Elementor templates can be shown, and their output is escaped.
 - FIXED: Security - Added direct file access protection to widget control and layout files.
-- FIXED: Security - Slider settings are now passed to the widget scripts as escaped data instead of inline JavaScript.
+- FIXED: Security - (Logo Slider, Team Slider, Before After Slider) Slider settings are now passed to the widget scripts as escaped data.
+- FIXED: (Logo Slider, Team Slider) The mobile "slides per group" setting is now used on mobile instead of the tablet value.
+- FIXED: "Rate us" links now open this plugin's reviews page.
+- FIXED: (Logo Slider, Team Slider, Testimonial Slider) Fatal error when the next slide arrow used an uploaded SVG icon.
+- FIXED: (Team Slider) Fatal error when the widget settings were loaded more than once.
+- FIXED: (Testimonial Slider) Fatal error on PHP 8 when testimonials were filtered by category.
 
 2026-05-05 - Version 1.9.0
 - NEW: New widget Blog Categories.
