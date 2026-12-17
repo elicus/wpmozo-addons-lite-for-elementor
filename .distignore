@@ -2,3 +2,4 @@
 .gitignore
 .distignore
 .DS_Store
+.gitattributes
